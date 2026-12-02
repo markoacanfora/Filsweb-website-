@@ -23,7 +23,8 @@ assets/
 
 **Nicht hochladen:** alle `*.md`-Dateien (Planung und Notizen), den Ordner
 `_entwurf/` (Designvorschau aus Phase 1 und Vorlage fürs Vorschaubild) und
-den Ordner `.git/`.
+die versteckten Ordner `.git/` und `.impeccable/` (Versionsverlauf und
+Notizen aus dem Design-Review).
 
 ## Dateien
 
