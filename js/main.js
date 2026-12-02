@@ -1,22 +1,24 @@
 /* Filsweb – main.js
    1. Konfiguration (Formular)
-   2. Navigation (mobil) + Header-Zustand
-   3. Kontaktformular (Formspree, sonst mailto-Fallback)
-   4. Jahreszahl im Footer
+   2. Header-Zustand und Navigation (mobil)
+   3. Hero-Abbildung: einmalige Sequenz
+   4. Kontaktformular (Formspree, sonst mailto-Fallback)
+   5. Jahreszahl im Footer
 */
 
 (function () {
   "use strict";
 
   /* ---------- 1. Konfiguration ----------
-     FALLBACK_EMAIL: eigene E-Mail-Adresse eintragen. Solange die Formspree-ID
-     im HTML noch "DEIN_FORMULAR_ID" ist, öffnet das Formular dann das
-     E-Mail-Programm des Besuchers mit fertig ausgefüllter Nachricht.
-     Details in der README.md. */
+     FALLBACK_EMAIL: Solange die Formspree-ID im HTML noch "DEIN_FORMULAR_ID"
+     ist, öffnet das Formular das E-Mail-Programm des Besuchers mit fertig
+     ausgefüllter Nachricht an diese Adresse. Details in der README.md. */
   var FALLBACK_EMAIL = "info@markoraffaele.com";
   var FORMSPREE_PLACEHOLDER = "DEIN_FORMULAR_ID";
 
-  /* ---------- 2. Navigation ---------- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- 2. Header und Navigation ---------- */
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
@@ -30,31 +32,66 @@
   }
 
   if (toggle && nav) {
-    var closeNav = function () {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+    var isOpen = function () {
+      return nav.classList.contains("is-open");
+    };
+
+    var setOpen = function (open) {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
     };
 
     toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      setOpen(!isOpen());
     });
 
-    // Mit Escape schließen, Fokus zurück auf den Button
+    // Escape schließt und setzt den Fokus zurück auf den Menü-Knopf
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
-        closeNav();
+      if (e.key === "Escape" && isOpen()) {
+        setOpen(false);
         toggle.focus();
       }
     });
 
-    // Nach Klick auf einen Link (z. B. Anker) schließen
+    // Klick auf einen Link oder außerhalb des Headers schließt das Menü
     nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) closeNav();
+      if (e.target.closest("a")) setOpen(false);
     });
+
+    document.addEventListener("pointerdown", function (e) {
+      if (isOpen() && header && !header.contains(e.target)) setOpen(false);
+    });
+
+    // Wechsel auf Desktop-Breite: Menü-Zustand zurücksetzen
+    var desktop = window.matchMedia("(min-width: 64rem)");
+    var onDesktop = function () {
+      if (desktop.matches) setOpen(false);
+    };
+    if (desktop.addEventListener) desktop.addEventListener("change", onDesktop);
   }
 
-  /* ---------- 3. Kontaktformular ---------- */
+  /* ---------- 3. Hero-Abbildung ----------
+     Läuft einmal, sobald die Abbildung zu einem Drittel sichtbar ist.
+     Bei reduzierter Bewegung steht sofort der Endzustand da. */
+  var heroFigure = document.querySelector(".hero-figure");
+
+  if (heroFigure) {
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+      heroFigure.classList.add("is-done");
+    } else {
+      var heroObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            heroFigure.classList.add("is-playing");
+            heroObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+      heroObserver.observe(heroFigure);
+    }
+  }
+
+  /* ---------- 4. Kontaktformular ---------- */
   var form = document.getElementById("kontakt-form");
 
   if (form) {
@@ -98,7 +135,7 @@
           window.location.href = buildMailto();
           showStatus("Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Einfach absenden.", false);
         } else {
-          showStatus("Das Formular ist noch nicht freigeschaltet. Rufen Sie mich gern direkt an: +49 151 20467972.", true);
+          showStatus("Das Formular ist noch nicht freigeschaltet. Rufen Sie uns gern direkt an: +49 151 20467972.", true);
         }
         return;
       }
@@ -118,19 +155,19 @@
           card.innerHTML =
             '<div class="form-success">' +
             "<h3>Danke für Ihre Anfrage!</h3>" +
-            "<p>Ihre Nachricht ist angekommen. Ich melde mich so schnell wie möglich bei Ihnen – in dringenden Fällen erreichen Sie mich unter " +
+            "<p>Ihre Nachricht ist angekommen. Wir melden uns so schnell wie möglich bei Ihnen – in dringenden Fällen erreichen Sie uns unter " +
             '<a href="tel:+4915120467972">+49 151 20467972</a>.</p>' +
             "</div>";
           card.setAttribute("role", "status");
         })
         .catch(function () {
           if (submitBtn) submitBtn.disabled = false;
-          showStatus("Das hat leider nicht geklappt. Versuchen Sie es später noch einmal – oder rufen Sie mich an: +49 151 20467972.", true);
+          showStatus("Das hat leider nicht geklappt. Versuchen Sie es später noch einmal – oder rufen Sie uns an: +49 151 20467972.", true);
         });
     });
   }
 
-  /* ---------- 4. Jahreszahl ---------- */
+  /* ---------- 5. Jahreszahl ---------- */
   var year = String(new Date().getFullYear());
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = year;

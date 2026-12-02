@@ -1,108 +1,49 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Websites für Betriebe in Süßen, Göppingen, Filstal &amp; Umgebung – Filsweb, Marko Acanfora</title>
-  <meta name="description" content="Websites, Google-Sichtbarkeit und Bewertungen für Handwerk, Praxen und Gastronomie im Filstal und der Umgebung – von Stuttgart bis Ulm. Persönlich statt Agentur: Marko Acanfora aus Süßen. Erstgespräch kostenlos.">
+  <title>KI-Voice-Agents &amp; Automatisierung für Unternehmen | Filsweb</title>
+  <meta name="description" content="Wir entwickeln KI-Voice-Agents, die Anrufe annehmen und Anliegen erfassen, und Automatisierungen für wiederkehrende Aufgaben. Erstgespräch kostenlos.">
   <link rel="canonical" href="https://filsweb.de/">
-  <meta name="theme-color" content="#FAF9F6">
+  <meta name="theme-color" content="#F6F4EF">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Filsweb">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:title" content="Filsweb – Websites für Betriebe in Süßen, Göppingen &amp; dem Filstal">
-  <meta property="og:description" content="Ihr Betrieb ist gut – nur online findet Sie keiner? Websites und Google-Sichtbarkeit für lokale Betriebe. Marko Acanfora, Süßen. Erstgespräch kostenlos.">
+  <meta property="og:title" content="Filsweb – KI-Voice-Agents und Automatisierung für Unternehmen">
+  <meta property="og:description" content="Wir machen KI im Unternehmensalltag praktisch nutzbar: Voice Agents, die Anrufe annehmen, und Automatisierungen für wiederkehrende Aufgaben.">
   <meta property="og:url" content="https://filsweb.de/">
   <meta property="og:image" content="https://filsweb.de/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-
-  <!-- Kritisches CSS: Header, Hero und Anruf-Button rendern sofort.
-       Quelle der Wahrheit bleibt css/style.css – Änderungen dort ggf. hier nachziehen (README). -->
-  <style>
-    @font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2")}
-    :root{--bg:#FAF9F6;--ink:#1A2420;--ink-soft:#4E5A54;--accent:#0E6B5C;--accent-strong:#0A5347;--accent-soft:#E9F2EF;--line:#E5E2DA;--line-strong:#D4D0C5;--font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--fs-900:clamp(2.2rem,1.5rem + 3vw,3.4rem);--fs-400:1rem;--fs-300:.875rem;--header-h:4.25rem}
-    *,*::before,*::after{box-sizing:border-box;margin:0}
-    body{font-family:var(--font);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-    img,svg{display:block;max-width:100%}
-    h1{font-size:var(--fs-900);line-height:1.12;letter-spacing:-.02em;font-weight:800}
-    .skip-link{position:absolute;top:.75rem;left:.75rem;z-index:100;padding:.625rem 1rem;background:var(--ink);color:#fff;border-radius:.5rem;font-weight:600;text-decoration:none;transform:translateY(-300%)}
-    .container{max-width:72rem;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,2.5rem)}
-    .site-header{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.92);border-bottom:1px solid transparent}
-    .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:var(--header-h)}
-    .brand{display:inline-flex;align-items:center;gap:.625rem;font-size:1.2rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-    .site-nav{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2rem)}
-    .site-nav a:not(.btn){font-size:var(--fs-400);font-weight:600;color:var(--ink-soft);text-decoration:none}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:1rem 1.75rem;border-radius:999px;border:1px solid transparent;font:inherit;font-size:var(--fs-400);font-weight:700;text-decoration:none;cursor:pointer}
-    .btn--primary{background:var(--accent);color:#fff}
-    .site-nav .btn{min-height:2.75rem;padding:.625rem 1.25rem}
-    .nav-toggle{display:none}
-    .hero{padding:clamp(3.5rem,7vw,6rem) 0 clamp(3.5rem,6vw,5.5rem)}
-    .hero-inner{max-width:44rem}
-    .hero h1{margin-bottom:1.5rem}
-    .eyebrow{display:inline-block;font-size:var(--fs-300);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
-    .lede{font-size:clamp(1.125rem,1rem + .5vw,1.3rem);color:var(--ink-soft);margin-top:1rem;max-width:58ch}
-    .hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
-    .hero-note{margin-top:1rem;font-size:var(--fs-400);color:var(--ink-soft)}
-    .trust{display:flex;align-items:center;gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)}
-    .avatar{flex:none;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-weight:800}
-    img.avatar{object-fit:cover}
-    .trust-name{font-weight:700;line-height:1.35}
-    .trust-sub{font-size:var(--fs-400);color:var(--ink-soft);line-height:1.5;max-width:44ch}
-    .call-fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;padding:.75rem 1.25rem;border-radius:999px;background:var(--ink);color:#fff;font-size:var(--fs-400);font-weight:700;text-decoration:none;box-shadow:0 10px 30px -8px rgba(20,32,27,.5)}
-    @media (min-width:48rem){.call-fab{display:none}}
-    @media (max-width:47.9375rem){.nav-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:2.75rem;height:2.75rem;padding:0;background:none;border:1px solid var(--line-strong);border-radius:.625rem;cursor:pointer}.nav-toggle .bar{width:1.125rem;height:2px;border-radius:2px;background:var(--ink)}.site-nav{display:none}}
-  </style>
-  <link rel="preload" href="css/style.css" as="style">
-  <link rel="stylesheet" href="css/style.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="css/style.css"></noscript>
+  <link rel="preload" href="fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className = "js";</script>
   <script src="js/main.js" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://filsweb.de/#business",
+    "@type": "ProfessionalService",
+    "@id": "https://filsweb.de/#organisation",
     "name": "Filsweb",
-    "alternateName": "Filsweb – Marko Acanfora",
-    "description": "Websites, Google-Unternehmensprofile, Bewertungen und Automatisierung für lokale Betriebe im Filstal – Handwerk, Praxen, Gastronomie, Werkstätten.",
     "url": "https://filsweb.de/",
+    "description": "Filsweb entwickelt KI-Voice-Agents, die Anrufe annehmen und Anliegen erfassen, sowie individuelle Automatisierungen für kleine und mittlere Unternehmen.",
     "telephone": "+4915120467972",
     "email": "info@markoraffaele.com",
-    "founder": {
-      "@type": "Person",
-      "name": "Marko Acanfora"
-    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Kolpingweg 4",
-      "addressLocality": "Süßen",
       "postalCode": "73079",
+      "addressLocality": "Süßen",
       "addressRegion": "Baden-Württemberg",
       "addressCountry": "DE"
     },
-    "areaServed": [
-      { "@type": "City", "name": "Süßen" },
-      { "@type": "City", "name": "Göppingen" },
-      { "@type": "City", "name": "Eislingen/Fils" },
-      { "@type": "City", "name": "Geislingen an der Steige" },
-      { "@type": "City", "name": "Uhingen" },
-      { "@type": "City", "name": "Ebersbach an der Fils" },
-      { "@type": "City", "name": "Kirchheim unter Teck" },
-      { "@type": "City", "name": "Stuttgart" },
-      { "@type": "City", "name": "Ulm" },
-      { "@type": "AdministrativeArea", "name": "Landkreis Göppingen" },
-      { "@type": "AdministrativeArea", "name": "Landkreis Esslingen" },
-      { "@type": "AdministrativeArea", "name": "Ostalbkreis" },
-      { "@type": "AdministrativeArea", "name": "Alb-Donau-Kreis" },
-      { "@type": "Place", "name": "Filstal" }
-    ],
-    "sameAs": [
-      "https://www.instagram.com/markoacanfora"
-    ]
+    "knowsAbout": ["KI-Voice-Agents", "KI-Telefonassistenz", "Prozessautomatisierung", "KI für Unternehmen"],
+    "sameAs": ["https://www.instagram.com/markoacanfora"]
   }
   </script>
 </head>
@@ -110,350 +51,142 @@
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html" aria-label="Filsweb – zur Startseite">
-        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-          <rect width="28" height="28" rx="8" fill="var(--accent)"/>
-          <path d="M6.5 11.5c2.5-3.5 5 3.5 7.5 0s5 3.5 7.5 0M6.5 17.5c2.5-3.5 5 3.5 7.5 0s5 3.5 7.5 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <div class="container header-bar">
+      <a class="brand" href="#start" aria-label="Filsweb, zum Seitenanfang">
+        <svg class="brand-mark" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" focusable="false">
+          <path d="M2 8c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M2 15c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5" fill="none" stroke="#9A4220" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        Filsweb
+        <span>Filsweb</span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">
-        <span class="bar" aria-hidden="true"></span>
-        <span class="bar" aria-hidden="true"></span>
-        <span class="bar" aria-hidden="true"></span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+        <span class="nav-toggle-label">Menü</span>
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
-        <a href="#leistungen">Leistungen</a>
-        <a href="#fragen">Häufige Fragen</a>
-        <a href="bewertungen.html">Bewertungsaufsteller</a>
-        <a class="btn btn--primary" href="#kontakt">Erstgespräch anfragen</a>
+        <ul class="nav-list">
+          <li><a href="#loesungen">Lösungen</a></li>
+          <li><a href="#voice-agents">Voice Agents</a></li>
+          <li><a href="#ablauf">So funktioniert’s</a></li>
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <a class="btn btn--small nav-cta" href="#kontakt">Kostenloses Erstgespräch</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
 
-    <!-- Hero: Problem, Lösung, ein einziger CTA, Vertrauensanker -->
-    <section class="hero">
+    <!-- 1 · Hero: was, für wen, welcher Nutzen, nächster Schritt -->
+    <section class="hero" id="start" aria-labelledby="hero-title">
       <div class="container">
-        <div class="hero-inner">
-          <p class="eyebrow">Websites für Betriebe · Filstal, Stuttgart &amp; Ulm</p>
-          <h1>Ihr Betrieb ist gut. Nur online findet Sie keiner.</h1>
-          <p class="lede">Ich ändere das: eine klare Website, die auf dem Handy funktioniert, und ein Google-Auftritt, über den neue Kunden Sie finden. Ich baue es, ich betreue es – Sie machen weiter Ihre Arbeit.</p>
-          <div class="hero-cta">
-            <a class="btn btn--primary" href="#kontakt">Kostenloses Erstgespräch <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-          <p class="hero-note">Unverbindlich – am Telefon oder bei Ihnen im Betrieb. Sie bekommen ein Angebot, keine Verpflichtung.</p>
-
-          <div class="trust">
-            <!-- Platzhalter-Initialen. Besser mit echtem Foto ersetzen, siehe README. -->
-            <span class="avatar" aria-hidden="true">MA</span>
-            <div>
-              <p class="trust-name">Marko Acanfora, Süßen</p>
-              <p class="trust-sub">Einzelunternehmer aus dem Filstal. Sie sprechen immer direkt mit mir – nicht mit einer Agentur.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Leistungen: Ergebnis zuerst, Fachbegriff darunter -->
-    <section class="section section--flush-top" id="leistungen">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Leistungen</p>
-          <h2>Was Sie davon haben</h2>
-          <p class="lede">Fünf Dinge, die ich für Betriebe übernehme. Sie brauchen nicht alles – wir fangen mit dem an, was am meisten bringt.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card">
-            <div class="icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M6 7h.01M8.5 7h.01"/></svg>
-            </div>
-            <h3>Im Netz so gut dastehen wie im Betrieb</h3>
-            <p class="service-tag">Website-Erstellung</p>
-            <p>Eine schnelle, klare Website mit dem, was Kunden suchen: Leistungen, Öffnungszeiten, Kontakt. Auf dem Handy genauso gut wie am PC.</p>
-          </article>
-          <article class="service-card">
-            <div class="icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.8" r="2.2"/></svg>
-            </div>
-            <h3>Gefunden werden, wenn jemand sucht</h3>
-            <p class="service-tag">Google-Unternehmensprofil</p>
-            <p>Wer „Elektriker Göppingen" googelt, soll Sie sehen – mit richtigen Öffnungszeiten, Fotos und Bewertungen. Ich richte es ein und halte es gepflegt.</p>
-          </article>
-          <article class="service-card">
-            <div class="icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.3-2.9 7.4-7 8.8-4.1-1.4-7-4.5-7-8.8V5.8L12 3z"/><path d="M9 11.6l2.1 2.1 4-4.2"/></svg>
-            </div>
-            <h3>Aktuell bleiben, ohne sich zu kümmern</h3>
-            <p class="service-tag">Wartung &amp; Betreuung</p>
-            <p>Neue Preise, neues Team, neue Fotos? Eine kurze Nachricht an mich genügt. Technik und Sicherheit halte ich im Hintergrund aktuell.</p>
-          </article>
-          <article class="service-card">
-            <div class="icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-4.4 0-8 2.9-8 6.6 0 2 1 3.7 2.7 4.9L6 20l3.9-1.7c.7.1 1.4.2 2.1.2 4.4 0 8-2.9 8-6.6S16.4 4 12 4z"/><path d="M8.5 10.6h.01M12 10.6h.01M15.5 10.6h.01"/></svg>
-            </div>
-            <h3>Präsent sein, ohne selbst zu posten</h3>
-            <p class="service-tag">Social-Media-Betreuung</p>
-            <p>Sie schicken mir Fotos aus dem Arbeitsalltag, ich mache daraus regelmäßige Beiträge für Instagram oder Facebook.</p>
-          </article>
-          <article class="service-card">
-            <div class="icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.7 4.8 4.8 1.7-4.8 1.7L12 16.5l-1.7-4.8-4.8-1.7 4.8-1.7L12 3.5z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
-            </div>
-            <h3>Weniger Telefon, weniger Zettelwirtschaft</h3>
-            <p class="service-tag">KI-Automatisierung</p>
-            <p>Termine buchen sich online von selbst, häufige Anfragen werden automatisch beantwortet oder vorsortiert. Ich richte es ein, Sie sparen Zeit.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Über mich: lokale Nähe als Argument -->
-    <section class="section section--flush-top" id="ueber">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-copy">
-            <p class="eyebrow">Wer dahintersteht</p>
-            <h2>Ein Ansprechpartner aus Süßen – keine anonyme Agentur</h2>
-            <div class="section-copy">
-              <p>Ich bin Marko Acanfora, Einzelunternehmer aus Süßen. Wenn Sie anrufen, bin ich dran – derselbe, der Ihre Website plant, baut und betreut. Wir können uns bei Ihnen im Betrieb treffen und alles direkt besprechen, ohne Projektleiter und Ticketsystem dazwischen.</p>
-              <p>Ich arbeite bewusst für Betriebe aus der Gegend: Handwerker, Praxen, Gastronomie, Werkstätten. Deren Kunden suchen auf dem Handy – genau dafür baue ich.</p>
-            </div>
-          </div>
-          <aside class="fact-card" aria-label="Kurz zusammengefasst">
-            <h3>Kurz &amp; knapp</h3>
-            <ul>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 9.5 7.5 12.5 13.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Vor Ort in Süßen – unterwegs im Filstal und der Umgebung, von Stuttgart bis Ulm
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 9.5 7.5 12.5 13.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Direkter Draht: Sie sprechen immer mit mir
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 9.5 7.5 12.5 13.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Festes schriftliches Angebot vor Projektstart
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 9.5 7.5 12.5 13.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Auf Wunsch laufende Betreuung nach dem Livegang
-              </li>
-            </ul>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bewertungsaufsteller: Problem zuerst -->
-    <section class="section section--flush-top" aria-labelledby="nfc-teaser-title">
-      <div class="container">
-        <div class="nfc-teaser">
+        <div class="hero-grid">
+          <p class="hero-kicker">Intelligente KI-Lösungen für Unternehmen</p>
           <div>
-            <p class="eyebrow">Bewertungen</p>
-            <h2 id="nfc-teaser-title">Zufriedene Kunden, aber kaum Google-Bewertungen?</h2>
-            <p>Die meisten Kunden würden Sie gut bewerten – sie tun es nur nicht von selbst. Ein Aufsteller auf Ihrer Theke ändert das: Handy dranhalten, Bewertungsseite ist offen. Drei Sekunden.</p>
-            <a class="btn btn--primary" href="bewertungen.html">So funktioniert der Aufsteller <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-          <svg class="nfc-art" viewBox="0 0 220 240" fill="none" aria-hidden="true">
-            <rect x="30" y="24" width="104" height="150" rx="14" stroke="#EAEFEC" stroke-width="2.5" fill="#1D2C26"/>
-            <path d="M52 168h60l10 34H42l10-34z" stroke="#EAEFEC" stroke-width="2.5" fill="#1D2C26" stroke-linejoin="round"/>
-            <g fill="#6FC7B4">
-              <path d="M52 58l3 6.2 6.8.8-5 4.7 1.3 6.7-6.1-3.3-6.1 3.3 1.3-6.7-5-4.7 6.8-.8 3-6.2z"/>
-              <path d="M82 58l3 6.2 6.8.8-5 4.7 1.3 6.7-6.1-3.3-6.1 3.3 1.3-6.7-5-4.7 6.8-.8 3-6.2z"/>
-              <path d="M112 58l3 6.2 6.8.8-5 4.7 1.3 6.7-6.1-3.3-6.1 3.3 1.3-6.7-5-4.7 6.8-.8 3-6.2z"/>
-            </g>
-            <rect x="52" y="96" width="60" height="7" rx="3.5" fill="#3D5249"/>
-            <rect x="60" y="112" width="44" height="7" rx="3.5" fill="#3D5249"/>
-            <path d="M74 138h16M82 130v16" stroke="#6FC7B4" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M142 84a26 26 0 0 1 0 32M152 74a40 40 0 0 1 0 52" stroke="#6FC7B4" stroke-width="2.5" stroke-linecap="round"/>
-            <rect x="160" y="96" width="50" height="96" rx="10" stroke="#EAEFEC" stroke-width="2.5" fill="#1D2C26"/>
-            <rect x="176" y="102" width="18" height="4" rx="2" fill="#3D5249"/>
-            <rect x="170" y="120" width="30" height="6" rx="3" fill="#3D5249"/>
-            <rect x="170" y="134" width="30" height="6" rx="3" fill="#3D5249"/>
-            <path d="M178 162l5 5 10-10" stroke="#6FC7B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- Arbeitsweise -->
-    <section class="section section--flush-top" id="arbeitsweise">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">So arbeite ich</p>
-          <h2>Vier Schritte, keine Überraschungen</h2>
-        </div>
-        <div class="steps">
-          <div class="step">
-            <h3>Erstgespräch</h3>
-            <p>Kostenlos, am Telefon oder bei Ihnen im Betrieb. Ich höre zu: Was machen Sie, was soll dabei herauskommen?</p>
-          </div>
-          <div class="step">
-            <h3>Angebot</h3>
-            <p>Schriftlich, mit Festpreis und klarem Umfang. Erst wenn Sie zusagen, geht es los.</p>
-          </div>
-          <div class="step">
-            <h3>Umsetzung</h3>
-            <p>Sie sehen früh einen Entwurf und sagen, was passt. Live geht die Seite erst, wenn Sie zufrieden sind.</p>
-          </div>
-          <div class="step">
-            <h3>Betreuung</h3>
-            <p>Ich bleibe erreichbar – für Änderungen, Fragen, Updates. Auf Wunsch mit fester laufender Betreuung.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Einwände vorwegnehmen -->
-    <section class="section section--flush-top" id="fragen">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Ehrliche Antworten</p>
-          <h2>Die drei Fragen, die sich jeder stellt</h2>
-        </div>
-        <div class="faq">
-          <div class="faq-item">
-            <h3>Was kostet das ungefähr?</h3>
-            <p>Das hängt vom Umfang ab – deshalb steht hier keine Preisliste, die nachher doch nicht stimmt. Nach dem Erstgespräch bekommen Sie ein schriftliches Angebot mit Festpreis. Gespräch und Angebot kosten nichts.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Wie lange dauert das?</h3>
-            <p>Eine typische Betriebs-Website ist in wenigen Wochen online. Wie schnell genau, hängt vor allem davon ab, wie zügig Fotos und Infos aus Ihrem Betrieb zusammenkommen. Einen realistischen Zeitplan nenne ich Ihnen im Erstgespräch.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Was muss ich selbst machen?</h3>
-            <p>Wenig. Sie erzählen mir von Ihrem Betrieb und schauen sich Entwürfe an. Texte, Technik und Google übernehme ich. Ein paar Fotos aus dem Betrieb helfen – zur Not reicht das Handy.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kontakt -->
-    <section class="section section--flush-top" id="kontakt">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-aside">
-            <p class="eyebrow">Kontakt</p>
-            <h2>Erzählen Sie mir kurz von Ihrem Betrieb</h2>
-            <div class="section-copy">
-              <p>Anrufen geht am schnellsten – oder Sie schreiben mir über das Formular, dann melde ich mich zeitnah zurück.</p>
+            <h1 id="hero-title">Erreichbar bleiben, ohne ständig selbst ans Telefon zu gehen.</h1>
+            <p class="lede">Wir entwickeln KI-Voice-Agents, die Anrufe annehmen, Anliegen verstehen und strukturiert an Ihr Team weitergeben. Dazu Automatisierungen, die wiederkehrende Aufgaben im Hintergrund erledigen.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#kontakt">Kostenloses Erstgespräch vereinbaren</a>
+              <a class="cta-link" href="#beispiel">Beispielgespräch ansehen</a>
             </div>
-            <ul class="contact-direct">
-              <li class="contact-phone">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-                <a href="tel:+4915120467972">+49 151 20467972</a>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
-                <a href="https://www.instagram.com/markoacanfora" rel="noopener">Instagram: @markoacanfora</a>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                <a href="mailto:info@markoraffaele.com">info@markoraffaele.com</a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="form-card">
-            <p class="form-intro">Anfrage und Erstgespräch sind <strong>kostenlos und unverbindlich</strong>. Sie bekommen danach ein Angebot – und entscheiden in Ruhe.</p>
-            <!-- Formspree: Formular-ID eintragen, siehe README.md -->
-            <form id="kontakt-form" action="https://formspree.io/f/DEIN_FORMULAR_ID" method="POST" novalidate>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="f-name">Name <span aria-hidden="true">*</span></label>
-                  <input id="f-name" name="Name" type="text" autocomplete="name" required>
-                </div>
-                <div class="field">
-                  <label for="f-kontakt">Telefon oder E-Mail <span aria-hidden="true">*</span></label>
-                  <input id="f-kontakt" name="Kontakt" type="text" required>
-                </div>
-                <div class="field">
-                  <label for="f-firma">Unternehmen <span class="optional">(optional)</span></label>
-                  <input id="f-firma" name="Unternehmen" type="text" autocomplete="organization">
-                </div>
-                <div class="field">
-                  <label for="f-leistung">Worum geht es? <span class="optional">(optional)</span></label>
-                  <select id="f-leistung" name="Leistung">
-                    <option value="" selected>Weiß ich noch nicht</option>
-                    <option>Neue Website</option>
-                    <option>Bestehende Website überarbeiten</option>
-                    <option>Wartung &amp; Betreuung</option>
-                    <option>Google-Unternehmensprofil</option>
-                    <option>Social-Media-Betreuung</option>
-                    <option>KI-Automatisierung</option>
-                    <option>NFC-Bewertungsaufsteller</option>
-                  </select>
-                </div>
-                <div class="field field--full">
-                  <label for="f-nachricht">Ihr Anliegen <span aria-hidden="true">*</span></label>
-                  <span class="hint" id="f-nachricht-hint">Was für ein Betrieb sind Sie, und worum geht es? Zwei, drei Sätze reichen völlig.</span>
-                  <textarea id="f-nachricht" name="Nachricht" required aria-describedby="f-nachricht-hint"></textarea>
-                </div>
-              </div>
-
-              <div class="hp-field" aria-hidden="true">
-                <label for="f-gotcha">Dieses Feld bitte leer lassen</label>
-                <input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-              </div>
-              <input type="hidden" name="_subject" value="Neue Anfrage über filsweb.de">
-              <input type="hidden" name="Seite" value="Startseite">
-
-              <div class="form-footer">
-                <button class="btn btn--primary" type="submit">Anfrage senden</button>
-                <p class="required-note">* Pflichtfeld · Ihre Angaben werden nur zur Bearbeitung der Anfrage verwendet. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-              </div>
-              <p class="form-status" role="status" aria-live="polite"></p>
-            </form>
+            <p class="hero-note">Das Erstgespräch führen wir persönlich – unverbindlich und kostenlos.</p>
           </div>
         </div>
+
+        <!-- Abbildung: Anruf (Wellenform + Auszug) und die Telefonnotiz fürs Team -->
+        <figure class="figure hero-figure" aria-labelledby="hero-figure-caption">
+          <div class="figure-sheet figure-sheet--split">
+            <div class="call">
+              <p class="call-head"><span>Eingehender Anruf</span><span class="call-time">7:42 Uhr</span></p>
+              <div class="wave" aria-hidden="true">
+                <svg viewBox="0 0 420 48" focusable="false"><g class="wave-agent"><rect x="1.9" y="20.8" width="3.2" height="6.5" rx="1.6"/><rect x="8.9" y="17.4" width="3.2" height="13.3" rx="1.6"/><rect x="15.9" y="12.1" width="3.2" height="23.9" rx="1.6"/><rect x="22.9" y="14.6" width="3.2" height="18.8" rx="1.6"/><rect x="29.9" y="12.9" width="3.2" height="22.2" rx="1.6"/><rect x="36.9" y="10.8" width="3.2" height="26.4" rx="1.6"/><rect x="43.9" y="15.5" width="3.2" height="17.0" rx="1.6"/><rect x="50.9" y="10.3" width="3.2" height="27.4" rx="1.6"/><rect x="57.9" y="8.1" width="3.2" height="31.8" rx="1.6"/><rect x="64.9" y="5.3" width="3.2" height="37.4" rx="1.6"/><rect x="71.9" y="15.9" width="3.2" height="16.1" rx="1.6"/><rect x="78.9" y="12.8" width="3.2" height="22.4" rx="1.6"/><rect x="85.9" y="16.2" width="3.2" height="15.6" rx="1.6"/><rect x="92.9" y="6.0" width="3.2" height="36.0" rx="1.6"/><rect x="99.9" y="8.4" width="3.2" height="31.1" rx="1.6"/><rect x="106.9" y="17.9" width="3.2" height="12.2" rx="1.6"/><rect x="113.9" y="7.2" width="3.2" height="33.5" rx="1.6"/><rect x="120.9" y="9.3" width="3.2" height="29.3" rx="1.6"/><rect x="127.9" y="14.4" width="3.2" height="19.2" rx="1.6"/><rect x="134.9" y="16.9" width="3.2" height="14.1" rx="1.6"/><rect x="141.9" y="21.9" width="3.2" height="4.3" rx="1.6"/><rect x="309.9" y="18.6" width="3.2" height="10.9" rx="1.6"/><rect x="316.9" y="15.2" width="3.2" height="17.7" rx="1.6"/><rect x="323.9" y="16.4" width="3.2" height="15.1" rx="1.6"/><rect x="330.9" y="16.1" width="3.2" height="15.8" rx="1.6"/><rect x="337.9" y="14.4" width="3.2" height="19.2" rx="1.6"/><rect x="344.9" y="16.9" width="3.2" height="14.3" rx="1.6"/><rect x="351.9" y="6.1" width="3.2" height="35.9" rx="1.6"/><rect x="358.9" y="11.2" width="3.2" height="25.5" rx="1.6"/><rect x="365.9" y="4.4" width="3.2" height="39.2" rx="1.6"/><rect x="372.9" y="11.8" width="3.2" height="24.5" rx="1.6"/><rect x="379.9" y="4.1" width="3.2" height="39.9" rx="1.6"/><rect x="386.9" y="6.9" width="3.2" height="34.1" rx="1.6"/><rect x="393.9" y="18.9" width="3.2" height="10.3" rx="1.6"/><rect x="400.9" y="17.5" width="3.2" height="13.0" rx="1.6"/><rect x="407.9" y="13.6" width="3.2" height="20.9" rx="1.6"/><rect x="414.9" y="20.1" width="3.2" height="7.7" rx="1.6"/></g><g class="wave-caller"><rect x="169.9" y="22.1" width="3.2" height="3.7" rx="1.6"/><rect x="176.9" y="16.8" width="3.2" height="14.5" rx="1.6"/><rect x="183.9" y="19.2" width="3.2" height="9.6" rx="1.6"/><rect x="190.9" y="16.8" width="3.2" height="14.4" rx="1.6"/><rect x="197.9" y="15.2" width="3.2" height="17.5" rx="1.6"/><rect x="204.9" y="17.6" width="3.2" height="12.9" rx="1.6"/><rect x="211.9" y="10.8" width="3.2" height="26.5" rx="1.6"/><rect x="218.9" y="10.8" width="3.2" height="26.5" rx="1.6"/><rect x="225.9" y="4.4" width="3.2" height="39.1" rx="1.6"/><rect x="232.9" y="9.6" width="3.2" height="28.9" rx="1.6"/><rect x="239.9" y="8.2" width="3.2" height="31.7" rx="1.6"/><rect x="246.9" y="10.9" width="3.2" height="26.2" rx="1.6"/><rect x="253.9" y="9.8" width="3.2" height="28.5" rx="1.6"/><rect x="260.9" y="13.7" width="3.2" height="20.7" rx="1.6"/><rect x="267.9" y="17.0" width="3.2" height="14.0" rx="1.6"/><rect x="274.9" y="13.2" width="3.2" height="21.5" rx="1.6"/><rect x="281.9" y="18.1" width="3.2" height="11.8" rx="1.6"/></g><g class="wave-pause"><rect x="148.9" y="23.0" width="3.2" height="2.0" rx="1.6"/><rect x="155.9" y="23.0" width="3.2" height="2.0" rx="1.6"/><rect x="162.9" y="23.0" width="3.2" height="2.0" rx="1.6"/><rect x="288.9" y="23.0" width="3.2" height="2.0" rx="1.6"/><rect x="295.9" y="23.0" width="3.2" height="2.0" rx="1.6"/><rect x="302.9" y="23.0" width="3.2" height="2.0" rx="1.6"/></g></svg>
+                <span class="wave-cover"></span>
+              </div>
+              <ol class="call-lines">
+                <li data-step style="--d:400"><span class="who who--agent">KI-Assistent</span><q>Guten Tag, Sie sprechen mit dem KI-Assistenten von Haustechnik Muster. Wie kann ich Ihnen helfen?</q></li>
+                <li data-step style="--d:950"><span class="who">Anrufer</span><q>Hallo, bei uns ist seit heute Morgen die Heizung aus.</q></li>
+              </ol>
+            </div>
+
+            <div class="note">
+              <p class="note-head"><span class="note-title">Telefonnotiz</span><span class="note-time">Eingang 7:42 Uhr</span></p>
+              <dl class="note-fields">
+                <div><dt>Name</dt><dd data-step style="--d:1350">Thomas Keller</dd></div>
+                <div><dt>Anliegen</dt><dd data-step style="--d:1470">Heizung ausgefallen, seit heute Morgen</dd></div>
+                <div><dt>Rückruf</dt><dd data-step style="--d:1590">unter der Nummer des Anrufs</dd></div>
+              </dl>
+              <ul class="note-checks">
+                <li><svg class="box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="16.5" height="16.5" rx="2"/><path d="M4.5 9.5l3 3 6-7" style="--d:1800"/></svg>bittet um Rückruf<span class="sr-only"> (angekreuzt)</span></li>
+                <li><svg class="box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="16.5" height="16.5" rx="2"/><path d="M4.5 9.5l3 3 6-7" style="--d:1920"/></svg>dringend<span class="sr-only"> (angekreuzt)</span></li>
+                <li><svg class="box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="16.5" height="16.5" rx="2"/></svg>ruft wieder an<span class="sr-only"> (nicht angekreuzt)</span></li>
+              </ul>
+              <p class="note-sign" data-step style="--d:2050">
+                <svg width="20" height="15" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path d="M2 8c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2 15c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5" fill="none" stroke="#9A4220" stroke-width="2.2" stroke-linecap="round"/></svg>
+                Aufgenommen vom KI-Assistenten
+              </p>
+            </div>
+          </div>
+          <figcaption id="hero-figure-caption"><strong>Beispiel, nachgestellt.</strong> Ein Anruf vor Arbeitsbeginn und die Notiz, die Ihr Team danach bekommt. Kein Live-Gespräch.</figcaption>
+        </figure>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="index.html" aria-label="Filsweb – zur Startseite">
-            <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-              <rect width="28" height="28" rx="8" fill="var(--accent)"/>
-              <path d="M6.5 11.5c2.5-3.5 5 3.5 7.5 0s5 3.5 7.5 0M6.5 17.5c2.5-3.5 5 3.5 7.5 0s5 3.5 7.5 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <a class="brand" href="#start" aria-label="Filsweb, zum Seitenanfang">
+            <svg class="brand-mark" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" focusable="false">
+              <path d="M2 8c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M2 15c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5" fill="none" stroke="#9A4220" stroke-width="2" stroke-linecap="round"/>
             </svg>
-            Filsweb
+            <span>Filsweb</span>
           </a>
-          <p class="footer-claim">Websites, Google-Sichtbarkeit und Automatisierung für Betriebe im Filstal und der weiteren Umgebung – von Stuttgart bis Ulm.</p>
+          <p class="footer-claim">Wir machen KI im Unternehmensalltag praktisch nutzbar.</p>
         </div>
+        <nav aria-label="Abschnitte dieser Seite">
+          <p class="footer-heading">Auf dieser Seite</p>
+          <ul class="footer-list">
+            <li><a href="#loesungen">Lösungen</a></li>
+            <li><a href="#voice-agents">Voice Agents</a></li>
+            <li><a href="#beispiel">Beispielgespräch</a></li>
+            <li><a href="#ablauf">So funktioniert’s</a></li>
+            <li><a href="#ueber-uns">Über uns</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
         <div>
           <p class="footer-heading">Kontakt</p>
           <ul class="footer-list">
             <li><a href="tel:+4915120467972">+49 151 20467972</a></li>
             <li><a href="mailto:info@markoraffaele.com">info@markoraffaele.com</a></li>
-            <li><a href="https://www.instagram.com/markoacanfora" rel="noopener">@markoacanfora</a></li>
+            <li><a href="https://www.instagram.com/markoacanfora" rel="noopener">Instagram</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Rechtliches</p>
+          <p class="footer-heading">Weitere Seiten</p>
           <ul class="footer-list">
+            <li><a href="bewertungen.html">Bewertungsaufsteller</a></li>
             <li><a href="impressum.html">Impressum</a></li>
             <li><a href="datenschutz.html">Datenschutz</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-meta">
-        <p>Filsweb · Marko Acanfora · Süßen</p>
-        <p>© <span data-year>2026</span> Marko Acanfora</p>
+        <p>Sitz in Süßen im Filstal</p>
+        <p>© <span data-year>2026</span> Filsweb</p>
       </div>
     </div>
   </footer>
 
   <a class="call-fab" href="tel:+4915120467972" aria-label="Anrufen: +49 151 20467972">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
     Anrufen
   </a>
 </body>

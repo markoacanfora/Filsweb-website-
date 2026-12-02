@@ -1,10 +1,10 @@
 # OFFENE_PUNKTE.md – fehlende Informationen, Entscheidungen, Assets
 
-Filsweb-Website · Stand 02.12.2026 (nach Phase 1) · Branch `website-v1`
+Filsweb-Website · Stand 02.12.2026 (Phase 2 läuft) · Branch `website-v1`
 
 **So ist die Liste gemeint:** Jeder Punkt hat eine Kennung (E = Entscheidung, I = Information, A = Asset, T = Technik, R = Recht). Wo im Code etwas fehlt, steht dort sichtbar `[[PLATZHALTER: …]]` mit derselben Kennung. Die Spalte „Bis dahin" beschreibt, wie die Seite sich verhält, solange der Punkt offen ist. So kann Phase 2 ohne Rückfragen durchlaufen.
 
-**Vor Phase 2 dringend:** E8 (Designrichtung). Beantwortet am 02.12.2026: E3 (zwei Gründer) und A4 (Schriften-Download erlaubt).
+**Beantwortet am 02.12.2026:** E8 (Richtung B „Editorial"), E3 (zwei Gründer) und A4 (Schriften-Download erlaubt).
 
 ---
 
@@ -12,7 +12,7 @@ Filsweb-Website · Stand 02.12.2026 (nach Phase 1) · Branch `website-v1`
 
 | ID | Punkt | Warum wichtig | Bis dahin | Status |
 |---|---|---|---|---|
-| **E8** | **Designrichtung A, B oder C** (`DESIGN_DIRECTION.md`) | Briefing: Stopp nach Phase 1 | Empfehlung: B „Editorial" | **wartet auf Auswahl** |
+| **E8** | **Designrichtung A, B oder C** (`DESIGN_DIRECTION.md`) | Briefing: Stopp nach Phase 1 | **Richtung B „Editorial"** wird umgesetzt | **beantwortet 02.12.2026** |
 | **E3** | **Ein Gründer oder mehrere?** | Die Seite spricht heute als Einzelunternehmer („ich"), das Briefing als Team („wir") | **Zwei Gründer**, also Texte in Wir-Form. Offen sind noch Namen und Rollen (I7) und die Rechtsform (R1). Bis dahin: Gründernamen als Platzhalter, Impressum mit den heutigen Angaben | **beantwortet 02.12.2026** |
 | E1 | Unternehmensname: bleibt es bei **Filsweb**? | Der Name steht für „Web im Filstal" und passt nur bedingt zu KI-Voice-Agents für Unternehmen aller Branchen | Filsweb. Wortmarke und Farben so angelegt, dass ein neuer Name leicht einzusetzen ist | offen |
 | E2 | Domain | Canonical-Links, strukturierte Daten, E-Mail-Adresse | `https://filsweb.de` | offen |
@@ -43,7 +43,7 @@ Filsweb-Website · Stand 02.12.2026 (nach Phase 1) · Branch `website-v1`
 
 | ID | Punkt | Bis dahin | Status |
 |---|---|---|---|
-| **A4** | **Erlaubnis, die Schriftdateien der gewählten Richtung herunterzuladen** (frei lizenziert unter der SIL Open Font License, lokal ausgeliefert, kein CDN). Richtung A braucht keinen Download (Manrope liegt schon vor). B: Newsreader und Source Sans 3. C: Barlow und IBM Plex Mono | Download erlaubt. Bei B: Newsreader und Source Sans 3 als woff2 von Fontsource (cdn.jsdelivr.net) | **Erlaubnis erteilt 02.12.2026** |
+| **A4** | **Erlaubnis, die Schriftdateien der gewählten Richtung herunterzuladen** (frei lizenziert unter der SIL Open Font License, lokal ausgeliefert, kein CDN). Richtung A braucht keinen Download (Manrope liegt schon vor). B: Newsreader und Source Sans 3. C: Barlow und IBM Plex Mono | Erledigt: `fonts/newsreader-latin-500.woff2` (23,6 KB, Fontsource 5.3.0) und `fonts/source-sans-3-latin-wght.woff2` (28,9 KB, variabel 200–900, Fontsource 5.3.1), zusammen 52,5 KB. Lizenztexte liegen daneben | **erledigt 02.12.2026** |
 | A1 | Logo: Die bestehende Wellen-Bildmarke weiterverwenden? Sie lässt sich gut als Schallwelle lesen | wird je nach Richtung farblich angepasst | offen |
 | A2 | Echte Fotos der Gründer (hochkant oder quadratisch, gut belichtet, mind. 1200 px) | klar erkennbare Foto-Platzhalter | offen |
 | A3 | Neues Vorschaubild `og.png` (1200 × 630) mit der neuen Positionierung | erstelle ich in Phase 2 aus Logo und Headline | – |
