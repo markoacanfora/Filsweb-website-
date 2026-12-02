@@ -154,13 +154,29 @@ button {
   color: var(--ink);
 }
 
+input,
+textarea {
+  caret-color: var(--copper);
+}
+
+/* Kein Doppeltipp-Zoom-Verzug auf Bedienelementen */
+a,
+button,
+summary,
+label,
+select {
+  touch-action: manipulation;
+}
+
 :focus-visible {
   outline: 2px solid var(--copper);
   outline-offset: 3px;
 }
 
-[id] {
-  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+/* Sprungziele und per Tab fokussierte Elemente landen unter dem Sticky-Header, nicht dahinter */
+html {
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  scrollbar-color: var(--rule-strong) var(--paper);
 }
 
 .skip-link {
@@ -204,6 +220,11 @@ h3 {
   text-wrap: balance;
 }
 
+h4,
+summary {
+  text-wrap: balance;
+}
+
 h1 {
   font-size: var(--fs-2xl);
   line-height: 1.07;
@@ -223,6 +244,12 @@ h3 {
 
 p {
   max-width: 65ch;
+  text-wrap: pretty;
+}
+
+li,
+dd,
+figcaption {
   text-wrap: pretty;
 }
 
@@ -322,7 +349,7 @@ a {
 
 .text-link,
 .prose a,
-.section-main p a,
+.section-main p a:not(.btn),
 .margin-note a {
   text-decoration: underline;
   text-decoration-color: var(--copper);
@@ -333,7 +360,7 @@ a {
 @media (hover: hover) and (pointer: fine) {
   .text-link:hover,
   .prose a:hover,
-  .section-main p a:hover,
+  .section-main p a:not(.btn):hover,
   .margin-note a:hover {
     text-decoration-thickness: 2px;
   }
@@ -580,15 +607,17 @@ a {
     top: var(--header-h);
     left: 0;
     right: 0;
-    max-height: calc(100dvh - var(--header-h));
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--s-1) var(--gutter) var(--s-4);
     background: var(--paper);
-    border-bottom: 1px solid var(--rule);
+    border-top: 1px solid var(--rule);
     visibility: hidden;
     opacity: 0;
     transform: translateY(-.5rem);
-    transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 150ms;
+    transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out), visibility 0s linear 150ms;
   }
 
   .js .site-nav.is-open {
@@ -617,7 +646,7 @@ a {
 /* ---------- 8. Hero ---------- */
 
 .hero {
-  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3.5rem, 2rem + 4vw, 6rem);
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--s-4);
 }
 
 .hero-grid {
@@ -1103,14 +1132,16 @@ a {
 
 .offer > p {
   margin-top: var(--s-2);
+  margin-bottom: var(--s-1);
   color: var(--ink-2);
 }
 
+/* margin-top: auto stellt beide Links auf eine Linie, auch bei ungleich langen Texten */
 .offer-link {
   display: inline-flex;
   align-items: center;
   min-height: 3rem;
-  margin-top: var(--s-1);
+  margin-top: auto;
   font-weight: 600;
 }
 
@@ -2182,6 +2213,20 @@ img.founder-photo {
   gap: var(--s-4);
   padding-bottom: var(--s-5);
   border-bottom: 1px solid var(--rule-strong);
+}
+
+/* Mobil zweispaltig: Marke und Kontakt (lange E-Mail-Adresse) über die volle Breite,
+   die beiden Linklisten nebeneinander. Reihenfolge im HTML = sichtbare Reihenfolge. */
+@media (min-width: 22rem) and (max-width: 47.99rem) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-3);
+  }
+
+  .footer-grid > :first-child,
+  .footer-contact {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 48rem) {
