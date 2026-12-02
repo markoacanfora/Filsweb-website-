@@ -4,7 +4,7 @@ Filsweb-Website · Stand 02.12.2026 (nach Phase 1) · Branch `website-v1`
 
 **So ist die Liste gemeint:** Jeder Punkt hat eine Kennung (E = Entscheidung, I = Information, A = Asset, T = Technik, R = Recht). Wo im Code etwas fehlt, steht dort sichtbar `[[PLATZHALTER: …]]` mit derselben Kennung. Die Spalte „Bis dahin" beschreibt, wie die Seite sich verhält, solange der Punkt offen ist. So kann Phase 2 ohne Rückfragen durchlaufen.
 
-**Vor Phase 2 dringend:** E8 (Designrichtung), A4 (Erlaubnis für den Schriften-Download), E3 (ein Gründer oder mehrere).
+**Vor Phase 2 dringend:** E8 (Designrichtung). Beantwortet am 02.12.2026: E3 (zwei Gründer) und A4 (Schriften-Download erlaubt).
 
 ---
 
@@ -13,7 +13,7 @@ Filsweb-Website · Stand 02.12.2026 (nach Phase 1) · Branch `website-v1`
 | ID | Punkt | Warum wichtig | Bis dahin | Status |
 |---|---|---|---|---|
 | **E8** | **Designrichtung A, B oder C** (`DESIGN_DIRECTION.md`) | Briefing: Stopp nach Phase 1 | Empfehlung: B „Editorial" | **wartet auf Auswahl** |
-| **E3** | **Ein Gründer oder mehrere?** Wer gehört dazu, mit welcher Rolle? Bleibt es beim Einzelunternehmen oder wird es eine GbR? | Die Seite spricht heute als Einzelunternehmer („ich"), das Briefing als Team („wir"). Ein „wir" ohne Team würde gegen die Regel des Briefings verstoßen, nicht größer zu wirken als die Wahrheit. | Texte in Wir-Form wie im Briefing, Gründernamen als Platzhalter, Impressum mit den heutigen (korrekten) Angaben | offen |
+| **E3** | **Ein Gründer oder mehrere?** | Die Seite spricht heute als Einzelunternehmer („ich"), das Briefing als Team („wir") | **Zwei Gründer**, also Texte in Wir-Form. Offen sind noch Namen und Rollen (I7) und die Rechtsform (R1). Bis dahin: Gründernamen als Platzhalter, Impressum mit den heutigen Angaben | **beantwortet 02.12.2026** |
 | E1 | Unternehmensname: bleibt es bei **Filsweb**? | Der Name steht für „Web im Filstal" und passt nur bedingt zu KI-Voice-Agents für Unternehmen aller Branchen | Filsweb. Wortmarke und Farben so angelegt, dass ein neuer Name leicht einzusetzen ist | offen |
 | E2 | Domain | Canonical-Links, strukturierte Daten, E-Mail-Adresse | `https://filsweb.de` | offen |
 | E4 | Dritte Säule „Website und KI-Sichtbarkeit (SEO/GEO)": ja oder nein? | Briefing 2.3 | Kleine, leicht entfernbare Karte unter „Weitere Lösungen", nicht im Hero | offen |
@@ -43,7 +43,7 @@ Filsweb-Website · Stand 02.12.2026 (nach Phase 1) · Branch `website-v1`
 
 | ID | Punkt | Bis dahin | Status |
 |---|---|---|---|
-| **A4** | **Erlaubnis, die Schriftdateien der gewählten Richtung herunterzuladen** (frei lizenziert unter der SIL Open Font License, lokal ausgeliefert, kein CDN). Richtung A braucht keinen Download (Manrope liegt schon vor). B: Newsreader und Source Sans 3. C: Barlow und IBM Plex Mono | Ohne Erlaubnis lade ich nichts herunter. Ersatz: Systemschriften | wartet auf Antwort |
+| **A4** | **Erlaubnis, die Schriftdateien der gewählten Richtung herunterzuladen** (frei lizenziert unter der SIL Open Font License, lokal ausgeliefert, kein CDN). Richtung A braucht keinen Download (Manrope liegt schon vor). B: Newsreader und Source Sans 3. C: Barlow und IBM Plex Mono | Download erlaubt. Bei B: Newsreader und Source Sans 3 als woff2 von Fontsource (cdn.jsdelivr.net) | **Erlaubnis erteilt 02.12.2026** |
 | A1 | Logo: Die bestehende Wellen-Bildmarke weiterverwenden? Sie lässt sich gut als Schallwelle lesen | wird je nach Richtung farblich angepasst | offen |
 | A2 | Echte Fotos der Gründer (hochkant oder quadratisch, gut belichtet, mind. 1200 px) | klar erkennbare Foto-Platzhalter | offen |
 | A3 | Neues Vorschaubild `og.png` (1200 × 630) mit der neuen Positionierung | erstelle ich in Phase 2 aus Logo und Headline | – |
@@ -53,7 +53,7 @@ Filsweb-Website · Stand 02.12.2026 (nach Phase 1) · Branch `website-v1`
 
 | ID | Punkt | Bis dahin | Status |
 |---|---|---|---|
-| T1 | Lighthouse-Messung: Auf diesem Rechner fehlt Node.js. Optionen: (a) Node.js installieren (braucht Ihre Erlaubnis), (b) Lighthouse in den Chrome-Entwicklertools selbst starten, (c) PageSpeed Insights nach dem Hochladen | Messung im eingebauten Browser (LCP, CLS, Datenmenge), Lighthouse-Werte bleiben als offen markiert | offen |
+| T1 | Lighthouse-Messung | Node.js ist doch installiert (v26.14, `C:\Program Files\nodejs`, seit 30.11.2026), die Sitzung kannte nur den Pfad nicht. Lighthouse läuft in Phase 4 über `npx lighthouse` | gelöst 02.12.2026 |
 | T2 | Hochladen: nur die Website-Dateien, nicht `*.md`, `_entwurf/`, `.git/` | Liste kommt in Phase 2 in die README | – |
 
 ## Recht (R)
