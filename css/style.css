@@ -1141,7 +1141,8 @@ a {
   font-variant-numeric: lining-nums;
 }
 
-.flow h4 {
+.flow h4,
+.flow h3 {
   font-family: var(--serif);
   font-size: 1.375rem;
   font-weight: 500;
@@ -1509,6 +1510,7 @@ a {
 
 .examples h4,
 .principles h4,
+.reasons h3,
 .extra h3,
 .steps h3 {
   font-family: var(--serif);
@@ -1519,6 +1521,7 @@ a {
 
 .examples p,
 .principles p,
+.reasons p,
 .steps p {
   margin-top: .375rem;
   color: var(--ink-2);
@@ -2008,6 +2011,149 @@ a {
     text-decoration-thickness: 1px;
     text-underline-offset: .2em;
   }
+}
+
+/* ---------- 22. Unterseiten: Rechtliches und Bewertungsaufsteller ---------- */
+
+.page,
+.page-hero {
+  padding-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+.prose h1 {
+  font-size: var(--fs-xl);
+  line-height: 1.1;
+}
+
+.prose h2 {
+  max-width: none;
+  margin-top: var(--s-5);
+  font-size: var(--fs-lg);
+  line-height: 1.25;
+}
+
+.prose h3 {
+  margin-top: var(--s-4);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.prose p,
+.prose ul {
+  margin-top: var(--s-2);
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.prose li + li {
+  margin-top: .375rem;
+}
+
+.prose li::marker {
+  color: var(--copper);
+}
+
+.page-hero h1 {
+  max-width: 17ch;
+}
+
+.page-hero .lede {
+  margin-top: var(--s-3);
+}
+
+/* Persönlicher Absender unter dem Kopf */
+.trust {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 34rem;
+  margin-top: var(--s-5);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--copper-soft);
+  color: var(--copper);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.trust-name {
+  font-weight: 600;
+}
+
+.trust-sub {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.flow--spaced {
+  margin-top: var(--s-5);
+}
+
+.section--band .flow li {
+  border-top-color: var(--rule-strong);
+}
+
+.reasons {
+  margin-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 56rem) {
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+}
+
+.reasons li {
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.nfc-setup {
+  display: grid;
+  gap: var(--s-5) var(--col-gap);
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .nfc-setup {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+}
+
+.nfc-setup h2 + p {
+  margin-top: var(--s-3);
+}
+
+.nfc-setup p + p {
+  margin-top: var(--s-2);
+}
+
+.nfc-art {
+  justify-self: center;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+}
+
+.form-intro {
+  font-size: 1.0625rem;
 }
 
 /* ---------- 20. Footer ---------- */
