@@ -1443,6 +1443,573 @@ a {
   margin-top: var(--s-5);
 }
 
+/* ---------- 15. Automatisierungen ---------- */
+
+.auto-figure {
+  margin-top: var(--s-5);
+}
+
+/* Linke Seite: die eingehende E-Mail (Worte des Absenders in Serifen, wie im Gespräch) */
+.mail {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+  .figure-sheet--split .mail {
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+}
+
+.mail .call-head {
+  padding-bottom: .75rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.mail-meta > div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--s-2);
+  align-items: baseline;
+  padding-block: .7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mail-meta dt {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.mail-meta dd {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.mail-body {
+  max-width: 38ch;
+  margin-top: var(--s-3);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Sechs Beispiele als Register: Titel links, Mini-Szenario rechts */
+.examples {
+  border-top: 1px solid var(--rule);
+}
+
+.examples li {
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.examples h4,
+.principles h4,
+.extra h3,
+.steps h3 {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.examples p,
+.principles p,
+.steps p {
+  margin-top: .375rem;
+  color: var(--ink-2);
+}
+
+@media (min-width: 48rem) {
+  .examples li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--col-gap);
+    align-items: baseline;
+  }
+
+  .examples p {
+    margin-top: 0;
+  }
+}
+
+.auto-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+  color: var(--ink-2);
+}
+
+/* ---------- 16. Weitere Lösungen ---------- */
+
+.section--compact {
+  padding-top: 0;
+}
+
+.section-grid--ruled {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+
+.h2-small {
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+}
+
+.extras {
+  display: grid;
+  gap: var(--s-4) var(--col-gap);
+  margin-top: var(--s-4);
+}
+
+@media (min-width: 48rem) {
+  .extras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.extra {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.extra p {
+  max-width: 44ch;
+  margin-top: .5rem;
+  color: var(--ink-2);
+}
+
+/* ---------- 17. Zusammenarbeit ---------- */
+
+.steps {
+  margin-top: var(--s-5);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: var(--s-2);
+  align-items: baseline;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.step-num {
+  grid-row: 1 / span 2;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--copper);
+  font-variant-numeric: lining-nums;
+}
+
+.steps p {
+  max-width: 56ch;
+}
+
+@media (min-width: 48rem) {
+  .steps li {
+    grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: var(--s-3);
+  }
+
+  .step-num {
+    grid-row: auto;
+  }
+
+  .steps p {
+    margin-top: 0;
+  }
+}
+
+/* ---------- 18. Über uns ---------- */
+
+.founders {
+  display: grid;
+  gap: var(--s-5) var(--col-gap);
+  margin-top: var(--s-5);
+}
+
+@media (min-width: 40rem) {
+  .founders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Foto-Platzhalter (A2): Seitenverhältnis wie das spätere Foto, damit nichts springt */
+.founder-photo {
+  display: grid;
+  place-items: center;
+  max-width: 20rem;
+  aspect-ratio: 4 / 5;
+  padding: var(--s-3);
+  border: 1.5px dashed var(--todo-border);
+  border-radius: var(--radius-sheet);
+  background: var(--todo-bg);
+  color: var(--todo-ink);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.founder h3 {
+  margin-top: var(--s-3);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.founder-role {
+  margin-top: .375rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.founder .platzhalter {
+  margin-top: var(--s-2);
+}
+
+.principles {
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+}
+
+.principles li {
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.principles p {
+  max-width: 44ch;
+}
+
+/* ---------- 19. FAQ ---------- */
+
+.faq-list {
+  margin-top: var(--s-5);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.faq {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.faq summary {
+  position: relative;
+  display: block;
+  padding: 1.25rem 3rem 1.25rem 0;
+  font-family: var(--serif);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus, das sich beim Öffnen zum Kreuz dreht */
+.faq summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: .5rem;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -.5rem;
+  background:
+    linear-gradient(var(--copper), var(--copper)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--copper), var(--copper)) center / 1.5px 100% no-repeat;
+  transition: transform 200ms var(--ease-out);
+}
+
+.faq[open] summary::after {
+  transform: rotate(45deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq summary:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--copper);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .22em;
+  }
+}
+
+.faq-answer {
+  max-width: 62ch;
+  padding: 0 3rem var(--s-3) 0;
+  color: var(--ink-2);
+}
+
+.faq-answer p + p {
+  margin-top: var(--s-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq[open] .faq-answer {
+    animation: faq-in 200ms var(--ease-out);
+  }
+}
+
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.faq-more {
+  margin-top: var(--s-4);
+  color: var(--ink-2);
+}
+
+/* ---------- 21. Kontakt & Formular ---------- */
+
+.contact-grid {
+  display: grid;
+  gap: var(--s-5) var(--col-gap);
+  margin-top: var(--s-5);
+}
+
+@media (min-width: 56rem) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: start;
+  }
+}
+
+.form-card {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sheet);
+  background: var(--sheet);
+}
+
+.form-title {
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+}
+
+.form-required {
+  margin-top: .5rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.form-noscript {
+  margin-top: var(--s-2);
+}
+
+.no-js #kontakt-form {
+  display: none;
+}
+
+.field {
+  margin-top: var(--s-3);
+}
+
+.field label {
+  display: block;
+  margin-bottom: .375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.req {
+  color: var(--copper);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.hint {
+  margin: -.125rem 0 .5rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: .75rem .875rem;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.field textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.field select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231C1F1E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .9rem center;
+  background-size: 12px 8px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--ink);
+  outline: 2px solid var(--copper);
+  outline-offset: 1px;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.field-error {
+  margin-top: .5rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--error);
+}
+
+/* Honigtopf gegen Spam: für Menschen unsichtbar, für Screenreader ausgeblendet */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.form-send-note {
+  flex: 1 1 16rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.form-privacy {
+  margin-top: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.form-privacy a,
+.contact-direct a {
+  color: var(--ink);
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  margin-top: var(--s-2);
+  padding: .75rem 1rem;
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.form-status.is-success {
+  background: var(--copper-soft);
+  color: var(--ink);
+}
+
+.form-status.is-error {
+  background: #F8E3E0; /* Fehlerrot darauf 6,0:1 */
+  color: var(--error);
+}
+
+.form-success h3 {
+  font-size: var(--fs-lg);
+}
+
+.form-success p {
+  margin-top: .5rem;
+  color: var(--ink-2);
+}
+
+.contact-direct > p {
+  max-width: 36ch;
+  color: var(--ink-2);
+}
+
+.contact-lines {
+  margin-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.contact-lines > div {
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-lines dt {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.contact-lines dd {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.contact-lines a {
+  display: inline-block;
+  padding-block: .25rem;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-lines a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--copper);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+}
+
 /* ---------- 20. Footer ---------- */
 
 .site-footer {
@@ -1563,6 +2130,8 @@ a {
 }
 
 .platzhalter-inline {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   padding: .05em .4em;
   border: 1px dashed var(--todo-border);
   border-radius: 3px;

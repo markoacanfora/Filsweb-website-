@@ -296,14 +296,75 @@
   if (form) {
     var status = form.querySelector(".form-status");
     var submitBtn = form.querySelector('button[type="submit"]');
+    var sendNote = form.querySelector("[data-send-note]");
     var formspreeReady = form.action.indexOf(FORMSPREE_PLACEHOLDER) === -1;
+    var requiredFields = [].slice.call(form.querySelectorAll("[required]"));
+
+    // Der Hinweis „E-Mail-Programm öffnet sich" gilt nur, solange Formspree fehlt
+    if (formspreeReady && sendNote) sendNote.hidden = true;
 
     var showStatus = function (message, isError) {
       if (!status) return;
       status.textContent = message;
       status.classList.remove("is-error", "is-success");
-      status.classList.add(isError ? "is-error" : "is-success");
+      if (message) status.classList.add(isError ? "is-error" : "is-success");
     };
+
+    // Telefon (mind. 6 Ziffern) oder E-Mail (etwas@etwas.de)
+    var looksLikeContact = function (value) {
+      if (value.indexOf("@") !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      return value.replace(/\D/g, "").length >= 6;
+    };
+
+    var errorFor = function (field) {
+      var value = field.value.trim();
+      if (!value) return field.getAttribute("data-error") || "Bitte füllen Sie dieses Feld aus.";
+      if (field.getAttribute("data-check") === "kontakt" && !looksLikeContact(value)) {
+        return "Das sieht weder nach einer Telefonnummer noch nach einer E-Mail-Adresse aus. Bitte prüfen Sie Ihre Angabe.";
+      }
+      return "";
+    };
+
+    // Fehlertext unter dem Feld zeigen und per aria-describedby mit dem Feld verbinden
+    var setError = function (field, message) {
+      var errorId = field.id + "-error";
+      var box = document.getElementById(errorId);
+      var described = (field.getAttribute("aria-describedby") || "").split(" ").filter(function (id) {
+        return id && id !== errorId;
+      });
+      if (message) {
+        described.push(errorId);
+        field.setAttribute("aria-invalid", "true");
+      } else {
+        field.removeAttribute("aria-invalid");
+      }
+      if (box) {
+        box.textContent = message;
+        box.hidden = !message;
+      }
+      if (described.length) field.setAttribute("aria-describedby", described.join(" "));
+      else field.removeAttribute("aria-describedby");
+    };
+
+    var validate = function () {
+      var firstInvalid = null;
+      requiredFields.forEach(function (field) {
+        var message = errorFor(field);
+        setError(field, message);
+        if (message && !firstInvalid) firstInvalid = field;
+      });
+      return firstInvalid;
+    };
+
+    // Beim Tippen nur Fehler entfernen, nie neue zeigen. Geprüft wird beim Verlassen des Feldes
+    requiredFields.forEach(function (field) {
+      field.addEventListener("input", function () {
+        if (field.getAttribute("aria-invalid") === "true" && !errorFor(field)) setError(field, "");
+      });
+      field.addEventListener("blur", function () {
+        if (field.getAttribute("aria-invalid") === "true") setError(field, errorFor(field));
+      });
+    });
 
     var buildMailto = function () {
       var data = new FormData(form);
@@ -323,16 +384,19 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      var firstInvalid = validate();
+      if (firstInvalid) {
+        showStatus("Bitte prüfen Sie die markierten Felder.", true);
+        firstInvalid.focus();
         return;
       }
+      showStatus("", false);
 
       // Formspree noch nicht eingerichtet → mailto-Fallback oder Hinweis
       if (!formspreeReady) {
         if (FALLBACK_EMAIL) {
           window.location.href = buildMailto();
-          showStatus("Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Einfach absenden.", false);
+          showStatus("Ihr E-Mail-Programm sollte sich jetzt mit der fertigen Nachricht öffnen. Schicken Sie sie dort ab. Falls sich nichts tut, schreiben Sie uns direkt an " + FALLBACK_EMAIL + ".", false);
         } else {
           showStatus("Das Formular ist noch nicht freigeschaltet. Rufen Sie uns gern direkt an: +49 151 20467972.", true);
         }
