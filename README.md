@@ -98,6 +98,19 @@ Platzhalter `<div class="founder-photo">…</div>` ersetzen durch:
 
 Das Layout ist darauf vorbereitet, nichts verschiebt sich.
 
+### 6. Komprimierung prüfen (empfohlen)
+
+Die meisten Hoster komprimieren HTML, CSS und JavaScript automatisch (gzip
+oder Brotli). So prüfst du es nach dem Hochladen:
+
+1. Die Seite im Browser öffnen und F12 drücken.
+2. Im Reiter **Netzwerk** die Seite neu laden und `index.html` anklicken.
+3. Unter den Antwort-Headern muss `content-encoding: gzip` oder `br` stehen.
+
+Falls nicht, in der Verwaltung des Hosters einschalten oder dort nachfragen.
+Ohne Komprimierung lädt die Seite auf dem Handy merklich langsamer
+(Messwerte in `IMPLEMENTATION_REPORT.md`).
+
 ## Pflege
 
 - **FAQ und Suchmaschinen:** Im `<head>` von `index.html` stehen die

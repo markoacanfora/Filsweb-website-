@@ -29,7 +29,8 @@
       header.classList.toggle("is-scrolled", window.scrollY > 8);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    // Erst nach dem ersten Bild prüfen: scrollY beim Start zu lesen erzwingt ein zusätzliches Layout
+    requestAnimationFrame(function () { setTimeout(onScroll, 0); });
   }
 
   if (toggle && nav) {

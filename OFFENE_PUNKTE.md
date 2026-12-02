@@ -1,6 +1,6 @@
 # OFFENE_PUNKTE.md – fehlende Informationen, Entscheidungen, Assets
 
-Filsweb-Website · Stand 02.12.2026 (Phase 2 abgeschlossen) · Branch `website-v1`
+Filsweb-Website · Stand 02.12.2026 (Phase 5 abgeschlossen, Bericht in `IMPLEMENTATION_REPORT.md`) · Branch `website-v1`
 
 **So ist die Liste gemeint:** Jeder Punkt hat eine Kennung (E = Entscheidung, I = Information, A = Asset, T = Technik, R = Recht). Wo im Code etwas fehlt, steht dort sichtbar `[[PLATZHALTER: …]]` mit derselben Kennung. Die Spalte „Bis dahin" beschreibt, wie die Seite sich verhält, solange der Punkt offen ist.
 
@@ -77,9 +77,10 @@ Die vier FAQ-Antworten mit Platzhalter fehlen bewusst in den strukturierten Date
 
 | ID | Punkt | Bis dahin | Status |
 |---|---|---|---|
-| T1 | Lighthouse-Messung | Node.js v26 liegt unter `C:\Program Files\nodejs`. Lighthouse läuft in Phase 4 über `npx lighthouse` | gelöst 02.12.2026 |
+| T1 | Lighthouse-Messung | In Phase 4 gemessen (Lighthouse 13.7, mobil), alt und neu im Vergleich. Werte in `IMPLEMENTATION_REPORT.md`, Abschnitt 5 | **erledigt 02.12.2026** |
 | T2 | Hochladen: nur die Website-Dateien, nicht `*.md`, `_entwurf/`, `.git/` | Liste steht in der README unter „Hochladen" | **erledigt 02.12.2026** |
 | T3 | Formular-ID für Formspree (oder einen EU-Dienst) in `index.html` und `bewertungen.html` eintragen | mailto-Weg mit ehrlichem Hinweis, siehe I9 | offen |
+| T4 | Komprimierung (gzip oder Brotli) und Browser-Caching beim Hoster aktivieren | Die Seite funktioniert auch ohne, lädt auf dem Handy dann aber langsamer (Messwerte im Bericht). Prüfen: README, Schritt 6 unter „Vor dem Livegang" | offen, mit I11 klären |
 
 ## Recht (R)
 

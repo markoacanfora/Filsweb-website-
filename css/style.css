@@ -1836,9 +1836,10 @@ img.founder-photo {
   margin-top: var(--s-5);
 }
 
+/* Die rechte Spalte nie schmaler als 16rem: sonst bricht die E-Mail-Adresse mitten im Wort */
 @media (min-width: 56rem) {
   .contact-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 7fr) minmax(16rem, 4fr);
     align-items: start;
   }
 }
@@ -2043,9 +2044,11 @@ img.founder-photo {
   overflow-wrap: anywhere;
 }
 
+/* Tippfläche 44 px hoch; die negativen Ränder halten die Zeile so hoch wie vorher */
 .contact-lines a {
   display: inline-block;
-  padding-block: .25rem;
+  padding-block: .5rem;
+  margin-block: -.25rem;
   text-decoration: none;
 }
 
@@ -2229,7 +2232,19 @@ img.founder-photo {
   }
 }
 
-@media (min-width: 48rem) {
+/* Tablet: Marke über die volle Breite, darunter die drei Linklisten.
+   Vier Spalten erst ab 64rem, sonst passen „Bewertungsaufsteller“ und die E-Mail-Adresse nicht. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
   .footer-grid {
     grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
   }
