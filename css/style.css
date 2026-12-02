@@ -127,8 +127,9 @@ svg {
   max-width: 100%;
 }
 
-ul[class],
-ol[class] {
+/* :where() hält die Spezifität bei null, damit Klassen-Regeln
+   (z. B. .dialog, .note-checks) ihren eigenen Innenabstand behalten */
+:where(ul[class], ol[class]) {
   list-style: none;
   padding: 0;
 }
@@ -904,6 +905,15 @@ a {
   color: var(--ink-2);
 }
 
+/* „Unterschrift": die Doppelwelle aus dem Logo */
+.note-sign::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M2 8c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5' fill='none' stroke='%231C1F1E' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M2 15c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5' fill='none' stroke='%239A4220' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
 /* Einmalige Sequenz der Hero-Abbildung (nur mit JavaScript, sonst sofort Endzustand) */
 .js .hero-figure .wave-cover {
   display: block;
@@ -1172,6 +1182,267 @@ a {
   margin-top: var(--s-2);
 }
 
+/* ---------- 14. Beispielgespräch ---------- */
+
+.demo {
+  margin-top: var(--s-5);
+}
+
+.demo-label {
+  max-width: none;
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.demo-label strong {
+  color: var(--copper);
+}
+
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-2);
+}
+
+.no-js .demo-bar {
+  display: none;
+}
+
+.demo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.demo-tab {
+  min-height: 2.75rem;
+  margin-bottom: -1px;
+  padding: .5rem .875rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-weight: 600;
+  color: var(--ink-2);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.demo-tab:first-child {
+  padding-left: 0;
+}
+
+.demo-tab[aria-selected="true"] {
+  border-bottom-color: var(--copper);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .demo-tab:hover {
+    color: var(--ink);
+  }
+}
+
+.demo-controls {
+  display: flex;
+  align-items: center;
+  gap: .5rem var(--s-2);
+}
+
+.demo-play .icon-pause,
+.demo-play.is-playing .icon-play {
+  display: none;
+}
+
+.demo-play.is-playing .icon-pause {
+  display: block;
+}
+
+.demo-play {
+  min-width: 9.5rem;
+}
+
+.text-button {
+  min-height: 2.75rem;
+  padding: .5rem .25rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--copper);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-button:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Ohne JavaScript: alle drei Gespräche untereinander, mit Überschrift */
+.demo-panel + .demo-panel {
+  margin-top: var(--s-5);
+}
+
+.demo-panel-title {
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-lg);
+}
+
+.js .demo-panel-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Mit JavaScript: Reiter. Alle Gespräche liegen übereinander, die Höhe bleibt beim Umschalten gleich */
+.js .demo-panels {
+  display: grid;
+}
+
+.js .demo-panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+}
+
+/* Das Blatt füllt die Höhe des längsten Gesprächs. Der freie Platz liegt
+   unten im Blatt statt als Lücke darunter */
+.js .figure-sheet--demo {
+  flex: 1;
+  grid-template-rows: auto 1fr;
+}
+
+.js .demo-panel.is-inactive {
+  visibility: hidden;
+}
+
+.demo-panel:focus-visible {
+  outline-offset: 6px;
+}
+
+@media (min-width: 56rem) {
+  .figure-sheet--demo,
+  .js .figure-sheet--demo {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: none;
+  }
+}
+
+.dialog {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 56rem) {
+  .dialog {
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+}
+
+.line q {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.line .who {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 1.25rem;
+}
+
+/* Ab 40rem steht der Sprecher links neben dem Satz, auf der Grundlinie der ersten Zeile */
+@media (min-width: 40rem) {
+  .line {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1.25rem;
+  }
+}
+
+/* Sprech-Anzeige: läuft nur, solange eine Zeile „gesprochen" wird */
+.talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: .75rem;
+}
+
+.talk i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleY(.35);
+}
+
+.line.is-active .talk i {
+  animation: talk 480ms ease-in-out infinite alternate;
+}
+
+.line.is-active .talk i:nth-child(2) { animation-delay: -160ms; }
+.line.is-active .talk i:nth-child(3) { animation-delay: -320ms; }
+.line.is-active .talk i:nth-child(4) { animation-delay: -80ms; }
+
+@keyframes talk {
+  to { transform: scaleY(1); }
+}
+
+/* Zustände der Sequenz: Platz ist reserviert, es ändert sich nur die Deckkraft */
+.js .demo.is-ready .line,
+.js .demo.is-ready .note-fields dd,
+.js .demo.is-ready .note-sign {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+
+.js .demo.is-ready .box path {
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.js .demo.is-ready .line.is-shown,
+.js .demo.is-ready .note-fields dd.is-filled,
+.js .demo.is-ready .is-complete .note-sign {
+  opacity: 1;
+  transform: none;
+}
+
+.js .demo.is-ready .is-checked .box path {
+  opacity: 1;
+  transform: none;
+}
+
+.js .demo .is-resetting *,
+.js .demo .is-resetting {
+  transition: none !important;
+}
+
+.demo-cta {
+  margin-top: var(--s-5);
+}
+
 /* ---------- 20. Footer ---------- */
 
 .site-footer {
@@ -1310,6 +1581,7 @@ a {
   *::after {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
     transition-delay: 0ms !important;
   }
@@ -1323,7 +1595,16 @@ a {
   }
 
   [data-step],
-  .box path {
+  .box path,
+  .demo .line,
+  .demo .note-fields dd,
+  .demo .note-sign {
     opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .demo-bar,
+  .talk {
+    display: none !important;
   }
 }

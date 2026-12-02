@@ -2,8 +2,9 @@
    1. Konfiguration (Formular)
    2. Header-Zustand und Navigation (mobil)
    3. Hero-Abbildung: einmalige Sequenz
-   4. Kontaktformular (Formspree, sonst mailto-Fallback)
-   5. Jahreszahl im Footer
+   4. Beispielgespräch: Reiter, Abspielen/Pause, Neu starten
+   5. Kontaktformular (Formspree, sonst mailto-Fallback)
+   6. Jahreszahl im Footer
 */
 
 (function () {
@@ -91,7 +92,205 @@
     }
   }
 
-  /* ---------- 4. Kontaktformular ---------- */
+  /* ---------- 4. Beispielgespräch (Demo-Stufe A) ----------
+     Zeilen erscheinen nacheinander, die Notiz füllt sich, sobald eine Zeile
+     „ausgesprochen" ist. Startet einmal von selbst, wenn das Gespräch ins Bild
+     kommt. Pause, Weiter, Neu starten und Reiter (Pfeiltasten) sind bedienbar.
+     Der ganze Text steht immer im HTML, Screenreader lesen ihn vollständig. */
+  var demo = document.querySelector("[data-demo]");
+
+  if (demo) {
+    var tabs = [].slice.call(demo.querySelectorAll('[role="tab"]'));
+    var panels = [].slice.call(demo.querySelectorAll('[role="tabpanel"]'));
+    var playBtn = demo.querySelector(".demo-play");
+    var playLabel = demo.querySelector(".demo-play-label");
+    var restartBtn = demo.querySelector(".demo-restart");
+    var current = 0;
+    var step = 0;
+    var timer = null;
+    var state = "idle"; // idle | playing | paused | done | static
+    var resumeOnShow = false;
+    var labels = { idle: "Abspielen", playing: "Pause", paused: "Weiter", done: "Nochmal abspielen", "static": "Abspielen" };
+
+    var talk = document.createElement("span");
+    talk.className = "talk";
+    talk.setAttribute("aria-hidden", "true");
+    talk.innerHTML = "<i></i><i></i><i></i><i></i>";
+
+    var linesOf = function (panel) {
+      return [].slice.call(panel.querySelectorAll(".line"));
+    };
+
+    var setState = function (next) {
+      state = next;
+      playLabel.textContent = labels[state];
+      playBtn.classList.toggle("is-playing", state === "playing");
+    };
+
+    var fill = function (panel, line) {
+      (line.getAttribute("data-fill") || "").split(" ").forEach(function (key) {
+        if (!key) return;
+        var target = panel.querySelector('[data-key="' + key + '"]');
+        if (target) target.classList.add(target.tagName === "DD" ? "is-filled" : "is-checked");
+      });
+    };
+
+    var removeTalk = function () {
+      if (talk.parentNode) talk.parentNode.removeChild(talk);
+    };
+
+    var reset = function (panel) {
+      clearTimeout(timer);
+      removeTalk();
+      panel.classList.add("is-resetting");
+      [].slice.call(panel.querySelectorAll(".is-shown, .is-active, .is-filled, .is-checked")).forEach(function (el) {
+        el.classList.remove("is-shown", "is-active", "is-filled", "is-checked");
+      });
+      panel.classList.remove("is-complete");
+      void panel.offsetWidth; // Zustand ohne Übergang übernehmen
+      panel.classList.remove("is-resetting");
+      step = 0;
+    };
+
+    var showAll = function (panel) {
+      linesOf(panel).forEach(function (line) {
+        line.classList.add("is-shown");
+        fill(panel, line);
+      });
+      panel.classList.add("is-complete");
+    };
+
+    var duration = function (line) {
+      var chars = line.textContent.length;
+      return Math.min(4600, Math.max(1500, 700 + chars * 38));
+    };
+
+    var advance = function () {
+      var panel = panels[current];
+      var lines = linesOf(panel);
+      if (step > 0) {
+        lines[step - 1].classList.remove("is-active");
+        fill(panel, lines[step - 1]);
+      }
+      if (step >= lines.length) {
+        removeTalk();
+        panel.classList.add("is-complete");
+        setState("done");
+        return;
+      }
+      var line = lines[step];
+      step += 1;
+      line.classList.add("is-shown", "is-active");
+      line.querySelector(".who").appendChild(talk);
+      timer = setTimeout(advance, duration(line));
+    };
+
+    var play = function () {
+      if (state === "done" || state === "static") reset(panels[current]);
+      setState("playing");
+      advance();
+    };
+
+    var pause = function () {
+      clearTimeout(timer);
+      var active = panels[current].querySelector(".line.is-active");
+      if (active) active.classList.remove("is-active");
+      setState("paused");
+    };
+
+    var resume = function () {
+      setState("playing");
+      var lines = linesOf(panels[current]);
+      if (step > 0) lines[step - 1].classList.add("is-active");
+      timer = setTimeout(advance, 700);
+    };
+
+    var select = function (index, focusTab) {
+      clearTimeout(timer);
+      reset(panels[current]);
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].classList.toggle("is-inactive", !on);
+      });
+      current = index;
+      if (focusTab) tabs[index].focus();
+      if (reduceMotion.matches) {
+        showAll(panels[current]);
+        setState("static");
+      } else {
+        reset(panels[current]);
+        setState("idle");
+        play();
+      }
+    };
+
+    // Ausgangszustand
+    demo.classList.add("is-ready");
+    panels.forEach(function (panel, i) {
+      panel.classList.toggle("is-inactive", i !== 0);
+    });
+
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+      showAll(panels[0]);
+      setState("static");
+    } else {
+      setState("idle");
+      // Startet, sobald das Gespräch das untere Drittel des Fensters verlassen hat.
+      // Bewusst kein Schwellenwert in Prozent der Höhe: auf kleinen Bildschirmen
+      // ist das Gespräch höher als das Fenster.
+      var demoObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          if (state === "idle") play();
+          demoObserver.disconnect();
+        });
+      }, { rootMargin: "0px 0px -30% 0px" });
+      demoObserver.observe(demo.querySelector(".demo-panels"));
+    }
+
+    playBtn.addEventListener("click", function () {
+      if (state === "playing") pause();
+      else if (state === "paused") resume();
+      else play();
+    });
+
+    restartBtn.addEventListener("click", function () {
+      reset(panels[current]);
+      setState("idle");
+      play();
+    });
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        if (i !== current) select(i, false);
+      });
+      tab.addEventListener("keydown", function (e) {
+        var to = null;
+        if (e.key === "ArrowRight") to = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") to = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") to = 0;
+        else if (e.key === "End") to = tabs.length - 1;
+        if (to === null) return;
+        e.preventDefault();
+        select(to, true);
+      });
+    });
+
+    // Im Hintergrund-Tab anhalten, beim Zurückkommen weiterlaufen lassen
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && state === "playing") {
+        pause();
+        resumeOnShow = true;
+      } else if (!document.hidden && resumeOnShow) {
+        resumeOnShow = false;
+        resume();
+      }
+    });
+  }
+
+  /* ---------- 5. Kontaktformular ---------- */
   var form = document.getElementById("kontakt-form");
 
   if (form) {
@@ -167,7 +366,7 @@
     });
   }
 
-  /* ---------- 5. Jahreszahl ---------- */
+  /* ---------- 6. Jahreszahl ---------- */
   var year = String(new Date().getFullYear());
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = year;
