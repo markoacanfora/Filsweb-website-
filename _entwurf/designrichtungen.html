@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Drei Designrichtungen – Filsweb (Entwurf, Phase 1)</title>
+  <script>
+    /* Animationen nur vorbereiten, wenn Bewegung erwünscht ist – sonst sofort Endzustand. */
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
+  </script>
+  <style>
+    /* =========================================================
+       Entwurfsseite Phase 1 – gehört NICHT zur Website.
+       Schriften: A echt (Manrope, lokal). B und C mit installierten
+       Systemschriften angenähert (Sitka, Segoe UI, Bahnschrift, Consolas).
+       ========================================================= */
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url("../fonts/manrope-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --page: #ECECE8;
+      --doc-ink: #1D1D1B;
+      --doc-ink2: #5B5B56;
+      --doc-line: #D5D5CF;
+      --fA: "Manrope", system-ui, sans-serif;
+      --fB-serif: "Newsreader", "Sitka Heading", "Sitka Text", Georgia, serif;
+      --fB-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      --fC-sans: "Barlow", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+      --fC-mono: "IBM Plex Mono", Consolas, "Cascadia Mono", monospace;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--doc-ink); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Dokument-Rahmen (neutral) ---------- */
+    .doc-head { padding: 44px 0 8px; }
+    .doc-kicker { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--doc-ink2); }
+    .doc-head h1 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.15; letter-spacing: -.01em; margin: 8px 0 12px; }
+    .doc-head p.lead { max-width: 72ch; color: var(--doc-ink2); }
+    .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .toc a { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--doc-line); color: inherit; text-decoration: none; font-weight: 600; font-size: 15px; }
+    .toc a.rec { background: var(--doc-ink); border-color: var(--doc-ink); color: #fff; }
+    .toc a:focus-visible, .replay:focus-visible { outline: 2px solid var(--doc-ink); outline-offset: 2px; }
+    .doc-note { margin-top: 18px; font-size: 14px; color: var(--doc-ink2); max-width: 80ch; padding: 10px 14px; background: #F6F6F3; border: 1px dashed #B9B9B1; border-radius: 8px; }
+
+    .dir-block { padding: 40px 0 12px; margin-top: 28px; border-top: 1px solid var(--doc-line); scroll-margin-top: 12px; }
+    .dir-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .letter { width: 32px; height: 32px; border-radius: 50%; background: var(--doc-ink); color: #fff; display: grid; place-items: center; font-weight: 700; }
+    .dir-top h2 { font-size: 26px; letter-spacing: -.01em; }
+    .badge { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--doc-line); }
+    .badge.rec { background: var(--doc-ink); border-color: var(--doc-ink); color: #fff; }
+    .brk { flex-basis: 100%; height: 0; }
+    .idea { color: var(--doc-ink2); max-width: 76ch; }
+
+    .frame { background: #fff; border: 1px solid var(--doc-line); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 28px 56px -30px rgba(0,0,0,.35); }
+    .frame-bar { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #F7F7F5; border-bottom: 1px solid var(--doc-line); font-size: 12.5px; color: var(--doc-ink2); }
+    .frame-bar .dots { display: flex; gap: 6px; }
+    .frame-bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: #D8D8D2; }
+    .frame-bar .url { flex: 1; max-width: 340px; margin: 0 auto; text-align: center; background: #fff; border: 1px solid var(--doc-line); border-radius: 6px; padding: 2px 10px; }
+    .replay { font: inherit; font-size: 12.5px; font-weight: 600; color: var(--doc-ink); background: #fff; border: 1px solid var(--doc-line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+    .replay:hover { border-color: var(--doc-ink); }
+
+    .details { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; margin-top: 18px; }
+    .pd { background: #fff; border: 1px solid var(--doc-line); border-radius: 10px; padding: 16px 18px; }
+    .pd h3 { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doc-ink2); margin-bottom: 10px; }
+    .sw { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 2px 10px; padding: 6px 0; border-top: 1px solid #EEEEEA; font-size: 13.5px; }
+    .sw:first-of-type { border-top: 0; }
+    .chipc { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); }
+    .sw code { font: 12px Consolas, monospace; color: var(--doc-ink2); margin-left: 6px; }
+    .sw .cr { font-size: 12.5px; color: var(--doc-ink2); text-align: right; }
+    .type-aa { font-size: 52px; line-height: 1; margin-bottom: 8px; }
+    .type-name { font-weight: 700; font-size: 14px; }
+    .type-sub { font-size: 12.5px; color: var(--doc-ink2); margin-bottom: 10px; }
+    .type-h { font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
+    .type-p { font-size: 15px; line-height: 1.5; color: #3F3F3B; }
+    .type-l { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; margin-top: 8px; color: var(--doc-ink2); }
+    .pd p.small { font-size: 14px; color: #3F3F3B; }
+    .pd p.small + p.small { margin-top: 8px; }
+    .scores { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 10px; font-size: 13.5px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #EEEEEA; }
+    .scores .d { letter-spacing: 2px; color: var(--doc-ink); }
+    .scores .d .off { color: #CFCFC8; }
+    .scores .sum { font-weight: 700; border-top: 1px solid #EEEEEA; padding-top: 4px; }
+
+    .doc-foot { margin: 44px 0 60px; padding: 22px 24px; background: #fff; border: 1px solid var(--doc-line); border-radius: 12px; }
+    .doc-foot h2 { font-size: 20px; margin-bottom: 8px; }
+    .doc-foot p { color: #3F3F3B; max-width: 80ch; }
+    .doc-foot p + p { margin-top: 8px; }
+
+    @media (max-width: 900px) { .details { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .wrap { padding: 0 12px; } .frame-bar .url { display: none; } .frame-bar { justify-content: space-between; } }
+
+    /* ---------- Gemeinsame Mock-Bausteine ---------- */
+    .site { container-type: inline-size; overflow: hidden; position: relative; }
+    .s-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .nav { display: flex; align-items: center; white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+    .menu-btn { display: none; flex-direction: column; gap: 4px; padding: 10px; }
+    .menu-btn i { width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
+    .m-h1 { text-wrap: balance; }
+    .ctas { display: flex; flex-wrap: wrap; align-items: center; }
+
+    @keyframes up      { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes grow-x  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes uncover { from { transform: translateX(0); } to { transform: translateX(101%); } }
+    @keyframes bar     { 0% { transform: scaleY(.3); } 50% { transform: scaleY(1); } 100% { transform: scaleY(.5); } }
+    @keyframes pulse   { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+    @keyframes hl      { from { background-size: 0% 34%; } to { background-size: 100% 34%; } }
+
+    /* Vor dem Abspielen: Sequenz-Elemente verborgen (nur mit JS + Bewegung erlaubt) */
+    .js .site:not(.anim) .seq { opacity: 0; }
+    .anim .seq { animation: up .5s var(--ease) calc(var(--t, 0) * 1ms) both; }
+
+    /* ============== Richtung A – Klarheit ============== */
+    .dir-a {
+      --bg: #FBFBF9; --surface: #FFFFFF; --band: #F1F2EE; --ink: #18211E; --ink2: #4D5753;
+      --pri: #0E6B5C; --soft: #E5F0EC; --line: #E2E4DF;
+      font-family: var(--fA); color: var(--ink); background: var(--bg);
+    }
+    .dir-a .s-head { padding: 16px 44px; border-bottom: 1px solid var(--line); }
+    .dir-a .logo { font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+    .dir-a .nav { gap: 24px; font-size: 14.5px; font-weight: 600; color: var(--ink2); }
+    .dir-a .btn { border-radius: 999px; font-weight: 700; font-size: 15px; padding: 14px 22px; }
+    .dir-a .s-head .btn { padding: 10px 18px; font-size: 14px; }
+    .dir-a .btn-pri { background: var(--pri); color: #fff; }
+    .dir-a .btn-sec { background: #fff; color: var(--ink); border: 1px solid #C8CDC8; }
+    .dir-a .hero { display: grid; grid-template-columns: 1.04fr .96fr; gap: 56px; align-items: center; padding: 68px 44px 76px; }
+    .dir-a .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pri); }
+    .dir-a .m-h1 { font-size: clamp(32px, 4.5cqi, 54px); line-height: 1.08; letter-spacing: -.028em; font-weight: 800; margin: 14px 0 18px; }
+    .dir-a .lede { font-size: clamp(16px, 1.5cqi, 18.5px); line-height: 1.6; color: var(--ink2); max-width: 34em; }
+    .dir-a .ctas { gap: 12px; margin-top: 28px; }
+    .dir-a .note { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; color: var(--ink2); }
+    .dir-a .note svg { color: var(--pri); flex: none; }
+
+    .dir-a .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px rgba(24,33,30,.05), 0 30px 60px -30px rgba(24,33,30,.3); }
+    .dir-a .card-head { display: flex; align-items: center; gap: 12px; }
+    .dir-a .ava { width: 40px; height: 40px; border-radius: 12px; background: var(--soft); color: var(--pri); display: grid; place-items: center; flex: none; }
+    .dir-a .call-title { font-weight: 700; font-size: 15px; line-height: 1.3; }
+    .dir-a .call-sub { font-size: 13px; color: var(--ink2); }
+    .dir-a .tag { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--pri); background: var(--soft); padding: 4px 10px; border-radius: 999px; }
+    .dir-a .timer { font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+    .dir-a .wave { display: flex; align-items: center; gap: 3px; height: 44px; margin: 16px 2px 14px; }
+    .dir-a .wave i { flex: 1; height: calc(var(--h) * 1%); background: var(--pri); border-radius: 2px; opacity: .85; }
+    .dir-a.anim .wave i { animation: bar .6s ease-in-out calc(var(--i) * 22ms) 4 alternate; }
+    .dir-a .msgs { display: grid; gap: 10px; }
+    .dir-a .msg { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.45; }
+    .dir-a .msg .who { display: block; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink2); margin-bottom: 2px; }
+    .dir-a .msg.ki { background: var(--soft); border-top-left-radius: 4px; }
+    .dir-a .msg.caller { background: var(--band); margin-left: auto; border-top-right-radius: 4px; }
+    .dir-a .notebox { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .dir-a .note-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+    .dir-a .notebox dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin-top: 10px; font-size: 14px; }
+    .dir-a .notebox dt { color: var(--ink2); }
+    .dir-a .notebox dd { font-weight: 600; }
+    .dir-a .prio { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--ink); border-radius: 999px; padding: 1px 9px; }
+    .dir-a .done { display: flex; align-items: center; gap: 6px; color: var(--pri); text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .dir-a .caption { margin-top: 12px; text-align: center; font-size: 12.5px; color: var(--ink2); }
+
+    /* ============== Richtung B – Editorial ============== */
+    .dir-b {
+      --paper: #F6F4EF; --surface: #FFFFFF; --band: #ECE8DF; --ink: #1C1F1E; --ink2: #555B58;
+      --cu: #9A4220; --soft: #F3E5DC; --line: #DFDAD0;
+      font-family: var(--fB-sans); color: var(--ink); background: var(--paper);
+    }
+    .dir-b .s-head { padding: 18px 56px; border-bottom: 1px solid var(--line); }
+    .dir-b .logo { font-family: var(--fB-serif); font-size: 25px; font-weight: 500; letter-spacing: -.01em; }
+    .dir-b .nav { gap: 28px; font-size: 15.5px; }
+    .dir-b .btn-pri { background: var(--ink); color: var(--paper); border-radius: 3px; padding: 14px 22px; font-weight: 600; font-size: 15.5px; }
+    .dir-b .s-head .btn-pri { padding: 10px 16px; font-size: 14.5px; }
+    .dir-b .link { font-weight: 600; font-size: 15.5px; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .32em; }
+    .dir-b .hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 60px 56px 60px; }
+    .dir-b .margin { grid-column: 1 / 3; }
+    .dir-b .main { grid-column: 3 / 13; }
+    .dir-b .kicker { border-top: 1px solid var(--ink); padding-top: 12px; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cu); line-height: 1.5; }
+    .dir-b .m-h1 { font-family: var(--fB-serif); font-weight: 500; font-size: clamp(36px, 6.1cqi, 78px); line-height: 1.03; letter-spacing: -.02em; text-wrap: initial; }
+    .dir-b .m-h1 .ln { display: block; }
+    .dir-b .m-h1 em { font-style: italic; }
+    .dir-b .hero-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: end; margin-top: 30px; }
+    .dir-b .lede { font-size: clamp(17px, 1.6cqi, 19.5px); line-height: 1.55; color: var(--ink2); max-width: 32em; }
+    .dir-b .ctas { gap: 14px 26px; }
+    .dir-b .note { margin-top: 14px; font-size: 14px; color: var(--ink2); }
+    .dir-b figure { grid-column: 1 / 13; margin-top: 56px; border-top: 1px solid var(--ink); padding-top: 12px; }
+    .dir-b figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+    .dir-b .fig-no { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cu); }
+    .dir-b .fig-title { font-family: var(--fB-serif); font-style: italic; font-size: 20px; }
+    .dir-b .fig-meta { margin-left: auto; font-size: 13.5px; color: var(--ink2); }
+    .dir-b .panels { display: grid; grid-template-columns: 1fr 1fr 1.15fr; margin-top: 16px; border-top: 1px solid var(--line); }
+    .dir-b .panel { padding: 22px 26px 4px 0; }
+    .dir-b .panel + .panel { border-left: 1px solid var(--line); padding-left: 26px; }
+    .dir-b .p-step { display: flex; align-items: baseline; gap: 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+    .dir-b .p-step b { font-family: var(--fB-serif); font-style: italic; font-weight: 500; font-size: 24px; letter-spacing: 0; text-transform: none; color: var(--cu); }
+    .dir-b .wave-wrap { position: relative; overflow: hidden; margin-top: 16px; }
+    .dir-b .wave { display: flex; align-items: center; gap: 3px; height: 58px; }
+    .dir-b .wave i { flex: 1; height: calc(var(--h) * 1%); background: var(--cu); border-radius: 1px; max-width: 3px; }
+    .dir-b .cover { position: absolute; inset: 0; background: var(--paper); transform: translateX(101%); }
+    .js .dir-b:not(.anim) .cover { transform: translateX(0); }
+    .dir-b.anim .cover { animation: uncover 1s var(--ease) .75s both; }
+    .dir-b .p-text { margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink2); }
+    .dir-b .quote { margin-top: 14px; font-family: var(--fB-serif); font-size: 22px; line-height: 1.32; }
+    .dir-b .quote-by { margin-top: 6px; font-size: 13px; color: var(--ink2); }
+    .dir-b .reply { margin-top: 14px; padding-left: 12px; border-left: 2px solid var(--cu); font-size: 14.5px; line-height: 1.5; }
+    .dir-b .notecard { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); padding: 6px 18px 4px; }
+    .dir-b .notecard .row { display: grid; grid-template-columns: 7.2em 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .dir-b .notecard .row:last-child { border-bottom: 0; }
+    .dir-b .notecard dt { font-size: 13.5px; color: var(--ink2); }
+    .dir-b .notecard dd { font-size: 15px; font-weight: 600; }
+    .dir-b .chip { display: inline-block; background: var(--soft); color: var(--cu); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; padding: 1px 8px; border-radius: 2px; }
+
+    /* ============== Richtung C – Signal ============== */
+    .dir-c {
+      --bg: #F3F4F3; --surface: #FFFFFF; --band: #E9EBEA; --ink: #141618; --ink2: #50575A;
+      --y: #F2C12E; --line: #D8DCDB;
+      font-family: var(--fC-sans); color: var(--ink); background: var(--bg);
+    }
+    .dir-c .s-head { padding: 13px 40px; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .dir-c .logo { font-weight: 600; font-size: 20px; letter-spacing: .01em; }
+    .dir-c .nav { gap: 24px; font-size: 15px; font-weight: 500; color: var(--ink2); }
+    .dir-c .btn { border-radius: 6px; font-weight: 600; font-size: 15.5px; padding: 13px 20px; }
+    .dir-c .s-head .btn { padding: 9px 16px; font-size: 14.5px; }
+    .dir-c .btn-pri { background: var(--ink); color: #fff; }
+    .dir-c .btn-sec { border: 1px solid var(--ink); color: var(--ink); background: transparent; }
+    .dir-c .hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; padding: 56px 40px 64px; }
+    .dir-c .label { display: flex; align-items: center; gap: 8px; font-family: var(--fC-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+    .dir-c .label::before { content: ""; width: 9px; height: 9px; background: var(--y); flex: none; }
+    .dir-c .m-h1 { font-weight: 600; font-size: clamp(32px, 4.2cqi, 52px); line-height: 1.05; letter-spacing: -.012em; margin: 16px 0 18px; }
+    .dir-c .hl-h1 { background: linear-gradient(var(--y), var(--y)) no-repeat 0 88% / 100% 34%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .js .dir-c:not(.anim) .hl-h1 { background-size: 0% 34%; }
+    .dir-c.anim .hl-h1 { animation: hl .8s var(--ease) .45s both; }
+    .dir-c .lede { font-size: clamp(16px, 1.5cqi, 18.5px); line-height: 1.55; color: var(--ink2); max-width: 34em; }
+    .dir-c .ctas { gap: 12px; margin-top: 26px; }
+    .dir-c .note { margin-top: 16px; font-family: var(--fC-mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink2); }
+
+    .dir-c .console { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .dir-c .status { display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-bottom: 1px solid var(--line); background: #F8F9F8; font-family: var(--fC-mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink2); }
+    .dir-c .status .live { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+    .dir-c .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+    .dir-c.anim .dot { animation: pulse .8s ease-in-out 5; }
+    .dir-c .status .end { margin-left: auto; }
+    .dir-c .cols { display: grid; grid-template-columns: 1.4fr 1fr; }
+    .dir-c .log { display: grid; gap: 12px; align-content: start; padding: 14px 16px; border-right: 1px solid var(--line); }
+    .dir-c .line { display: grid; grid-template-columns: 46px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.45; }
+    .dir-c .ts { font-family: var(--fC-mono); font-size: 11.5px; color: var(--ink2); padding-top: 2px; }
+    .dir-c .who { display: block; font-family: var(--fC-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink2); }
+    .dir-c .mk { position: relative; z-index: 0; white-space: nowrap; padding: 0 2px; }
+    .dir-c .mk::before { content: ""; position: absolute; inset: 2px -1px 1px; background: var(--y); border-radius: 2px; z-index: -1; transform-origin: left center; }
+    .js .dir-c:not(.anim) .mk::before { transform: scaleX(0); }
+    .dir-c.anim .mk::before { animation: grow-x .45s var(--ease) calc(var(--t, 0) * 1ms) both; }
+    .dir-c .cap { padding: 14px 16px; }
+    .dir-c .cap-title { font-family: var(--fC-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); margin-bottom: 6px; }
+    .dir-c .kv { padding: 8px 0; border-top: 1px solid var(--line); }
+    .dir-c .kv dt { font-family: var(--fC-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink2); }
+    .dir-c .kv dd { font-size: 15px; font-weight: 600; }
+    .dir-c .chip-y { display: inline-block; background: var(--y); color: var(--ink); font-family: var(--fC-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; }
+    .dir-c .foot { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; border-top: 1px solid var(--line); font-family: var(--fC-mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink2); }
+
+    /* ---------- Mock: schmale Breiten (Container Queries) ---------- */
+    @container (max-width: 880px) {
+      .nav { display: none; }
+      .menu-btn { display: inline-flex; }
+      .dir-a .s-head, .dir-c .s-head { padding: 12px 22px; }
+      .dir-b .s-head { padding: 14px 22px; }
+      .dir-a .hero, .dir-c .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px 22px 44px; }
+      .btn { white-space: normal; text-align: center; }
+      .dir-b .hero { padding: 36px 22px 40px; }
+      .dir-b .margin, .dir-b .main { grid-column: 1 / -1; }
+      .dir-b .margin { margin-bottom: 18px; }
+      .dir-b .hero-row { grid-template-columns: 1fr; gap: 22px; }
+      .dir-b figure { margin-top: 40px; }
+      .dir-b .fig-meta { margin-left: 0; }
+      .dir-b .panels { grid-template-columns: 1fr; }
+      .dir-b .panel { padding-right: 0; }
+      .dir-b .panel + .panel { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      .dir-c .cols { grid-template-columns: 1fr; }
+      .dir-c .log { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+    @container (max-width: 520px) {
+      .s-head .btn { display: none; }
+      .dir-a .msg { max-width: 100%; }
+      .dir-a .timer { display: none; }
+      .dir-a .card { padding: 16px; }
+      .dir-a .call-sub { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap doc-head">
+    <p class="doc-kicker">Filsweb · Website V1 · Phase 1 · Entwurf, nicht Teil der Website</p>
+    <h1>Drei Designrichtungen für die neue Startseite</h1>
+    <p class="lead">Alle drei zeigen dieselben Inhalte: Hero mit der empfohlenen Headline und eine Abbildung, die zeigt, was ein Voice Agent tut. Der Unterschied liegt nur in der Gestaltung. Die Animation läuft einmal ab, sobald ein Entwurf ins Bild kommt. Mit „Abspielen“ startet sie neu. Wenn Sie das Fenster schmaler ziehen, reagieren die Entwürfe wie auf dem Handy.</p>
+    <nav class="toc" aria-label="Richtungen">
+      <a href="#richtung-a">A · Klarheit</a>
+      <a href="#richtung-b" class="rec">B · Editorial (Empfehlung)</a>
+      <a href="#richtung-c">C · Signal</a>
+    </nav>
+    <p class="doc-note"><strong>Hinweis zu den Schriften:</strong> A zeigt die echte Schrift (Manrope liegt im Projekt). Für B und C habe ich Schriften verwendet, die auf diesem Rechner installiert sind: Sitka statt Newsreader, Segoe UI statt Source Sans 3, Bahnschrift statt Barlow, Consolas statt IBM Plex Mono. Die echten Schriften sehen ähnlich aus, sind aber feiner. Ich lade sie erst nach Ihrer Erlaubnis herunter. Alle Gesprächsinhalte sind erfundene Beispiele.</p>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===================== A ===================== -->
+    <section class="dir-block" id="richtung-a" aria-labelledby="t-a">
+      <div class="dir-top">
+        <span class="letter" aria-hidden="true">A</span>
+        <h2 id="t-a">Klarheit</h2>
+        <span class="badge">20 / 25 Punkte</span>
+        <span class="brk" aria-hidden="true"></span><p class="idea">Die Weiterentwicklung des Bestands: ruhig und aufgeräumt wie gute Software-Anbieter. Petrol und Manrope bleiben, eine Produktkarte zeigt das Beispielgespräch.</p>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="url">filsweb.de · Entwurf A</span>
+          <button class="replay" type="button" data-target="site-a">↻ Abspielen</button>
+        </div>
+        <div class="site dir-a" id="site-a">
+          <div class="s-head">
+            <span class="logo">
+              <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0E6B5C"/><path d="M6.5 11.5c2.5-3.5 5 3.5 7.5 0s5 3.5 7.5 0M6.5 17.5c2.5-3.5 5 3.5 7.5 0s5 3.5 7.5 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Filsweb
+            </span>
+            <span class="nav"><span>Lösungen</span><span>Voice Agents</span><span>So funktioniert’s</span><span>Über uns</span><span>FAQ</span><span>Kontakt</span></span>
+            <span class="btn btn-pri">Kostenloses Erstgespräch</span>
+            <span class="menu-btn" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="hero">
+            <div>
+              <p class="eyebrow seq" style="--t:0">Intelligente KI-Lösungen für Unternehmen</p>
+              <h3 class="m-h1 seq" style="--t:80">Erreichbar bleiben, ohne ständig selbst ans Telefon zu gehen.</h3>
+              <p class="lede seq" style="--t:160">Wir entwickeln KI-Voice-Agents, die Anrufe annehmen, Anliegen verstehen und strukturiert an Ihr Team weitergeben. Dazu Automatisierungen, die wiederkehrende Aufgaben im Hintergrund erledigen.</p>
+              <div class="ctas seq" style="--t:240">
+                <span class="btn btn-pri">Kostenloses Erstgespräch vereinbaren</span>
+                <span class="btn btn-sec"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6L11.5 7z" fill="currentColor"/></svg>Beispielgespräch ansehen</span>
+              </div>
+              <p class="note seq" style="--t:320"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Das Erstgespräch führen wir persönlich – unverbindlich und kostenlos.</p>
+            </div>
+
+            <div>
+              <div class="card">
+                <div class="card-head">
+                  <span class="ava" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span>
+                  <div>
+                    <p class="call-title">Eingehender Anruf</p>
+                    <p class="call-sub">Haustechnik Muster · KI-Assistent</p>
+                  </div>
+                  <span class="tag">Beispiel</span>
+                  <span class="timer">00:42</span>
+                </div>
+                <div class="wave" data-wave="46" data-seed="1" aria-hidden="true"></div>
+                <div class="msgs">
+                  <p class="msg ki seq" style="--t:300"><span class="who">KI-Assistent</span>Guten Tag, Sie sprechen mit dem KI-Assistenten von Haustechnik Muster. Wie kann ich helfen?</p>
+                  <p class="msg caller seq" style="--t:1250"><span class="who">Anrufer</span>Bei uns ist seit heute Morgen die Heizung aus.</p>
+                  <p class="msg ki seq" style="--t:2200"><span class="who">KI-Assistent</span>Das nehme ich gleich für das Team auf. Wie ist Ihr Name, und wie erreichen wir Sie?</p>
+                </div>
+                <div class="notebox seq" style="--t:3100">
+                  <p class="note-title">Notiz für Ihr Team <span class="done"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>erstellt</span></p>
+                  <dl>
+                    <dt>Anliegen</dt><dd>Heizung ausgefallen, seit heute Morgen</dd>
+                    <dt>Name</dt><dd>Herr Keller</dd>
+                    <dt>Rückruf</dt><dd>unter der Nummer des Anrufs</dd>
+                    <dt>Dringlichkeit</dt><dd><span class="prio">hoch</span></dd>
+                  </dl>
+                </div>
+              </div>
+              <p class="caption">Nachgestelltes Beispiel – kein Live-Gespräch.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="details">
+        <div class="pd">
+          <h3>Farben · Kontrast (WCAG)</h3>
+          <div class="sw"><span class="chipc" style="background:#FBFBF9"></span><span>Hintergrund<code>#FBFBF9</code></span><span class="cr">–</span></div>
+          <div class="sw"><span class="chipc" style="background:#F1F2EE"></span><span>Sekundärfläche<code>#F1F2EE</code></span><span class="cr">–</span></div>
+          <div class="sw"><span class="chipc" style="background:#18211E"></span><span>Text<code>#18211E</code></span><span class="cr">15,9 : 1</span></div>
+          <div class="sw"><span class="chipc" style="background:#4D5753"></span><span>Text sekundär<code>#4D5753</code></span><span class="cr">7,2 : 1</span></div>
+          <div class="sw"><span class="chipc" style="background:#0E6B5C"></span><span>Petrol (Primär)<code>#0E6B5C</code></span><span class="cr">6,2 : 1 · Weiß darauf 6,4 : 1</span></div>
+          <div class="sw"><span class="chipc" style="background:#E5F0EC"></span><span>Akzentfläche<code>#E5F0EC</code></span><span class="cr">Petrol darauf 5,5 : 1</span></div>
+        </div>
+        <div class="pd">
+          <h3>Schrift</h3>
+          <p class="type-aa" style="font-family:var(--fA);font-weight:800;letter-spacing:-.03em">Aa</p>
+          <p class="type-name">Manrope</p>
+          <p class="type-sub">eine Familie · liegt bereits lokal vor (24 KB)</p>
+          <p class="type-h" style="font-family:var(--fA);font-weight:800;letter-spacing:-.02em">Ihr Unternehmen bleibt erreichbar.</p>
+          <p class="type-p" style="font-family:var(--fA)">Ein Voice Agent nimmt Anrufe entgegen, versteht das Anliegen und hält das Wichtige für Sie fest.</p>
+          <p class="type-l" style="font-family:var(--fA);font-weight:700;color:#0E6B5C">So funktioniert’s</p>
+        </div>
+        <div class="pd">
+          <h3>Bewegung · Risiko · Bewertung</h3>
+          <p class="small"><strong>Bewegung:</strong> Das Gespräch spielt einmal ab: Wellenform, dann die Zeilen, dann die Notiz. Danach steht alles still.</p>
+          <p class="small"><strong>Größtes Risiko:</strong> austauschbar. Ein bekanntes Software-Muster, solide, aber nicht unverwechselbar.</p>
+          <div class="scores">
+            <span>Hochwertigkeit</span><span class="d" aria-hidden="true">●●●●<span class="off">●</span></span><span>4</span>
+            <span>Eigenständigkeit</span><span class="d" aria-hidden="true">●●<span class="off">●●●</span></span><span>2</span>
+            <span>Klarheit</span><span class="d" aria-hidden="true">●●●●●</span><span>5</span>
+            <span>Vertrauen</span><span class="d" aria-hidden="true">●●●●<span class="off">●</span></span><span>4</span>
+            <span>Umsetzbarkeit</span><span class="d" aria-hidden="true">●●●●●</span><span>5</span>
+            <span class="sum">Summe</span><span class="sum"></span><span class="sum">20</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== B ===================== -->
+    <section class="dir-block" id="richtung-b" aria-labelledby="t-b">
+      <div class="dir-top">
+        <span class="letter" aria-hidden="true">B</span>
+        <h2 id="t-b">Editorial</h2>
+        <span class="badge rec">Empfehlung · 23 / 25 Punkte</span>
+        <span class="brk" aria-hidden="true"></span><p class="idea">Wirkt wie eine gute Beratung, die Technik beherrscht: große Serifen-Überschriften auf warmem Papierton, Haarlinien, viel Weißraum. Produktdarstellungen erscheinen als „Abbildung“ mit Bildunterschrift. So wird die Ehrlichkeit Teil der Gestaltung.</p>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="url">filsweb.de · Entwurf B</span>
+          <button class="replay" type="button" data-target="site-b">↻ Abspielen</button>
+        </div>
+        <div class="site dir-b" id="site-b">
+          <div class="s-head">
+            <span class="logo">
+              <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 8c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5" fill="none" stroke="#1C1F1E" stroke-width="1.8" stroke-linecap="round"/><path d="M2 15c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5" fill="none" stroke="#9A4220" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Filsweb
+            </span>
+            <span class="nav"><span>Lösungen</span><span>Voice Agents</span><span>So funktioniert’s</span><span>Über uns</span><span>FAQ</span><span>Kontakt</span></span>
+            <span class="btn btn-pri">Kostenloses Erstgespräch</span>
+            <span class="menu-btn" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="hero">
+            <div class="margin">
+              <p class="kicker seq" style="--t:0">Intelligente KI-Lösungen für Unternehmen</p>
+            </div>
+            <div class="main">
+              <h3 class="m-h1">
+                <span class="ln seq" style="--t:60">Erreichbar bleiben,</span>
+                <span class="ln seq" style="--t:150"><em>ohne ständig selbst</em></span>
+                <span class="ln seq" style="--t:240">ans Telefon zu gehen.</span>
+              </h3>
+              <div class="hero-row">
+                <p class="lede seq" style="--t:360">Wir entwickeln KI-Voice-Agents, die Anrufe annehmen, Anliegen verstehen und strukturiert an Ihr Team weitergeben. Dazu Automatisierungen, die wiederkehrende Aufgaben im Hintergrund erledigen.</p>
+                <div class="seq" style="--t:440">
+                  <div class="ctas">
+                    <span class="btn btn-pri">Kostenloses Erstgespräch vereinbaren</span>
+                    <span class="link">Beispielgespräch ansehen →</span>
+                  </div>
+                  <p class="note">Das Erstgespräch führen wir persönlich – unverbindlich und kostenlos.</p>
+                </div>
+              </div>
+            </div>
+
+            <figure>
+              <figcaption>
+                <span class="fig-no">Abb. 1</span>
+                <span class="fig-title">Ein Anruf, vom ersten Satz bis zur Notiz</span>
+                <span class="fig-meta">Beispielgespräch, nachgestellt – kein Live-Gespräch</span>
+              </figcaption>
+              <div class="panels">
+                <div class="panel seq" style="--t:600">
+                  <p class="p-step"><b>1</b> Anruf angenommen</p>
+                  <div class="wave-wrap">
+                    <div class="wave" data-wave="40" data-seed="3" aria-hidden="true"></div>
+                    <span class="cover" aria-hidden="true"></span>
+                  </div>
+                  <p class="p-text">Der KI-Assistent meldet sich und sagt gleich zu Beginn, dass hier eine KI spricht.</p>
+                </div>
+                <div class="panel seq" style="--t:1500">
+                  <p class="p-step"><b>2</b> Anliegen verstanden</p>
+                  <p class="quote">„Bei uns ist seit heute Morgen die Heizung aus.“</p>
+                  <p class="quote-by">Anrufer, Haustechnik Muster</p>
+                  <p class="reply">Das nehme ich gleich für das Team auf. Wie ist Ihr Name, und wie erreichen wir Sie?</p>
+                </div>
+                <div class="panel seq" style="--t:2400">
+                  <p class="p-step"><b>3</b> Notiz für Ihr Team</p>
+                  <dl class="notecard">
+                    <div class="row"><dt>Anliegen</dt><dd>Heizung ausgefallen, seit heute Morgen</dd></div>
+                    <div class="row"><dt>Name</dt><dd>Herr Keller</dd></div>
+                    <div class="row"><dt>Rückruf</dt><dd>unter der Nummer des Anrufs</dd></div>
+                    <div class="row"><dt>Dringlichkeit</dt><dd><span class="chip">hoch</span></dd></div>
+                  </dl>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="details">
+        <div class="pd">
+          <h3>Farben · Kontrast (WCAG)</h3>
+          <div class="sw"><span class="chipc" style="background:#F6F4EF"></span><span>Papier (Hintergrund)<code>#F6F4EF</code></span><span class="cr">–</span></div>
+          <div class="sw"><span class="chipc" style="background:#ECE8DF"></span><span>Sekundärfläche<code>#ECE8DF</code></span><span class="cr">–</span></div>
+          <div class="sw"><span class="chipc" style="background:#1C1F1E"></span><span>Text · Buttons (Anthrazit)<code>#1C1F1E</code></span><span class="cr">15,1 : 1</span></div>
+          <div class="sw"><span class="chipc" style="background:#555B58"></span><span>Text sekundär<code>#555B58</code></span><span class="cr">6,3 : 1</span></div>
+          <div class="sw"><span class="chipc" style="background:#9A4220"></span><span>Kupfer (Akzent, sparsam)<code>#9A4220</code></span><span class="cr">6,0 : 1</span></div>
+          <div class="sw"><span class="chipc" style="background:#F3E5DC"></span><span>Akzentfläche<code>#F3E5DC</code></span><span class="cr">Kupfer darauf 5,4 : 1</span></div>
+        </div>
+        <div class="pd">
+          <h3>Schrift</h3>
+          <p class="type-aa" style="font-family:var(--fB-serif);font-weight:500">Aa</p>
+          <p class="type-name">Newsreader + Source Sans 3</p>
+          <p class="type-sub">Vorschau mit Sitka + Segoe UI angenähert</p>
+          <p class="type-h" style="font-family:var(--fB-serif);font-weight:500">Ihr Unternehmen bleibt <em>erreichbar.</em></p>
+          <p class="type-p" style="font-family:var(--fB-sans)">Ein Voice Agent nimmt Anrufe entgegen, versteht das Anliegen und hält das Wichtige für Sie fest.</p>
+          <p class="type-l" style="font-family:var(--fB-sans);font-weight:600;color:#9A4220">02 — Voice Agents</p>
+        </div>
+        <div class="pd">
+          <h3>Bewegung · Risiko · Bewertung</h3>
+          <p class="small"><strong>Bewegung:</strong> Die Headline erscheint Zeile für Zeile, die Wellenform wird gezeichnet, Abb. 1 baut sich in drei Schritten auf.</p>
+          <p class="small"><strong>Größtes Risiko:</strong> Die Gestaltung kann ins Traditionelle kippen. Gegenmittel: präzise Produktabbildungen, serifenlose Bedienelemente, Buttons in Anthrazit.</p>
+          <div class="scores">
+            <span>Hochwertigkeit</span><span class="d" aria-hidden="true">●●●●●</span><span>5</span>
+            <span>Eigenständigkeit</span><span class="d" aria-hidden="true">●●●●●</span><span>5</span>
+            <span>Klarheit</span><span class="d" aria-hidden="true">●●●●<span class="off">●</span></span><span>4</span>
+            <span>Vertrauen</span><span class="d" aria-hidden="true">●●●●●</span><span>5</span>
+            <span>Umsetzbarkeit</span><span class="d" aria-hidden="true">●●●●<span class="off">●</span></span><span>4</span>
+            <span class="sum">Summe</span><span class="sum"></span><span class="sum">23</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== C ===================== -->
+    <section class="dir-block" id="richtung-c" aria-labelledby="t-c">
+      <div class="dir-top">
+        <span class="letter" aria-hidden="true">C</span>
+        <h2 id="t-c">Signal</h2>
+        <span class="badge">18 / 25 Punkte</span>
+        <span class="brk" aria-hidden="true"></span><p class="idea">Präzise und technisch, wie ein gut gebautes Messinstrument: kühle Neutraltöne, klar umrandete Module, Beschriftungen in Monospace. Was der Agent erkennt, wird gelb markiert, wie mit einem Textmarker.</p>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="url">filsweb.de · Entwurf C</span>
+          <button class="replay" type="button" data-target="site-c">↻ Abspielen</button>
+        </div>
+        <div class="site dir-c" id="site-c">
+          <div class="s-head">
+            <span class="logo">
+              <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#F2C12E"/><path d="M6.5 11.5c2.5-3.5 5 3.5 7.5 0s5 3.5 7.5 0M6.5 17.5c2.5-3.5 5 3.5 7.5 0s5 3.5 7.5 0" fill="none" stroke="#141618" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Filsweb
+            </span>
+            <span class="nav"><span>Lösungen</span><span>Voice Agents</span><span>So funktioniert’s</span><span>Über uns</span><span>FAQ</span><span>Kontakt</span></span>
+            <span class="btn btn-pri">Kostenloses Erstgespräch</span>
+            <span class="menu-btn" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="hero">
+            <div>
+              <p class="label seq" style="--t:0">Intelligente KI-Lösungen für Unternehmen</p>
+              <h3 class="m-h1 seq" style="--t:80">Erreichbar bleiben, <span class="hl-h1">ohne ständig selbst</span> ans Telefon zu gehen.</h3>
+              <p class="lede seq" style="--t:160">Wir entwickeln KI-Voice-Agents, die Anrufe annehmen, Anliegen verstehen und strukturiert an Ihr Team weitergeben. Dazu Automatisierungen, die wiederkehrende Aufgaben im Hintergrund erledigen.</p>
+              <div class="ctas seq" style="--t:240">
+                <span class="btn btn-pri">Kostenloses Erstgespräch vereinbaren</span>
+                <span class="btn btn-sec"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6L11.5 7z" fill="currentColor"/></svg>Beispielgespräch ansehen</span>
+              </div>
+              <p class="note seq" style="--t:320">Erstgespräch: persönlich · unverbindlich · kostenlos</p>
+            </div>
+
+            <div class="console">
+              <div class="status">
+                <span class="live"><span class="dot" aria-hidden="true"></span>Beispielgespräch</span>
+                <span>00:42</span>
+                <span>DE</span>
+                <span class="end">nachgestellt</span>
+              </div>
+              <div class="cols">
+                <div class="log">
+                  <div class="line seq" style="--t:300"><span class="ts">00:02</span><p><span class="who">KI-Assistent</span>Guten Tag, Sie sprechen mit dem KI-Assistenten von Haustechnik Muster. Wie kann ich helfen?</p></div>
+                  <div class="line seq" style="--t:1100"><span class="ts">00:09</span><p><span class="who">Anrufer</span>Bei uns ist seit <span class="mk" style="--t:1500">heute Morgen</span> die <span class="mk" style="--t:1700">Heizung aus</span>.</p></div>
+                  <div class="line seq" style="--t:2100"><span class="ts">00:15</span><p><span class="who">KI-Assistent</span>Das nehme ich gleich für das Team auf. Wie ist Ihr Name, und wie erreichen wir Sie?</p></div>
+                  <div class="line seq" style="--t:2900"><span class="ts">00:21</span><p><span class="who">Anrufer</span><span class="mk" style="--t:3300">Keller</span>. Am besten <span class="mk" style="--t:3500">unter dieser Nummer</span>.</p></div>
+                </div>
+                <div class="cap">
+                  <p class="cap-title">Erfasst</p>
+                  <dl>
+                    <div class="kv seq" style="--t:1750"><dt>Anliegen</dt><dd>Heizung ausgefallen</dd></div>
+                    <div class="kv seq" style="--t:1550"><dt>Seit</dt><dd>heute Morgen</dd></div>
+                    <div class="kv seq" style="--t:3350"><dt>Name</dt><dd>Herr Keller</dd></div>
+                    <div class="kv seq" style="--t:3550"><dt>Rückruf</dt><dd>Nummer des Anrufs</dd></div>
+                    <div class="kv seq" style="--t:3900"><dt>Dringlichkeit</dt><dd><span class="chip-y">hoch</span></dd></div>
+                  </dl>
+                </div>
+              </div>
+              <div class="foot"><span>→ Notiz für Ihr Team</span><span>Beispiel</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="details">
+        <div class="pd">
+          <h3>Farben · Kontrast (WCAG)</h3>
+          <div class="sw"><span class="chipc" style="background:#F3F4F3"></span><span>Hintergrund<code>#F3F4F3</code></span><span class="cr">–</span></div>
+          <div class="sw"><span class="chipc" style="background:#FFFFFF"></span><span>Module<code>#FFFFFF</code></span><span class="cr">–</span></div>
+          <div class="sw"><span class="chipc" style="background:#141618"></span><span>Text · Buttons (Anthrazit)<code>#141618</code></span><span class="cr">16,5 : 1 · Weiß darauf 18,1 : 1</span></div>
+          <div class="sw"><span class="chipc" style="background:#50575A"></span><span>Text sekundär<code>#50575A</code></span><span class="cr">6,7 : 1</span></div>
+          <div class="sw"><span class="chipc" style="background:#F2C12E"></span><span>Signalgelb (nur als Fläche)<code>#F2C12E</code></span><span class="cr">Text darauf 10,8 : 1</span></div>
+          <div class="sw"><span class="chipc" style="background:#878E90"></span><span>Rahmen der Formularfelder<code>#878E90</code></span><span class="cr">3,3 : 1</span></div>
+        </div>
+        <div class="pd">
+          <h3>Schrift</h3>
+          <p class="type-aa" style="font-family:var(--fC-sans);font-weight:600">Aa</p>
+          <p class="type-name">Barlow + IBM Plex Mono</p>
+          <p class="type-sub">Vorschau mit Bahnschrift + Consolas angenähert</p>
+          <p class="type-h" style="font-family:var(--fC-sans);font-weight:600">Ihr Unternehmen bleibt erreichbar.</p>
+          <p class="type-p" style="font-family:var(--fC-sans)">Ein Voice Agent nimmt Anrufe entgegen, versteht das Anliegen und hält das Wichtige für Sie fest.</p>
+          <p class="type-l" style="font-family:var(--fC-mono)">00:21 · Erfasst · Rückruf</p>
+        </div>
+        <div class="pd">
+          <h3>Bewegung · Risiko · Bewertung</h3>
+          <p class="small"><strong>Bewegung:</strong> Markierungen ziehen sich über die erkannten Angaben, die Felder füllen sich zeitgleich. Der Statuspunkt pulsiert nur, solange die Sequenz läuft.</p>
+          <p class="small"><strong>Größtes Risiko:</strong> kühl und technisch für Inhaber ohne Technik-Hintergrund. Gelb kann nach Warnschild aussehen, modulare Raster sind gerade ein Trend.</p>
+          <div class="scores">
+            <span>Hochwertigkeit</span><span class="d" aria-hidden="true">●●●●<span class="off">●</span></span><span>4</span>
+            <span>Eigenständigkeit</span><span class="d" aria-hidden="true">●●●●<span class="off">●</span></span><span>4</span>
+            <span>Klarheit</span><span class="d" aria-hidden="true">●●●●<span class="off">●</span></span><span>4</span>
+            <span>Vertrauen</span><span class="d" aria-hidden="true">●●●<span class="off">●●</span></span><span>3</span>
+            <span>Umsetzbarkeit</span><span class="d" aria-hidden="true">●●●<span class="off">●●</span></span><span>3</span>
+            <span class="sum">Summe</span><span class="sum"></span><span class="sum">18</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-foot" aria-labelledby="t-foot">
+      <h2 id="t-foot">Empfehlung: B „Editorial“</h2>
+      <p>B hebt sich am deutlichsten von typischen KI-Agenturen ab, wirkt seriös, ohne Größe zu behaupten, und macht die Ehrlichkeit aus dem Briefing zum Gestaltungsmittel („Abb. 1 · Beispielgespräch, nachgestellt“). A ist die sicherste und schnellste Wahl, C die technischste.</p>
+      <p>Die vollständige Begründung steht in <code>DESIGN_DIRECTION.md</code>, Seitenstruktur und Texte in <code>WEBSITE_PLAN.md</code>. Nennen Sie mir einfach Ihre Wahl (A, B oder C), gern mit Änderungswünschen, etwa „B, aber mit Petrol statt Kupfer“.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Wellenformen erzeugen (deterministisch, damit jeder Aufruf gleich aussieht) */
+      document.querySelectorAll("[data-wave]").forEach(function (el) {
+        var n = +el.getAttribute("data-wave");
+        var seed = +el.getAttribute("data-seed") || 1;
+        var html = "";
+        for (var i = 0; i < n; i++) {
+          var env = Math.sin((i / (n - 1)) * Math.PI);           /* leiser Anfang und Ende */
+          var v = Math.abs(Math.sin(i * 0.62 + seed) * 0.6 + Math.sin(i * 1.9 + seed * 2.3) * 0.4);
+          var h = Math.round(14 + (0.35 + 0.65 * env) * v * 86);
+          html += '<i style="--h:' + h + ";--i:" + i + '"></i>';
+        }
+        el.innerHTML = html;
+      });
+
+      function play(site) {
+        if (!site || reduce) return;
+        site.classList.remove("anim");
+        void site.offsetWidth; /* Neustart der CSS-Animationen erzwingen */
+        site.classList.add("anim");
+      }
+
+      document.querySelectorAll(".replay").forEach(function (btn) {
+        if (reduce) { btn.hidden = true; return; }
+        btn.addEventListener("click", function () { play(document.getElementById(btn.getAttribute("data-target"))); });
+      });
+
+      if (!reduce) {
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { play(e.target); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.3 });
+          document.querySelectorAll(".site").forEach(function (s) { io.observe(s); });
+        } else {
+          document.querySelectorAll(".site").forEach(play);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
