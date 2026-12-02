@@ -1,106 +1,142 @@
 # Filsweb – Website
 
-Statische Website ohne Framework und ohne Build-Prozess. Alle Dateien in diesem
-Ordner einfach per FTP/Dateimanager auf den Webspace hochladen – fertig.
-Läuft auf jedem einfachen Hosting (IONOS, Strato, Netcup, all-inkl, …).
+Statische Website ohne Framework und ohne Build-Prozess: HTML, eine
+CSS-Datei, eine JavaScript-Datei. Läuft auf jedem einfachen Hosting
+(IONOS, Strato, Netcup, all-inkl, …). Für die Datenschutzerklärung ist ein
+Hoster mit Rechenzentrum in der EU die einfachste Wahl.
+
+## Hochladen
+
+Nur diese Dateien und Ordner per FTP oder Dateimanager auf den Webspace
+laden:
+
+```
+index.html
+bewertungen.html
+impressum.html
+datenschutz.html
+css/
+js/
+fonts/
+assets/
+```
+
+**Nicht hochladen:** alle `*.md`-Dateien (Planung und Notizen), den Ordner
+`_entwurf/` (Designvorschau aus Phase 1 und Vorlage fürs Vorschaubild) und
+den Ordner `.git/`.
 
 ## Dateien
 
-| Datei / Ordner       | Inhalt                                              |
-| -------------------- | --------------------------------------------------- |
-| `index.html`         | Startseite (Hero, Leistungen, Über mich, NFC-Teaser, Arbeitsweise, häufige Fragen, Kontaktformular) |
-| `bewertungen.html`   | Eigenständige Seite zum NFC-Bewertungsaufsteller    |
-| `impressum.html`     | Impressum – fertig bis auf die Anschrift            |
-| `datenschutz.html`   | Datenschutzerklärung – fertig bis auf Anschrift und Hosting-Anbieter |
-| `css/style.css`      | Komplettes Design (eine Datei)                      |
-| `js/main.js`         | Navigation, Formular-Versand, Jahreszahl            |
-| `fonts/`             | Schrift „Manrope" – lokal, kein Google-CDN          |
-| `assets/`            | Favicon und Vorschaubild für Link-Teilen (`og.png`) |
+| Datei / Ordner     | Inhalt |
+| ------------------ | ------ |
+| `index.html`       | Startseite: Hero mit Telefonnotiz, Alltag, Lösungen, Voice Agents, Beispielgespräch, Automatisierungen, Weitere Lösungen, Zusammenarbeit, Über uns, FAQ, Kontakt |
+| `bewertungen.html` | Eigene Seite zum NFC-Bewertungsaufsteller (Inhalt wie bisher, neues Design) |
+| `impressum.html`   | Impressum |
+| `datenschutz.html` | Datenschutzerklärung |
+| `css/style.css`    | Das komplette Design in einer Datei. Der Kopfkommentar listet die Abschnitte |
+| `js/main.js`       | Navigation, Hero-Abbildung, Beispielgespräch, Kontaktformular, Jahreszahl |
+| `fonts/`           | Newsreader (Überschriften) und Source Sans 3 (Text), lokal eingebunden, SIL Open Font License, Lizenztexte daneben |
+| `assets/`          | Favicon und Vorschaubild für geteilte Links (`og.png`, 1200 × 630) |
+| `_entwurf/`        | Nur lokal: Vorschau der drei Designrichtungen, `og-vorlage.html` als Quelle für `og.png` |
 
-## Bereits erledigt
+## Vor dem Livegang
 
-- **E-Mail-Adresse:** Aktuell ist überall `info@markoraffaele.com` eingetragen
-  (Kontakt, Footer, Impressum, Datenschutz), weil `info@filsweb.de` noch nicht
-  eingerichtet ist. Sobald das Filsweb-Postfach steht, in allen fünf Dateien
-  (`index.html`, `bewertungen.html`, `impressum.html`, `datenschutz.html`,
-  `js/main.js`) `info@markoraffaele.com` durch `info@filsweb.de` ersetzen.
-- **Formular funktioniert ab sofort:** Solange Formspree nicht eingerichtet
-  ist, öffnet der Absenden-Button das E-Mail-Programm des Besuchers mit fertig
-  ausgefüllter Nachricht an `info@markoraffaele.com` (mailto-Fallback,
-  konfiguriert in `js/main.js`). Formspree ist trotzdem die bessere
-  Dauerlösung – siehe unten.
-- **Rechtstexte:** Impressum und Datenschutzerklärung sind ausformuliert und
-  passen zu dem, was die Seite tatsächlich tut (Formspree-Formular, keine
-  Cookies, lokale Schriften, Instagram nur als Link). Kein Umsatzsteuer-Absatz
-  im Impressum, weil noch keine USt-IdNr. existiert – falls später eine erteilt
-  wird: in `impressum.html` ist die Stelle als HTML-Kommentar vorbereitet.
-- **Anschrift:** Kolpingweg 4, 73079 Süßen ist in Impressum, Datenschutz-
-  erklärung und Structured Data eingetragen.
-- **Domain:** Alle Meta-Tags, Canonicals und Structured Data gehen von
-  `https://filsweb.de` aus.
+### 1. Alle Platzhalter füllen (Pflicht)
 
-## Vor dem Livegang: 3 Dinge erledigen
+Wo eine Information fehlt, steht sichtbar ein orange gestrichelter Kasten
+mit `[[PLATZHALTER: …]]`. Die Suche nach `[[PLATZHALTER` in allen
+`.html`-Dateien findet jede Stelle, die Kennung in Klammern (z. B. `I7`)
+führt zum passenden Eintrag in `OFFENE_PUNKTE.md`.
 
-### 1. Hosting-Anbieter in der Datenschutzerklärung nennen (Pflicht)
+Jeden Platzhalter entweder durch eine echte, geprüfte Angabe ersetzen oder
+die Passage löschen. Mit sichtbaren Platzhaltern nicht online gehen.
 
-Sobald das Hosting feststeht: In `datenschutz.html`, Abschnitt „3. Hosting",
-den Platzhalter `[HOSTING-ANBIETER, ANSCHRIFT]` durch Name und Anschrift des
-Hosters ersetzen (steht im Vertrag). Beim Hoster außerdem den Vertrag zur
-Auftragsverarbeitung (AVV) abschließen – geht bei den meisten online mit zwei
-Klicks.
+### 2. Hosting in der Datenschutzerklärung nennen (Pflicht)
 
-### 2. Formspree einrichten (empfohlen, ~5 Minuten)
+In `datenschutz.html`, Abschnitt „3. Hosting", Name und Anschrift des
+Hosters eintragen (steht im Vertrag). Beim Hoster den Vertrag zur
+Auftragsverarbeitung (AVV) abschließen, das geht meist online. Erst danach
+den Platzhalter unter dem Absatz löschen.
 
-1. Auf [formspree.io](https://formspree.io) ein Konto anlegen (mit der Adresse,
-   auf der du Anfragen empfangen willst – aktuell `info@markoraffaele.com`).
+### 3. Formular-Versand einrichten (empfohlen)
+
+Solange kein Formulardienst eingerichtet ist, öffnet „Erstgespräch
+anfragen" das E-Mail-Programm des Besuchers mit fertig ausgefüllter
+Nachricht an `info@markoraffaele.com`. Die Seite sagt das unter dem Button
+offen dazu. Bequemer für Besucher ist ein Formulardienst, z. B. Formspree:
+
+1. Auf [formspree.io](https://formspree.io) ein Konto anlegen, mit der
+   Adresse, auf der Anfragen ankommen sollen.
 2. **„New Form"** anlegen, z. B. „Filsweb Kontakt".
-3. Formspree zeigt eine URL wie `https://formspree.io/f/abcdwxyz` – der Teil
+3. Formspree zeigt eine URL wie `https://formspree.io/f/abcdwxyz`. Der Teil
    nach `/f/` ist die Formular-ID.
 4. In **beiden** Dateien `index.html` und `bewertungen.html` nach
-   `DEIN_FORMULAR_ID` suchen und ersetzen (je 1 Fundstelle im `<form action>`).
-5. Testanfrage schicken; die erste Anfrage einmalig bei Formspree bestätigen.
+   `DEIN_FORMULAR_ID` suchen und ersetzen (je eine Fundstelle im
+   `<form action>`). Der Hinweis zum E-Mail-Programm unter dem Button
+   verschwindet dann von selbst.
+5. Eine Testanfrage schicken und die erste Anfrage einmalig bei Formspree
+   bestätigen.
+6. In `datenschutz.html` den Platzhalter unter „5. Kontaktformular"
+   löschen. Bei einem anderen Dienst (ein Anbieter mit Sitz in der EU ist zu
+   bevorzugen) den Abschnitt an diesen Dienst anpassen.
 
-### 3. Eigenes Foto einsetzen (empfohlen)
+### 4. E-Mail-Adresse umstellen, sobald das Filsweb-Postfach steht
 
-Im Hero von `index.html` und `bewertungen.html` steht ein Kreis mit den
-Initialen „MA". Ein echtes Foto wirkt deutlich stärker – gerade weil die Seite
-ohne Referenzen auskommen muss:
+Aktuell ist überall `info@markoraffaele.com` eingetragen. Per
+Suchen-und-Ersetzen in `index.html`, `bewertungen.html`, `impressum.html`,
+`datenschutz.html` und `js/main.js` durch die neue Adresse ersetzen.
 
-1. Quadratisches Foto (mindestens 160 × 160 px, gut belichtet, freundlich)
-   als `assets/marko.jpg` speichern.
-2. In beiden Dateien die Zeile
-   `<span class="avatar" aria-hidden="true">MA</span>`
-   ersetzen durch
-   `<img class="avatar" src="assets/marko.jpg" alt="Marko Acanfora" width="56" height="56">`.
+### 5. Gründerfotos einsetzen
+
+Fotos hochkant im Verhältnis 4 : 5 zuschneiden (z. B. 800 × 1000 px),
+als JPG unter `assets/` speichern und in `index.html` den jeweiligen
+Platzhalter `<div class="founder-photo">…</div>` ersetzen durch:
+
+```html
+<img class="founder-photo" src="assets/marko.jpg" alt="Marko Acanfora" width="800" height="1000" loading="lazy">
+```
+
+Das Layout ist darauf vorbereitet, nichts verschiebt sich.
+
+## Pflege
+
+- **FAQ und Suchmaschinen:** Im `<head>` von `index.html` stehen die
+  FAQ-Antworten zusätzlich als strukturierte Daten (`FAQPage`), aber nur
+  die fünf Antworten ohne Platzhalter. Wenn du eine Antwort änderst oder
+  einen Platzhalter füllst, dort denselben Text eintragen. Die Texte müssen
+  mit der sichtbaren FAQ übereinstimmen.
+- **Beispielgespräch:** Die drei Gespräche stehen in `index.html` im
+  Abschnitt `#beispiel`. Der erste Satz des KI-Assistenten sagt immer, dass
+  eine KI spricht. Das bitte so lassen, es ist auch bei echten Voice Agents
+  Pflicht. Die Abspieldauer richtet sich automatisch nach der Textlänge.
+- **Dritte Säule „Website und KI-Sichtbarkeit":** Wenn ihr das nicht
+  anbieten wollt, in `index.html` den Kasten unter „Was wir außerdem
+  machen" und die gleichnamige Option im Kontaktformular löschen (beide
+  Stellen sind mit `E4` kommentiert).
+- **Vorschaubild ändern:** `_entwurf/og-vorlage.html` über einen lokalen
+  Server öffnen (siehe unten), Fenster auf 1200 × 630 stellen, Screenshot
+  als `assets/og.png` speichern. Oder ein eigenes Bild in dieser Größe
+  verwenden.
+- **Bewegung:** Animiert sind nur die Hero-Abbildung (einmal beim Laden)
+  und das Beispielgespräch (abspielbar, pausierbar). Wer im Betriebssystem
+  „Bewegung reduzieren" eingestellt hat, sieht beides sofort vollständig.
+- **Anruf-Button (Mobil):** Auf Handys schwebt unten rechts ein
+  „Anrufen"-Button, ab Tablet-Breite ist er ausgeblendet.
+- **Formular-Felder:** Pflicht sind nur Name, „Telefon oder E-Mail" und
+  (auf der Startseite) „Ihr Anliegen". Jedes weitere Pflichtfeld kostet
+  Anfragen, also bitte nicht mehr Felder zur Pflicht machen.
+- **Lokal ansehen:** Ein Doppelklick auf `index.html` reicht für einen
+  ersten Blick. Für eine Vorschau wie auf dem Server im Ordner
+  `python -m http.server 8000` starten und `http://localhost:8000` öffnen.
+  Manche Browser (z. B. Firefox) laden die Schriften nur so.
+- **Keine Cookies, kein Tracking:** Die Seite lädt beim Aufruf nichts von
+  fremden Servern. Das bitte so lassen, es hält die Datenschutzerklärung
+  einfach.
 
 ## Rechtlicher Hinweis
 
-Die Texte in Impressum und Datenschutzerklärung sind sorgfältig auf diese
-Website zugeschnitten, aber keine Rechtsberatung. Vor dem Livegang einmal
-gegenprüfen – z. B. mit dem eRecht24-Generator oder anwaltlich. Wenn sich an
-der Website etwas ändert (Newsletter, Buchungs-Tool, Analyse-Dienst, …), muss
-die Datenschutzerklärung mitwachsen.
-
-## Sonstiges
-
-- **Formular-Felder:** Pflicht sind nur Name, „Telefon oder E-Mail" und (auf
-  der Startseite) das Anliegen. Alles andere ist bewusst optional – jedes
-  zusätzliche Pflichtfeld kostet Anfragen. Bitte nicht wieder mehr Felder
-  zur Pflicht machen.
-- **Kritisches CSS:** Der sichtbare Startbereich (Header, Hero, Anruf-Button)
-  ist als `<style>`-Block direkt in `index.html` und `bewertungen.html`
-  eingebettet, damit die Seite ohne Wartezeit rendert; `css/style.css` lädt
-  danach asynchron nach. Wenn du Farben, Schrift oder Hero-Layout in
-  `style.css` änderst, die gleichen Werte auch im `<style>`-Block beider
-  Dateien anpassen.
-- **Anruf-Button (Mobil):** Unten rechts schwebt auf Handys ein
-  „Anrufen"-Button (`.call-fab`), weil viele Betriebsinhaber lieber anrufen
-  als schreiben. Auf Bildschirmen ab Tablet-Breite ist er ausgeblendet.
-- **Vorschaubild:** `assets/og.png` erscheint beim Teilen per WhatsApp/
-  LinkedIn. Kann jederzeit durch ein eigenes Bild (1200 × 630 px) ersetzt
-  werden.
-- **Lokal ansehen:** Doppelklick auf `index.html` reicht für einen ersten
-  Blick. Für eine echte Vorschau z. B. `python -m http.server` im Ordner
-  starten oder die Live-Server-Erweiterung in VS Code nutzen.
-- **Keine Cookies, kein Tracking:** Die Seite lädt nichts von fremden Servern.
-  Das darf auch so bleiben – es hält die Datenschutzerklärung einfach.
+Impressum und Datenschutzerklärung sind auf diese Website zugeschnitten,
+aber keine Rechtsberatung. Vor dem Livegang einmal gegenprüfen lassen,
+z. B. mit dem eRecht24-Generator oder anwaltlich. Wenn auf der Website
+etwas dazukommt (Buchungstool, echte Demo-Nummer, anderer Formulardienst,
+Analyse-Dienst …), muss die Datenschutzerklärung mitwachsen.
