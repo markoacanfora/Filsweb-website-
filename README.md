@@ -123,6 +123,13 @@ Ohne Komprimierung lädt die Seite auf dem Handy merklich langsamer
   Abschnitt `#beispiel`. Der erste Satz des KI-Assistenten sagt immer, dass
   eine KI spricht. Das bitte so lassen, es ist auch bei echten Voice Agents
   Pflicht. Die Abspieldauer richtet sich automatisch nach der Textlänge.
+  Dieser erste Satz steht schon vor dem Abspielen da, und mit „Alles
+  zeigen" sehen Besucher das ganze Gespräch samt Notiz auf einmal.
+- **Navigation:** Der Menüpunkt des Abschnitts, in dem man gerade liest,
+  ist unterstrichen. Das Beispielgespräch zählt zu „Voice Agents"
+  (`data-nav="voice-agents"` am Abschnitt). Ein neuer Abschnitt ohne
+  eigenen Menüpunkt lässt sich auf dieselbe Weise einem Menüpunkt zuordnen.
+  Ohne diese Angabe bleibt die Markierung dort aus.
 - **Dritte Säule „Website und KI-Sichtbarkeit":** Wenn ihr das nicht
   anbieten wollt, in `index.html` den Kasten unter „Was wir außerdem
   machen" und die gleichnamige Option im Kontaktformular löschen (beide

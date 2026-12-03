@@ -1,6 +1,6 @@
 # IMPLEMENTATION_REPORT.md – Filsweb-Website V1
 
-Stand 02.12.2026 · Branch `website-v1` (nur lokal, nichts hochgeladen, `main` unverändert) · Designrichtung B „Editorial"
+Stand 03.12.2026 · Branch `website-v1` (nur lokal, nichts hochgeladen, `main` unverändert) · Designrichtung B „Editorial"
 
 ## Kurzfassung
 
@@ -22,7 +22,7 @@ Stand 02.12.2026 · Branch `website-v1` (nur lokal, nichts hochgeladen, `main` u
 | Alltag | `#alltag` | „Wie viel Zeit geht in Ihrem Unternehmen jeden Tag für Wiederkehrendes verloren?", sechs Situationen aus sechs Branchen | ruhige Liste |
 | Lösungen | `#loesungen` | „Hier setzen wir an.": Voice Agents (Schwerpunkt) und Automatisierungen, je mit Link zu den Details | – |
 | Voice Agents | `#voice-agents` | Was ein Voice Agent ist, ein Anruf in drei Schritten, was er übernimmt, wo der Mensch übernimmt | – |
-| Beispielgespräch | `#beispiel` | drei nachgestellte Gespräche (Handwerk, Hausverwaltung, Praxis), jeweils mit fertiger Notiz | abspielbar und pausierbar, Reiter auch per Pfeiltasten |
+| Beispielgespräch | `#beispiel` | drei nachgestellte Gespräche (Handwerk, Hausverwaltung, Praxis), jeweils mit fertiger Notiz | abspielbar und pausierbar, „Alles zeigen" für das ganze Gespräch auf einmal, Reiter auch per Pfeiltasten |
 | Automatisierungen | `#automatisierung` | sechs Beispiele mit kurzem Szenario, dazu der Hinweis „Nicht alles, was sich automatisieren lässt, lohnt sich" | Posteingang → vorsortiert (statisch) |
 | Weitere Lösungen | `#weitere` | Website und KI-Sichtbarkeit (E4), Bewertungsaufsteller (E5) | – |
 | So funktioniert's | `#ablauf` | fünf Schritte von Kennenlernen bis Begleitung, ohne Zeitversprechen | nummerierte Liste |
@@ -44,7 +44,7 @@ Dazu kommen ein fester Header mit Navigation (auf dem Handy als Menü), ein schw
 - **Formular:** Der Browser prüft die Eingaben und meldet Fehler am Feld. Sobald eine Formspree-ID eingetragen ist, sendet das Formular direkt. Bis dahin öffnet es das E-Mail-Programm mit fertiger Nachricht, und die Seite sagt das offen dazu.
 - **Strukturierte Daten:** `ProfessionalService` und `FAQPage` auf der Startseite, wobei `FAQPage` nur die fünf beantworteten Fragen enthält. `Service` auf dem Bewertungsaufsteller.
 - **Weiteres:** Vorschaubild `assets/og.png` (1200 × 630) und Favicon als SVG.
-- **JavaScript** steuert nur fünf Dinge: Header und mobiles Menü, die Hero-Sequenz, das Beispielgespräch, das Formular und die Jahreszahl. Ohne JavaScript bleibt alles lesbar: Die Navigation steht offen im Header, die drei Gespräche stehen untereinander, und die Hero-Abbildung ist vollständig. Statt des Formulars erscheint dann ein Hinweis mit Telefon und E-Mail.
+- **JavaScript** steuert nur fünf Dinge: Header, mobiles Menü und Markierung des aktuellen Abschnitts, die Hero-Sequenz, das Beispielgespräch, das Formular und die Jahreszahl. Ohne JavaScript bleibt alles lesbar: Die Navigation steht offen im Header, die drei Gespräche stehen untereinander, und die Hero-Abbildung ist vollständig. Statt des Formulars erscheint dann ein Hinweis mit Telefon und E-Mail.
 
 ### Dokumentation
 
@@ -65,7 +65,7 @@ Dazu kommen ein fester Header mit Navigation (auf dem Handy als Menü), ein schw
 | Raster | links Rubrik und Randnotizen, rechts die Inhaltsspalte (3 : 9) | Aufbau wie in einer guten Zeitschrift. Die Randnotizen tragen die ehrlichen Hinweise („Transparent von Anfang an …", „Ehrlich gesagt: Nicht alles …"), ohne den Lesefluss zu stören |
 | Hero | Telefonnotiz: links der eingehende Anruf, rechts die fertige Notiz für das Team | Das ist die eine Idee, die hängen bleibt: Aus einem Anruf wird eine Notiz. Sie zeigt den Nutzen, statt ihn zu behaupten |
 | Wellenform | im Hero, im Logo, im Favicon und im Vorschaubild | Die bestehende Wellen-Bildmarke lässt sich als Stimme lesen. So entsteht ein Wiedererkennungszeichen ohne neues Logo |
-| Bewegung | eine einmalige Hero-Sequenz und ein steuerbares Beispielgespräch, sonst nur Rückmeldung auf Klicks (Buttons, Menü, FAQ) | Eine gezielte Bewegung wirkt stärker als viele kleine. Animiert werden nur `transform` und `opacity`. Übergänge dauern 150 bis 320 ms, Bewegungen nutzen eine eigene ease-out-Kurve. Wer „Bewegung reduzieren" eingestellt hat, sieht alles sofort vollständig |
+| Bewegung | eine einmalige Hero-Sequenz und ein steuerbares Beispielgespräch, sonst nur Rückmeldung auf Klicks (Buttons, Menü, FAQ) und die Linie unter dem aktuellen Menüpunkt | Eine gezielte Bewegung wirkt stärker als viele kleine. Animiert werden nur `transform` und `opacity`. Übergänge dauern 150 bis 320 ms, Bewegungen nutzen eine eigene ease-out-Kurve. Wer „Bewegung reduzieren" eingestellt hat, sieht alles sofort vollständig |
 | Ehrlichkeit | „Beispiel, nachgestellt" an jeder Abbildung, Versandhinweis unter dem Formular, keine Logos, Zahlen oder Zitate | So verlangt es das Briefing. Für ein junges Unternehmen ist Offenheit das stärkste Vertrauenssignal |
 
 ### Abweichungen von `DESIGN_DIRECTION.md`
@@ -118,9 +118,9 @@ Die Kritik lief in einem Durchgang und ohne Rückfragen, wie es das Briefing fü
 | F4 Die beiden Links unter „Hier setzen wir an" standen unterschiedlich hoch | niedrig | behoben |
 | F5 Der Abstand Hero → Alltag war größer als alle anderen | niedrig | behoben |
 | F8 Footer auf dem Handy: zwölf Links in einer Spalte | niedrig | behoben: zwei Spalten |
-| F6 Das Beispielgespräch zeigt vor dem Abspielen ein leeres Blatt | niedrig | offen, siehe nächste Schritte |
-| F7 Das ganze Gespräch lässt sich nicht auf einmal lesen | niedrig | offen. Bei „Bewegung reduzieren" steht es vollständig da |
-| F9 Die Navigation zeigt nicht, in welchem Abschnitt man gerade ist | niedrig | offen |
+| F6 Das Beispielgespräch zeigt vor dem Abspielen ein leeres Blatt | niedrig | behoben (03.12.): Die erste Zeile mit dem KI-Hinweis steht schon vorher da |
+| F7 Das ganze Gespräch lässt sich nicht auf einmal lesen | niedrig | behoben (03.12.): „Alles zeigen" ersetzt „Neu starten", das „Abspielen" und „Nochmal abspielen" ohnehin doppelte. Der Knopf ruht, solange schon alles dasteht |
+| F9 Die Navigation zeigt nicht, in welchem Abschnitt man gerade ist | niedrig | behoben (03.12.): Kupferlinie unter dem Menüpunkt, im Handy-Menü unterstrichen, für Screenreader `aria-current`. Das Beispielgespräch zählt zu „Voice Agents". Abschnitte ohne eigenen Menüpunkt (Alltag, Automatisierungen, Weitere Lösungen) markieren nichts |
 | F11 Der Voice Agent wird an vier Stellen erklärt, die Seite ist lang | niedrig | bewusst so, der Aufbau folgt dem Briefing |
 
 Zuordnung: P1 = hoch, P2 = mittel, P3 = niedrig.
@@ -157,10 +157,10 @@ Zuordnung: P1 = hoch, P2 = mittel, P3 = niedrig.
 | Screenshots bei 360, 390, 768, 1024 und 1440 px | Geprüft. Zwei Fehler gefunden und behoben: Bei 768 px ließ sich die Seite 13 px seitlich scrollen, weil der Footer zu früh vierspaltig wurde (jetzt gibt es eine Zwischenstufe mit drei Spalten). Bei 1024 px brach die E-Mail-Adresse mitten im Wort um (die Kontaktspalte ist jetzt mindestens 16rem breit) |
 | Seitliches Scrollen | bei keiner Breite, auch auf den Unterseiten nicht |
 | Touch-Ziele | keins unter 24 × 24 px (WCAG 2.2 AA). Die Kontaktlinks sind jetzt 44 px hoch |
-| Navigation | Desktop und Handy: Das Menü öffnet mit Enter, Tab führt hinein, Escape schließt es und setzt den Fokus zurück. Ein Menülink schließt das Menü, und das Ziel liegt sichtbar unter dem Header |
+| Navigation | Desktop und Handy: Das Menü öffnet mit Enter, Tab führt hinein, Escape schließt es und setzt den Fokus zurück. Ein Menülink schließt das Menü, und das Ziel liegt sichtbar unter dem Header. Die Markierung des aktuellen Abschnitts stimmt bei 390 und 1440 px für alle elf Abschnitte, am Seitenende und nach einem Klick im Menü |
 | Links und CTAs | 38 Links auf der Startseite, 25 bis 28 auf den Unterseiten. Kein toter Anker, alle Seiten und Dateien antworten mit 200 |
 | Formular | Pflichtfelder melden Fehler am Feld (`aria-invalid`, `aria-describedby`), der Fokus springt zum ersten Fehler. Eine unklare Angabe bei „Telefon oder E-Mail" wird erkannt. Eine gültige Anfrage öffnet das E-Mail-Programm und zeigt eine ehrliche Rückmeldung |
-| Beispielgespräch | Reiter per Pfeiltasten, Pos1 und Ende. Abspielen, Pause und Neu starten gehen per Tastatur. Die Höhe bleibt beim Umschalten gleich (579 / 579 px), CLS 0,001 während der Wiedergabe |
+| Beispielgespräch | Reiter per Pfeiltasten, Pos1 und Ende. Abspielen, Pause und Alles zeigen gehen per Tastatur, der Fokus bleibt dabei auf dem Knopf. „Alles zeigen" füllt Gespräch und Notiz sofort, danach startet „Abspielen" von vorn. Die Höhe bleibt beim Umschalten gleich (579 / 579 px), CLS 0,0005 während der Wiedergabe. Bei 360 px stehen alle drei Reiter in einer Zeile |
 | Tastatur | 56 Fokus-Stopps in Lesereihenfolge, jeder mit sichtbarem Fokusrahmen, keiner hinter dem Sticky-Header. Der Skip-Link führt direkt in den Inhalt |
 | `prefers-reduced-motion` | Hero und Gespräch sind sofort vollständig, nichts animiert, kein weiches Scrollen |
 | SEO-Grundlagen | Jede Seite hat genau eine H1, Title und Meta-Description. Canonical und Vorschaubild sind gesetzt, die strukturierten Daten gültig. Impressum und Datenschutz stehen auf `noindex` |
@@ -203,17 +203,21 @@ Zuordnung: P1 = hoch, P2 = mittel, P3 = niedrig.
 
   Deshalb steht die Prüfung in der README (Schritt 6 unter „Vor dem Livegang") und als T4 in `OFFENE_PUNKTE.md`.
 - **CLS ist 0 auf allen Seiten**, auch während das Beispielgespräch läuft (0,001).
+- **Nachmessung am 03.12. (nach F6, F7 und F9):** Die Startseite bleibt bei 100 in allen vier Kategorien, mit TBT 0 ms und CLS 0.
+  - **Der LCP schwankt je nach Lauf zwischen 0,75 und 1,1 s**, beim Stand davor genauso. Abwechselnd gemessen, je sechs Läufe in beiden Reihenfolgen: Median 1,05 s neu, 1,00 s davor.
+  - **Eine direkte Messung im gedrosselten Browser zeigt keinen Unterschied:** gleich viele Layout-Durchgänge, gleiche Dauer.
+  - **Die 0,75 s in der Tabelle** sind deshalb als „0,75 bis 1,1 s" zu lesen, weit unter dem Ziel von 2,5 s.
 
 **Dateigrößen (unkomprimiert / gzip):**
 
 | Datei | vorher | nachher |
 |---|---|---|
-| `index.html` | 28,5 / 8,0 KB | 55,7 / 13,2 KB |
-| `css/style.css` | 21,0 / 5,3 KB | 45,3 / 10,4 KB |
-| `js/main.js` | 4,8 / 2,0 KB | 15,8 / 5,1 KB |
+| `index.html` | 28,5 / 8,0 KB | 55,8 / 13,2 KB |
+| `css/style.css` | 21,0 / 5,3 KB | 46,2 / 10,7 KB |
+| `js/main.js` | 4,8 / 2,0 KB | 17,3 / 5,6 KB |
 | Schriften | Manrope, 24,8 KB | Newsreader 23,6 KB + Source Sans 3 28,9 KB |
 
-**JavaScript-Budget:** `main.js` liegt mit 15,8 KB knapp über dem eigenen Budget von 15 KB (`WEBSITE_PLAN.md`). Übertragen werden 5,1 KB, der Rest sind Kommentare, die die Pflege erleichtern. Ein Build-Schritt nur zum Verkleinern lohnt sich dafür nicht.
+**JavaScript-Budget:** `main.js` liegt mit 17,3 KB über dem eigenen Budget von 15 KB (`WEBSITE_PLAN.md`). Die letzten 1,5 KB kamen mit „Alles zeigen" und der Markierung in der Navigation dazu. Übertragen werden 5,6 KB, ein großer Teil der Datei sind Kommentare, die die Pflege erleichtern. Ein Build-Schritt nur zum Verkleinern lohnt sich dafür nicht.
 
 **Phase 1:** Ohne Node.js wurde damals nur im eingebauten Browser gemessen (lokal und ohne Drosselung: LCP 0,28 s). Diese Werte sind mit Lighthouse nicht vergleichbar, die Messung oben ersetzt sie.
 
@@ -258,10 +262,7 @@ Die vollständige Liste mit Kennungen steht in `OFFENE_PUNKTE.md`. Die Suche nac
    - Impressum und Datenschutz gegenprüfen lassen
 
    Danach Lighthouse auf dem echten Server wiederholen.
-5. **Beispielgespräch weiterentwickeln:**
-   - im Ruhezustand die erste Zeile zeigen statt eines leeren Blatts (F6)
-   - ein Knopf „Ganzes Gespräch zeigen" (F7)
-   - später eine echte Demo-Nummer oder eine Hörprobe (I6, A5)
+5. **Beispielgespräch weiterentwickeln:** später eine echte Demo-Nummer oder eine Hörprobe (I6, A5). Die erste Zeile vor dem Abspielen (F6) und „Alles zeigen" (F7) sind seit 03.12. umgesetzt.
 
 ---
 
@@ -296,6 +297,9 @@ Ausgangsstand auf `main`: `ef1aabc`. Auf `website-v1` folgen:
 | `b47917c` | Phase 2.5: Impressum, Datenschutz und Bewertungsaufsteller im neuen Design |
 | `39481ef` | Phase 2.6: Vorschaubild, README, offene Punkte |
 | `86f5a20` | Phase 3: Review-Funde behoben |
-| letzter Commit | Phase 4 und 5: Testfunde behoben, Messwerte, dieser Bericht |
+| `6336dad` | Phase 4 und 5: Testfunde behoben, Messwerte, dieser Bericht |
+| `a432001` | README: `.impeccable/` ebenfalls nicht hochladen |
+| `948400b` | Beispielgespräch und Navigation: erste Zeile vorab, „Alles zeigen", aktiver Abschnitt (F6, F7, F9) |
+| letzter Commit | Bericht und README zu F6, F7 und F9 nachgezogen |
 
 Nichts davon ist hochgeladen oder gepusht.
