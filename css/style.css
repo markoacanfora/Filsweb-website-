@@ -520,6 +520,12 @@ a {
     transform-origin: left;
     transition: transform 200ms var(--ease-out);
   }
+
+  /* Aktiver Abschnitt (main.js): die Linie bleibt stehen, etwas kräftiger */
+  .nav-list a[aria-current="true"]::after {
+    height: 2px;
+    transform: scaleX(1);
+  }
 }
 
 @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
@@ -635,6 +641,13 @@ a {
     font-size: 1.5rem;
     font-weight: 500;
     line-height: 1.2;
+  }
+
+  .js .nav-list a[aria-current="true"] {
+    text-decoration: underline;
+    text-decoration-color: var(--copper);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .2em;
   }
 
   .js .nav-cta {
@@ -1270,6 +1283,13 @@ a {
   padding-left: 0;
 }
 
+/* Kleine Handys (360 px): alle drei Reiter bleiben in einer Zeile */
+@media (max-width: 24rem) {
+  .demo-tab {
+    padding-inline: .625rem;
+  }
+}
+
 .demo-tab[aria-selected="true"] {
   border-bottom-color: var(--copper);
   color: var(--ink);
@@ -1313,8 +1333,15 @@ a {
   text-underline-offset: .25em;
 }
 
+/* Ruht, solange es nichts zu tun gibt (z. B. „Alles zeigen", wenn schon alles dasteht) */
+.text-button[aria-disabled="true"] {
+  color: var(--ink-2);
+  text-decoration: none;
+  cursor: default;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .text-button:hover {
+  .text-button:not([aria-disabled="true"]):hover {
     text-decoration-thickness: 2px;
   }
 }
@@ -1457,6 +1484,9 @@ a {
   transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
+/* Die erste Zeile mit dem KI-Hinweis steht schon vor dem Abspielen da,
+   damit das Blatt nie leer ist */
+.js .demo.is-ready .line:first-child,
 .js .demo.is-ready .line.is-shown,
 .js .demo.is-ready .note-fields dd.is-filled,
 .js .demo.is-ready .is-complete .note-sign {

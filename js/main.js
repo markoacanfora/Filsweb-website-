@@ -1,8 +1,8 @@
 /* Filsweb – main.js
    1. Konfiguration (Formular)
-   2. Header-Zustand und Navigation (mobil)
+   2. Header-Zustand, Navigation (mobil), aktiver Abschnitt
    3. Hero-Abbildung: einmalige Sequenz
-   4. Beispielgespräch: Reiter, Abspielen/Pause, Neu starten
+   4. Beispielgespräch: Reiter, Abspielen/Pause, Alles zeigen
    5. Kontaktformular (Formspree, sonst mailto-Fallback)
    6. Jahreszahl im Footer
 */
@@ -72,6 +72,27 @@
     if (desktop.addEventListener) desktop.addEventListener("change", onDesktop);
   }
 
+  // Aktiver Abschnitt: Der Menüpunkt des Abschnitts, der gerade auf 40 % der
+  // Fensterhöhe liegt, bekommt aria-current. Ein Abschnitt ohne eigenen
+  // Menüpunkt kann mit data-nav auf einen anderen zeigen.
+  var navLinks = nav ? [].slice.call(nav.querySelectorAll('.nav-list a[href^="#"]')) : [];
+
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var href = "#" + (entry.target.getAttribute("data-nav") || entry.target.id);
+        navLinks.forEach(function (link) {
+          if (link.getAttribute("href") === href) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-40% 0px -59% 0px" });
+    document.querySelectorAll("main > section[id]").forEach(function (section) {
+      spy.observe(section);
+    });
+  }
+
   /* ---------- 3. Hero-Abbildung ----------
      Läuft einmal, sobald die Abbildung zu einem Drittel sichtbar ist.
      Bei reduzierter Bewegung steht sofort der Endzustand da. */
@@ -96,8 +117,9 @@
   /* ---------- 4. Beispielgespräch (Demo-Stufe A) ----------
      Zeilen erscheinen nacheinander, die Notiz füllt sich, sobald eine Zeile
      „ausgesprochen" ist. Startet einmal von selbst, wenn das Gespräch ins Bild
-     kommt. Pause, Weiter, Neu starten und Reiter (Pfeiltasten) sind bedienbar.
-     Der ganze Text steht immer im HTML, Screenreader lesen ihn vollständig. */
+     kommt. Pause, Weiter, Alles zeigen und Reiter (Pfeiltasten) sind bedienbar.
+     Die erste Zeile steht schon vorher da (CSS). Der ganze Text steht immer
+     im HTML, Screenreader lesen ihn vollständig. */
   var demo = document.querySelector("[data-demo]");
 
   if (demo) {
@@ -105,7 +127,7 @@
     var panels = [].slice.call(demo.querySelectorAll('[role="tabpanel"]'));
     var playBtn = demo.querySelector(".demo-play");
     var playLabel = demo.querySelector(".demo-play-label");
-    var restartBtn = demo.querySelector(".demo-restart");
+    var allBtn = demo.querySelector(".demo-all");
     var current = 0;
     var step = 0;
     var timer = null;
@@ -126,6 +148,8 @@
       state = next;
       playLabel.textContent = labels[state];
       playBtn.classList.toggle("is-playing", state === "playing");
+      // „Alles zeigen" ruht, solange ohnehin das ganze Gespräch dasteht
+      allBtn.setAttribute("aria-disabled", state === "done" || state === "static" ? "true" : "false");
     };
 
     var fill = function (panel, line) {
@@ -155,6 +179,7 @@
 
     var showAll = function (panel) {
       linesOf(panel).forEach(function (line) {
+        line.classList.remove("is-active");
         line.classList.add("is-shown");
         fill(panel, line);
       });
@@ -257,10 +282,14 @@
       else play();
     });
 
-    restartBtn.addEventListener("click", function () {
-      reset(panels[current]);
-      setState("idle");
-      play();
+    // Ganzes Gespräch sofort zeigen, zum Lesen im eigenen Tempo.
+    // „Abspielen" startet danach wieder von vorn.
+    allBtn.addEventListener("click", function () {
+      if (state === "done" || state === "static") return;
+      clearTimeout(timer);
+      removeTalk();
+      showAll(panels[current]);
+      setState("static");
     });
 
     tabs.forEach(function (tab, i) {
