@@ -2348,6 +2348,20 @@ img.founder-photo {
   transition: transform 160ms var(--ease-out);
 }
 
+/* Mit JavaScript steht der Button nur, wo unter ihm weder Hero noch
+   Kontaktbereich noch Footer liegt (data-hide-fab, main.js). Dort gibt es
+   eigene Wege zum Kontakt, und er soll nichts verdecken. */
+.js .call-fab {
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.js .call-fab:not(.is-shown) {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(.75rem);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s linear 180ms;
+}
+
 .call-fab:active {
   transform: scale(.97);
 }
@@ -2358,8 +2372,9 @@ img.founder-photo {
   }
 }
 
+/* Ohne JavaScript steht der Button immer da: Platz, damit er die letzte Footer-Zeile nicht verdeckt */
 @media (max-width: 47.99rem) {
-  .site-footer {
+  .no-js .site-footer {
     padding-bottom: 6.5rem;
   }
 }

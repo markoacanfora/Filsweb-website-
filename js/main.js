@@ -1,6 +1,6 @@
 /* Filsweb – main.js
    1. Konfiguration (Formular)
-   2. Header-Zustand, Navigation (mobil), aktiver Abschnitt
+   2. Header-Zustand, Navigation (mobil), aktiver Abschnitt, Anruf-Button
    3. Hero-Abbildung: einmalige Sequenz
    4. Beispielgespräch: Reiter, Abspielen/Pause, Alles zeigen
    5. Kontaktformular (Formspree, sonst mailto-Fallback)
@@ -91,6 +91,31 @@
     document.querySelectorAll("main > section[id]").forEach(function (section) {
       spy.observe(section);
     });
+  }
+
+  // Anruf-Button (Handy): steht nur, wo unter ihm kein Abschnitt mit
+  // data-hide-fab liegt (Hero, Kontaktbereich, Footer). Beobachtet wird dafür
+  // das untere Fünftel des Fensters, in dem der Button sitzt.
+  var fab = document.querySelector(".call-fab");
+
+  if (fab) {
+    var fabZones = document.querySelectorAll("[data-hide-fab]");
+    if ("IntersectionObserver" in window && fabZones.length) {
+      var under = [];
+      var fabSpy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var i = under.indexOf(entry.target);
+          if (entry.isIntersecting && i < 0) under.push(entry.target);
+          else if (!entry.isIntersecting && i > -1) under.splice(i, 1);
+        });
+        fab.classList.toggle("is-shown", under.length === 0);
+      }, { rootMargin: "-80% 0px 0px 0px" });
+      fabZones.forEach(function (zone) {
+        fabSpy.observe(zone);
+      });
+    } else {
+      fab.classList.add("is-shown");
+    }
   }
 
   /* ---------- 3. Hero-Abbildung ----------
