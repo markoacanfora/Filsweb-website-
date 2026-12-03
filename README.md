@@ -142,7 +142,11 @@ Ohne Komprimierung lädt die Seite auf dem Handy merklich langsamer
   und das Beispielgespräch (abspielbar, pausierbar). Wer im Betriebssystem
   „Bewegung reduzieren" eingestellt hat, sieht beides sofort vollständig.
 - **Anruf-Button (Mobil):** Auf Handys schwebt unten rechts ein
-  „Anrufen"-Button, ab Tablet-Breite ist er ausgeblendet.
+  „Anrufen"-Button, ab Tablet-Breite ist er ausgeblendet. Über dem Hero,
+  dem Kontaktbereich und dem Footer verschwindet er, weil es dort eigene
+  Kontaktwege gibt und er sonst Inhalte verdeckt. Diese Abschnitte tragen
+  dafür `data-hide-fab`. Ein neuer Abschnitt mit eigenem Kontakt-Button
+  lässt sich genauso markieren.
 - **Formular-Felder:** Pflicht sind nur Name, „Telefon oder E-Mail" und
   (auf der Startseite) „Ihr Anliegen". Jedes weitere Pflichtfeld kostet
   Anfragen, also bitte nicht mehr Felder zur Pflicht machen.

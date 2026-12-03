@@ -6,7 +6,7 @@ Stand 03.12.2026 · Branch `website-v1` (nur lokal, nichts hochgeladen, `main` u
 
 - **Die Startseite ist neu aufgebaut.** KI-Voice-Agents sind der Schwerpunkt, Automatisierungen das zweite Angebot, „Website und KI-Sichtbarkeit" eine kleine dritte Säule. Elf Abschnitte führen vom Hero bis zum Kontakt. Bewertungsaufsteller, Impressum und Datenschutz haben dasselbe Design.
 - **Die Technik bleibt einfach.** Es ist eine statische Seite ohne Framework und ohne Build: HTML, eine CSS-Datei, eine JavaScript-Datei und zwei lokale Schriften. Die Seite setzt keine Cookies, nutzt kein Tracking und lädt nichts von fremden Servern.
-- **Messwerte und Tests:** Lighthouse mobil für die Startseite, ausgeliefert mit Komprimierung wie beim Hoster (Median aus drei Läufen): Performance 100, Barrierefreiheit 100, Best Practices 100, SEO 100. Bei keiner Prüfbreite lässt sich seitlich scrollen. Tastaturbedienung und reduzierte Bewegung sind getestet.
+- **Messwerte und Tests:** Lighthouse mobil für die Startseite, ausgeliefert mit Komprimierung wie beim Hoster (Median aus drei Läufen): Performance 100, Barrierefreiheit 100, Best Practices 100, SEO 100. Seit dem Anruf-Button zeigt die Performance meist 99, weil Lighthouses Netzsimulation anders rechnet. Im Browser ist die Last unverändert (Abschnitt 5). Bei keiner Prüfbreite lässt sich seitlich scrollen. Tastaturbedienung und reduzierte Bewegung sind getestet.
 - **Die Seite ist ehrlich.** Es gibt keine erfundenen Kunden, Zahlen oder Funktionen. Das Beispielgespräch ist als nachgestellt gekennzeichnet, und unter dem Formular steht, dass sich das E-Mail-Programm öffnet.
 - **Für den Livegang fehlt noch einiges.** 17 sichtbare Platzhalter warten auf eure Angaben, vor allem „Über uns" und vier FAQ-Antworten. Außerdem fehlen Hosting und Formulardienst. Alles steht in `OFFENE_PUNKTE.md`.
 
@@ -30,7 +30,7 @@ Stand 03.12.2026 · Branch `website-v1` (nur lokal, nichts hochgeladen, `main` u
 | FAQ | `#faq` | neun Fragen: fünf beantwortet, vier mit Platzhalter | `<details>`, funktioniert ohne JavaScript |
 | Kontakt | `#kontakt` | Formular mit drei Pflichtfeldern (Name, Telefon oder E-Mail, Anliegen) und direktem Draht (Telefon, E-Mail) | Fehlermeldungen direkt am Feld |
 
-Dazu kommen ein fester Header mit Navigation (auf dem Handy als Menü), ein schwebender „Anrufen"-Button auf dem Handy und der Footer.
+Dazu kommen ein fester Header mit Navigation (auf dem Handy als Menü), ein schwebender „Anrufen"-Button auf dem Handy und der Footer. Der Anruf-Button erscheint erst nach dem Hero und verschwindet im Kontaktbereich und im Footer, wo es eigene Kontaktwege gibt.
 
 ### Unterseiten
 
@@ -44,7 +44,7 @@ Dazu kommen ein fester Header mit Navigation (auf dem Handy als Menü), ein schw
 - **Formular:** Der Browser prüft die Eingaben und meldet Fehler am Feld. Sobald eine Formspree-ID eingetragen ist, sendet das Formular direkt. Bis dahin öffnet es das E-Mail-Programm mit fertiger Nachricht, und die Seite sagt das offen dazu.
 - **Strukturierte Daten:** `ProfessionalService` und `FAQPage` auf der Startseite, wobei `FAQPage` nur die fünf beantworteten Fragen enthält. `Service` auf dem Bewertungsaufsteller.
 - **Weiteres:** Vorschaubild `assets/og.png` (1200 × 630) und Favicon als SVG.
-- **JavaScript** steuert nur fünf Dinge: Header, mobiles Menü und Markierung des aktuellen Abschnitts, die Hero-Sequenz, das Beispielgespräch, das Formular und die Jahreszahl. Ohne JavaScript bleibt alles lesbar: Die Navigation steht offen im Header, die drei Gespräche stehen untereinander, und die Hero-Abbildung ist vollständig. Statt des Formulars erscheint dann ein Hinweis mit Telefon und E-Mail.
+- **JavaScript** steuert nur sechs Dinge: Header und Navigation (mobiles Menü, aktueller Abschnitt), den Anruf-Button auf dem Handy, die Hero-Sequenz, das Beispielgespräch, das Formular und die Jahreszahl. Ohne JavaScript bleibt alles lesbar: Die Navigation steht offen im Header, die drei Gespräche stehen untereinander, und die Hero-Abbildung ist vollständig. Der Anruf-Button bleibt auf dem Handy durchgehend stehen. Statt des Formulars erscheint dann ein Hinweis mit Telefon und E-Mail.
 
 ### Dokumentation
 
@@ -115,6 +115,7 @@ Die Kritik lief in einem Durchgang und ohne Rückfragen, wie es das Briefing fü
 | F1 Der Button unter „So funktioniert's" (und auf dem Bewertungsaufsteller) war unterstrichen | mittel | behoben |
 | F2 Der Menüpunkt „So funktioniert's" führte zur Rubrik „Zusammenarbeit" | mittel | behoben |
 | F3 Das mobile Menü endete mitten im Bildschirm, direkt über dem Hero-Button | mittel | behoben: volle Höhe, die Seite scrollt nicht mit |
+| F13 Der Anruf-Button verdeckte auf dem Handy im Hero die Telefonnotiz und stand im Formular direkt neben „Erstgespräch anfragen" (beim Test am 03.12. gefunden) | mittel | behoben (03.12.): Er erscheint erst nach dem Hero und verschwindet im Kontaktbereich und im Footer, wo es eigene Kontaktwege gibt. Ohne JavaScript steht er wie bisher immer da |
 | F4 Die beiden Links unter „Hier setzen wir an" standen unterschiedlich hoch | niedrig | behoben |
 | F5 Der Abstand Hero → Alltag war größer als alle anderen | niedrig | behoben |
 | F8 Footer auf dem Handy: zwölf Links in einer Spalte | niedrig | behoben: zwei Spalten |
@@ -161,6 +162,7 @@ Zuordnung: P1 = hoch, P2 = mittel, P3 = niedrig.
 | Links und CTAs | 38 Links auf der Startseite, 25 bis 28 auf den Unterseiten. Kein toter Anker, alle Seiten und Dateien antworten mit 200 |
 | Formular | Pflichtfelder melden Fehler am Feld (`aria-invalid`, `aria-describedby`), der Fokus springt zum ersten Fehler. Eine unklare Angabe bei „Telefon oder E-Mail" wird erkannt. Eine gültige Anfrage öffnet das E-Mail-Programm und zeigt eine ehrliche Rückmeldung |
 | Beispielgespräch | Reiter per Pfeiltasten, Pos1 und Ende. Abspielen, Pause und Alles zeigen gehen per Tastatur, der Fokus bleibt dabei auf dem Knopf. „Alles zeigen" füllt Gespräch und Notiz sofort, danach startet „Abspielen" von vorn. Die Höhe bleibt beim Umschalten gleich (579 / 579 px), CLS 0,0005 während der Wiedergabe. Bei 360 px stehen alle drei Reiter in einer Zeile |
+| Anruf-Button (Handy) | In 40-px-Schritten durch alle vier Seiten gescrollt (Startseite bei 360 und 390 px, Unterseiten bei 390 px): Über Hero, Kontaktbereich und Footer ist er ausgeblendet, dazwischen sichtbar. In keinem Schritt stand er über einem dieser Abschnitte. Ausgeblendet ist er auch für Tastatur und Screenreader nicht erreichbar (`visibility: hidden`). Ohne JavaScript steht er immer da, und der Footer hält dann Platz für ihn frei |
 | Tastatur | 56 Fokus-Stopps in Lesereihenfolge, jeder mit sichtbarem Fokusrahmen, keiner hinter dem Sticky-Header. Der Skip-Link führt direkt in den Inhalt |
 | `prefers-reduced-motion` | Hero und Gespräch sind sofort vollständig, nichts animiert, kein weiches Scrollen |
 | SEO-Grundlagen | Jede Seite hat genau eine H1, Title und Meta-Description. Canonical und Vorschaubild sind gesetzt, die strukturierten Daten gültig. Impressum und Datenschutz stehen auf `noindex` |
@@ -207,17 +209,21 @@ Zuordnung: P1 = hoch, P2 = mittel, P3 = niedrig.
   - **Der LCP schwankt je nach Lauf zwischen 0,75 und 1,1 s**, beim Stand davor genauso. Abwechselnd gemessen, je sechs Läufe in beiden Reihenfolgen: Median 1,05 s neu, 1,00 s davor.
   - **Eine direkte Messung im gedrosselten Browser zeigt keinen Unterschied:** gleich viele Layout-Durchgänge, gleiche Dauer.
   - **Die 0,75 s in der Tabelle** sind deshalb als „0,75 bis 1,1 s" zu lesen, weit unter dem Ziel von 2,5 s.
+- **Nachmessung am 03.12. (nach dem Anruf-Button):** Barrierefreiheit, Best Practices und SEO bleiben bei 100, CLS bei 0. Die Performance zeigt meist 99 statt 100, weil die Blockierzeit (TBT) in der Simulation von 0 auf 44 bis 100 ms steigt. Abwechselnd gemessen, je sechs Läufe in beiden Reihenfolgen: Der alte Stand hatte immer 0 ms, der neue fünfmal 100 ms und einmal 43 ms.
+  - **Im Browser ist es nicht mehr Arbeit.** Der vollständige Lighthouse-Mitschnitt zeigt für beide Stände dieselbe Last beim Laden: längste Aufgabe 48 bzw. 47 ms, Style und Layout zusammen 47 bzw. 45 ms. In einzelnen Läufen beider Stände ist die erste Aufgabe etwa doppelt so lang, mit der Blockierzeit hat das nichts zu tun. Der Anruf-Button ändert beim Laden nichts, sein Beobachter meldet einmal „Hero liegt darunter".
+  - **Die Ursache ist die Netzsimulation.** Lighthouse rechnet aus dem lokalen Test hoch, wie die Seite über langsames 4G lädt, und übernimmt dabei, welche Datei über welche Verbindung kam. Chrome gibt `main.js` die Verbindung, die zuletzt frei wurde. Auf dem lokalen Testserver entscheidet sich das um Bruchteile von Millisekunden: Im alten Stand war es die Verbindung einer Schrift, im neuen die des CSS. CSS und Skript zusammen sind größer als die 14,6 KB, die eine frische Verbindung in der ersten Runde überträgt. In der Simulation ist das Skript deshalb eine Runde (150 ms) später da, läuft erst nach dem ersten Bild und zählt als Blockierzeit. Mit derselben Verteilung wäre der alte Stand genauso betroffen gewesen, denn dort waren CSS und Skript zusammen 16,7 KB groß.
+  - **Auf dem echten Server neu messen** (Schritt 4 der nächsten Schritte). Übliche Hoster liefern per HTTP/2 über eine einzige Verbindung aus, damit rechnet die Simulation anders als mit dem lokalen Testserver.
 
 **Dateigrößen (unkomprimiert / gzip):**
 
 | Datei | vorher | nachher |
 |---|---|---|
 | `index.html` | 28,5 / 8,0 KB | 55,8 / 13,2 KB |
-| `css/style.css` | 21,0 / 5,3 KB | 46,2 / 10,7 KB |
-| `js/main.js` | 4,8 / 2,0 KB | 17,3 / 5,6 KB |
+| `css/style.css` | 21,0 / 5,3 KB | 46,8 / 10,9 KB |
+| `js/main.js` | 4,8 / 2,0 KB | 18,3 / 5,8 KB |
 | Schriften | Manrope, 24,8 KB | Newsreader 23,6 KB + Source Sans 3 28,9 KB |
 
-**JavaScript-Budget:** `main.js` liegt mit 17,3 KB über dem eigenen Budget von 15 KB (`WEBSITE_PLAN.md`). Die letzten 1,5 KB kamen mit „Alles zeigen" und der Markierung in der Navigation dazu. Übertragen werden 5,6 KB, ein großer Teil der Datei sind Kommentare, die die Pflege erleichtern. Ein Build-Schritt nur zum Verkleinern lohnt sich dafür nicht.
+**JavaScript-Budget:** `main.js` liegt mit 18,3 KB über dem eigenen Budget von 15 KB (`WEBSITE_PLAN.md`). Die letzten 2,5 KB kamen mit „Alles zeigen", der Markierung in der Navigation und dem Anruf-Button dazu. Übertragen werden 5,8 KB, ein großer Teil der Datei sind Kommentare, die die Pflege erleichtern. Ein Build-Schritt nur zum Verkleinern lohnt sich dafür nicht.
 
 **Phase 1:** Ohne Node.js wurde damals nur im eingebauten Browser gemessen (lokal und ohne Drosselung: LCP 0,28 s). Diese Werte sind mit Lighthouse nicht vergleichbar, die Messung oben ersetzt sie.
 
@@ -300,6 +306,8 @@ Ausgangsstand auf `main`: `ef1aabc`. Auf `website-v1` folgen:
 | `6336dad` | Phase 4 und 5: Testfunde behoben, Messwerte, dieser Bericht |
 | `a432001` | README: `.impeccable/` ebenfalls nicht hochladen |
 | `948400b` | Beispielgespräch und Navigation: erste Zeile vorab, „Alles zeigen", aktiver Abschnitt (F6, F7, F9) |
-| letzter Commit | Bericht und README zu F6, F7 und F9 nachgezogen |
+| `d5595c7` | Bericht und README zu F6, F7 und F9 nachgezogen |
+| `0aee7c3` | Anruf-Button (Handy): nur zwischen Hero und Kontaktbereich sichtbar (F13) |
+| letzter Commit | Bericht und README zum Anruf-Button nachgezogen |
 
 Nichts davon ist hochgeladen oder gepusht.
