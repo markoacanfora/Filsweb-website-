@@ -1,0 +1,9 @@
+# Persönliche Claude-Einstellungen bleiben auf dem eigenen Rechner
+.claude/settings.local.json
+
+# Notizen der Design-Werkzeuge
+.impeccable/
+
+# Systemdateien
+.DS_Store
+Thumbs.db
