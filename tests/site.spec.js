@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const BASE = 'http://localhost:8080';
-const PAGES = ['/index.html', '/impressum.html', '/datenschutz.html', '/bewertungen.html'];
+const PAGES = ['/index.html', '/sichtbarkeit.html', '/ki-telefonassistent.html', '/komplettsystem.html', '/check.html', '/bewertungen.html', '/impressum.html', '/datenschutz.html'];
 const WIDTHS = [360, 768, 1280, 1920];
 
 for (const p of PAGES) {

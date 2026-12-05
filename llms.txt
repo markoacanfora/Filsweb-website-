@@ -1,0 +1,19 @@
+# Filsweb
+
+> Filsweb ist eine Agentur aus Süßen im Landkreis Göppingen (Baden-Württemberg). Wir bauen für kleine Betriebe wie Werkstätten, Salons, Gastronomie, Handwerk und Hausverwaltungen schnelle Websites, die man bei Google und in KI-Suchen findet, und richten KI-Telefonassistenten ein. Einzugsgebiet: Landkreis Göppingen, Stuttgart, Esslingen, Ulm und Alb-Donau-Kreis.
+
+Filsweb – Marko Acanfora und Nick Ostwald GbR, Kolpingweg 4, 73079 Süßen. Telefon: +49 151 20467972.
+Jeder Telefonassistent, den Filsweb einrichtet, sagt zu Beginn des Gesprächs, dass eine KI spricht.
+Der Einstieg ist ein kostenloser 15-Minuten-Check: Suche des Betriebs bei Google, in Maps und in ChatGPT, ein Testanruf und ein Gespräch über das Ergebnis.
+
+## Leistungen
+
+- [Sichtbarkeit](https://filsweb.de/sichtbarkeit.html): Website, Google-Unternehmensprofil, Einträge bei Bing, Apple Karten und in Verzeichnissen, Optimierung für KI-Suchen (GEO)
+- [KI-Telefonassistent](https://filsweb.de/ki-telefonassistent.html): nimmt Anrufe an, wenn niemand abnehmen kann, erfasst Name, Anliegen und Rückrufnummer und schickt eine kurze Notiz
+- [Komplettsystem](https://filsweb.de/komplettsystem.html): Website und Telefonassistent mit denselben Angaben zu Leistungen, Öffnungszeiten und Einzugsgebiet
+- [Bewertungsaufsteller](https://filsweb.de/bewertungen.html): Aufsteller für die Theke, der die Google-Bewertungsseite eines Betriebs öffnet
+
+## Kontakt
+
+- [Kostenloser Check](https://filsweb.de/check.html): Ablauf, Prüfpunkte und Anfrageformular
+- [Startseite mit Beispielgespräch und Fragen](https://filsweb.de/)

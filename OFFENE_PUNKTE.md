@@ -22,7 +22,7 @@ Neu aufgesetzt für den Umbau (Logo, Farben, Struktur, Leistungsseiten). Alte Fa
 | E2 | Preise zeigen? | Ab-Preise je Leistung, sobald festgelegt (Businessplan: Spannen, noch offen). Bis dahin „Festpreis nach dem Check“ | offen |
 | E3 | Risikoumkehr | Nur, was gehalten wird, z. B. „monatlich kündbar“ oder „Website erst bezahlen, wenn sie online ist“ | offen |
 | E4 | Antwortzeit im Formular-Erfolg | „werktags innerhalb von 24 Stunden“ nur, wenn haltbar | offen |
-| E5 | Bewertungsaufsteller (`bewertungen.html`) | Als Baustein der Sichtbarkeit behalten, Texte auf „wir“ | offen |
+| E5 | Bewertungsaufsteller (`bewertungen.html`) | Als Baustein der Sichtbarkeit behalten, Texte auf „wir“ | umgesetzt (Phase 4), bitte bestätigen |
 | E6 | Instagram | Firmenprofil anlegen oder Link entfernen (privates Profil wirkt unprofessionell) | offen |
 
 ## Informationen
@@ -43,7 +43,7 @@ Neu aufgesetzt für den Umbau (Logo, Farben, Struktur, Leistungsseiten). Alte Fa
 | A2 | Neues OG-Bild 1200×630 mit Logo (`_entwurf/og-vorlage.html` anpassen) | offen |
 | A3 | Fettere Favicon-Variante für 16 px | offen |
 | T2 | Komprimierung (gzip/Brotli) und Caching beim Hoster | offen |
-| T3 | `robots.txt`, `sitemap.xml`, `llms.txt` anlegen | offen (Aufgabe für Claude Code) |
+| T3 | `robots.txt`, `sitemap.xml`, `llms.txt` anlegen | erledigt (Phase 4) |
 
 ## Annahmen im Text der Startseite (Phase 2, bitte prüfen)
 
@@ -59,6 +59,31 @@ Keine Platzhalter, aber Aussagen, die wir aus Briefing und Textregeln abgeleitet
 | P6 | Leistungen | Sichtbarkeit umfasst Einträge in Verzeichnissen „wie Gelbe Seiten und Das Örtliche“ sowie Bing und Apple Karten | Briefing, Leistung 1 |
 | P7 | Hero, Demo | Fiktive Beispiele: „Gutachterbüro Muster“, Lena Brandt, Murat Yilmaz, Hausverwaltung; als „nachgestellt“ gekennzeichnet | Regel: keine erfundenen Kunden, Beispiele erkennbar |
 | P8 | Check | Der Check enthält einen Testanruf „zu einer ganz normalen Zeit“ und eine Abfrage in ChatGPT | Briefing (15-Minuten-Check) |
+
+## Platzhalter auf den Unterseiten (Phase 4)
+
+| Seite | Platzhalter | Bezug |
+|---|---|---|
+| `ki-telefonassistent.html` | Über welchen Weg die Notiz ankommt (E-Mail, SMS …) | I4 |
+| `ki-telefonassistent.html` | Weitere getestete Funktionen (Öffnungszeiten beantworten, Termine, Weiterleitung) | I4 |
+| `bewertungen.html` | Preis des Aufstellers | E2 |
+| alle Leistungsseiten (FAQ) | dieselben Platzhalter wie auf der Startseite: Umleitung (I4), Ab-Preise (E2), Laufzeit (E3), Datenverarbeitung (I6) | – |
+
+## Annahmen im Text der Unterseiten (Phase 4, bitte prüfen)
+
+| ID | Seite | Formulierung | Grundlage |
+|---|---|---|---|
+| U1 | Sichtbarkeit | „ChatGPT greift bei lokalen Fragen häufig auf Bing und Branchenverzeichnisse zurück.“ | ChatGPT-Suche nutzt einen Bing-basierten Index (Skill `ai-seo`); keine eigene Messung |
+| U2 | Sichtbarkeit | Eine eigene Seite pro Leistung des Kunden (Beispiel Reifenwechsel, Klimaservice, HU-Vorbereitung) gehört zum Website-Paket | Briefing, Leistung 1; Umfang je Angebot offen |
+| U3 | Sichtbarkeit (FAQ) | „Platz 1 kann niemand seriös versprechen“; im Check halten wir den Ausgangsstand fest | Regel: keine Übertreibungen |
+| U4 | KI-Telefonassistent | Zusatzfragen (Kennzeichen, Wohnungsadresse) „legen wir mit Ihnen fest“ | Demo-Branchen; Konfigurierbarkeit noch nicht bestätigt (I4) |
+| U5 | KI-Telefonassistent | „Zurückrufen, beraten und Termine zusagen machen weiter Sie und Ihr Team.“ | Nur getestete Funktionen nennen (I4); ändern, falls Terminbuchung kommt |
+| U6 | Komplettsystem | Änderungen (z. B. Betriebsurlaub) einmal melden, wir tragen sie auf Website, Google-Profil und im Assistenten nach | Briefing „gemeinsame Daten“; setzt laufende Betreuung voraus |
+| U7 | Komplettsystem (FAQ) | Einstieg mit nur einem Baustein möglich, der andere später | Startseite „einzeln oder zusammen“ |
+| U8 | Check | Ablauf in vier Schritten mit Terminabsprache; Ergebnisgespräch dauert 15 Minuten | Briefing (15-Minuten-Check) |
+| U9 | Bewertungsaufsteller | Aufsteller auch einzeln ohne Website erhältlich; Anfrage läuft über das Check-Formular (eigenes Formular der alten Seite entfernt) | alte Seite, E5 |
+| U10 | Bewertungsaufsteller | Beispiel „4,8 Sterne bei vierzig Bewertungen“ ersetzt durch „viele aktuelle Bewertungen“, „Drei Sekunden“ gestrichen | Regel: keine unbelegten Zahlen |
+| U11 | `robots.txt` | Auch Trainings-Crawler (GPTBot, ClaudeBot, Google-Extended) sind freigegeben | SKILL.md verlangt die Freigabe; Opt-out wäre eine bewusste Entscheidung |
 
 ## Außerhalb der Website (Marko/Nick)
 

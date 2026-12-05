@@ -12,9 +12,16 @@ laden:
 
 ```
 index.html
+sichtbarkeit.html
+ki-telefonassistent.html
+komplettsystem.html
+check.html
 bewertungen.html
 impressum.html
 datenschutz.html
+robots.txt
+sitemap.xml
+llms.txt
 css/
 js/
 fonts/
@@ -31,9 +38,14 @@ Notizen aus dem Design-Review).
 | Datei / Ordner     | Inhalt |
 | ------------------ | ------ |
 | `index.html`       | Startseite: Hero, Alltag, Ablauf, Leistungen, Beispielgespräch, Check, Über uns, FAQ, Anfrage |
-| `bewertungen.html` | Eigene Seite zum NFC-Bewertungsaufsteller (Inhalt wie bisher, neues Design) |
-| `impressum.html`   | Impressum |
-| `datenschutz.html` | Datenschutzerklärung |
+| `sichtbarkeit.html` | Leistung Sichtbarkeit: Website, Google-Profil, Verzeichnisse, KI-Suche |
+| `ki-telefonassistent.html` | Leistung KI-Telefonassistent: Ablauf eines Anrufs, Grenzen, Grundsätze |
+| `komplettsystem.html` | Leistung Komplettsystem: beides mit denselben Angaben |
+| `check.html` | Kostenloser Check: Ablauf, Prüfpunkte, Anfrageformular |
+| `bewertungen.html` | Bewertungsaufsteller als Baustein der Sichtbarkeit (Texte auf „wir“, Anfrage über `check.html`) |
+| `impressum.html`   | Impressum (Inhalt unverändert, neues Design) |
+| `datenschutz.html` | Datenschutzerklärung (Inhalt unverändert, neues Design) |
+| `robots.txt`, `sitemap.xml`, `llms.txt` | Freigabe für Such- und KI-Crawler, Seitenliste, Kurzbeschreibung für KI-Assistenten. Neue Seite: in `sitemap.xml` und `llms.txt` ergänzen |
 | `css/style.css`    | Design aller Seiten, inkl. Logo- und Hero-Animation. Der Kopfkommentar listet die Abschnitte |
 | `css/bewegung.css` | Animationen unterhalb des ersten Bildschirms (Pipeline, Beispielgespräch, Einblenden). Lädt nach dem ersten Bild, vor `main.js` |
 | `css/unterseiten.css` | Zusätzliche Styles nur für Unterseiten |
@@ -73,7 +85,7 @@ offen dazu. Bequemer für Besucher ist ein Formulardienst, z. B. Formspree:
 2. **„New Form"** anlegen, z. B. „Filsweb Kontakt".
 3. Formspree zeigt eine URL wie `https://formspree.io/f/abcdwxyz`. Der Teil
    nach `/f/` ist die Formular-ID.
-4. In **beiden** Dateien `index.html` und `bewertungen.html` nach
+4. In **beiden** Dateien `index.html` und `check.html` nach
    `DEIN_FORMULAR_ID` suchen und ersetzen (je eine Fundstelle im
    `<form action>`). Der Hinweis zum E-Mail-Programm unter dem Button
    verschwindet dann von selbst.
@@ -86,8 +98,7 @@ offen dazu. Bequemer für Besucher ist ein Formulardienst, z. B. Formspree:
 ### 4. E-Mail-Adresse umstellen, sobald das Filsweb-Postfach steht
 
 Aktuell ist überall `info@markoraffaele.com` eingetragen. Per
-Suchen-und-Ersetzen in `index.html`, `bewertungen.html`, `impressum.html`,
-`datenschutz.html` und `js/main.js` durch die neue Adresse ersetzen.
+Suchen-und-Ersetzen in allen `.html`-Dateien und in `js/main.js` durch die neue Adresse ersetzen.
 
 ### 5. Gründerfotos einsetzen
 

@@ -324,6 +324,7 @@ Neue Marke (Logo, Navy/Petrol/Teal, Manrope), neue Startseite nach dem roten Fad
 | Phase 1 Marke | 0,97 | 2,18 s | 126–146 ms | 0 | 100 |
 | Phase 2 Startseite | 0,99 | 1,95 s | 6–74 ms | 0 | 100 |
 | Phase 3 Bewegung | 0,99 | 1,80 s | 0–41 ms | 0 | 100 |
+| Phase 4 Unterseiten (6 Seiten × 3 Läufe) | 0,99 | 1,80 s | 0–41 ms | 0 | 100 |
 
 ### Phase 1: Marke
 - Tokens aus SKILL.md, Kupfer, Papier, Newsreader (Datei und `@font-face`) und die alte Wellen-Bildmarke entfernt.
@@ -347,3 +348,13 @@ Neue Marke (Logo, Navy/Petrol/Teal, Manrope), neue Startseite nach dem roten Fad
 - Behoben: Die Zeilen des Beispielgesprächs blendeten beim Scharfschalten sichtbar aus (Ursache des sporadischen axe-Kontrastfehlers).
 - Ladezeit: Bewegung unterhalb des ersten Bildschirms in `css/bewegung.css`, Unterseiten-Styles in `css/unterseiten.css`. `bewegung.css` und `main.js` laden erst nach dem ersten Bild (`PerformanceObserver` auf `paint`, spätestens nach 3 s). Ergebnis: LCP 1,80 s, FCP 1,20 s, Perf. 0,99, TBT ≤ 41 ms, CLS 0.
 - Geprüft nach den Standards aus `review-animations` (der Skill lässt sich nur von euch aufrufen; Prüfung von Hand): Hover-Bewegung nur bei `hover: hover`, Bogen-Pfeil auf 260 ms gekürzt, Sticky-Leiste mit `--ease-out`.
+
+### Phase 4: Unterseiten, SEO und GEO
+- Neu: `sichtbarkeit.html`, `ki-telefonassistent.html`, `komplettsystem.html`, `check.html`. Jede Seite hat eigenen Title (≤ 60 Zeichen), eigene Description, eine H1, Brotkrumen, FAQ, einen primären CTA zu `check.html` und einen Link zur Demo oder zum Ablauf. `check.html` trägt das Anfrageformular (Feld „Seite“ = „Check-Seite“).
+- `bewertungen.html` neu geschrieben: „wir“ statt „ich“, unbelegte Zahlen gestrichen, Anfrage über `check.html`.
+- Impressum und Datenschutz: nur neues Design, Rechtstext unverändert (R1 offen).
+- JSON-LD auf allen acht Seiten: `@graph` aus `schema-vorlage.json`, auf den Leistungsseiten zusätzlich `WebPage`, `BreadcrumbList` und `Service` (Anbieter = `#org`). Kein `AggregateRating`, kein `FAQPage`.
+- `robots.txt` (alle Crawler erlaubt, die KI-Crawler aus SKILL.md zusätzlich namentlich), `sitemap.xml` (sechs indexierbare Seiten; Impressum und Datenschutz stehen auf `noindex`), `llms.txt`.
+- QA: alle acht Seiten in `tests/site.spec.js`, die sechs indexierbaren in `lighthouserc.json`. Behoben: horizontales Scrollen bei 320/360 px durch geschützte Leerzeichen in langen Überschriften; Lighthouse-SEO 0,92 wegen Linktext „Start“ in den Brotkrumen, jetzt „Startseite“.
+- Ergebnis: html-validate 0 Fehler, Playwright 57/57 (axe 0), alle LHCI-Läufe Perf. 0,99, LCP 1,80 s, CLS 0, A11y/BP/SEO 100. Startseite unverändert schnell, weil die Unterseiten-Styles nur in `unterseiten.css` stehen.
+- Neue Platzhalter und Annahmen: `OFFENE_PUNKTE.md`, Abschnitte „Platzhalter auf den Unterseiten“ und U1–U11.
