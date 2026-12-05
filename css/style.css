@@ -1,5 +1,5 @@
 /* ============================================================
-   Filsweb – Stylesheet · Richtung B „Editorial"
+   Filsweb – Stylesheet · Marke 2026 (Navy, Petrol, Teal · Manrope + Source Sans 3)
    Aufbau:  1 Tokens  2 Schriften  3 Reset & Basis  4 Typografie
             5 Layout  6 Links & Buttons  7 Header & Navigation
             8 Hero  9 Abbildung & Telefonnotiz  10 Sektionen-Bausteine
@@ -7,7 +7,7 @@
             15 Automatisierungen  16 Weitere Lösungen  17 Zusammenarbeit
             18 Über uns  19 FAQ  20 Kontakt & Formular  21 Unterseiten
             22 Footer  23 Anruf-Button  24 Platzhalter  25 Bewegung & Druck
-   Farben und Kontrastwerte: DESIGN_DIRECTION.md, Richtung B.
+   Farben und Kontrastwerte: .claude/skills/filsweb-conversion-website/SKILL.md.
    Bewegung: nur transform und opacity, Bedienelemente 150–300 ms,
    Hover nur auf Geräten mit Maus, prefers-reduced-motion = Endzustand.
    ============================================================ */
@@ -15,24 +15,31 @@
 /* ---------- 1. Tokens ---------- */
 
 :root {
-  /* Flächen */
-  --paper: #F6F4EF;        /* Seitenhintergrund */
+  /* Marke (SKILL.md) */
+  --ink: #0E1B2C;          /* 17,3:1 auf Weiß */
+  --ink-2: #4A5868;        /* 7,3:1 auf Weiß */
+  --primary: #0B5D73;      /* Petrol, Links und Rubriken, 7,4:1 */
+  --accent: #13A3B8;       /* Teal, NUR Grafik, Fokus, Knoten, nie Text */
+  --paper: #FFFFFF;
+  --band: #F2F6F8;
+  --navy: #0B1422;
+  --on-navy: #FFFFFF;
+  --on-navy-2: #C9D6DF;
+  --accent-on-navy: #7FD3E3;
+  --rule: #E1E8ED;
+  --rule-strong: #C9D5DD;
+  --grad-mark: linear-gradient(180deg, #0B7189 0%, #05476D 50%, #0A1E45 100%);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --radius: 12px;
+  --radius-lg: 16px;
+  --pill: 999px;
+
+  /* Abgeleitet */
   --sheet: #FFFFFF;        /* Abbildungen, Formular */
-  --band: #ECE8DF;         /* Sekundärflächen, Footer */
-
-  /* Text */
-  --ink: #1C1F1E;          /* 15,1:1 auf Papier */
-  --ink-2: #555B58;        /* 6,3:1 auf Papier · 5,7:1 auf Band */
-
-  /* Akzent Kupfer – sparsam, höchstens etwa 5 % der Fläche */
-  --copper: #9A4220;       /* 6,0:1 auf Papier · 6,6:1 auf Weiß · 5,4:1 auf Band */
-  --copper-soft: #F3E5DC;  /* Kupfer darauf 5,4:1 */
-
-  /* Linien und Zustände */
-  --rule: #DFDAD0;         /* Haarlinien, nur Gliederung */
-  --rule-strong: #CFC8BB;
-  --field: #8D8A82;        /* Rahmen von Eingabefeldern · 3,5:1 auf Weiß */
-  --error: #A3261B;        /* 7,4:1 auf Weiß · 6,7:1 auf Papier */
+  --primary-soft: #E4F1F4; /* Auswahl, Hinweisflächen; Petrol darauf 6,6:1 */
+  --field: #7A8794;        /* Rahmen von Eingabefeldern, 3,7:1 auf Weiß */
+  --error: #B42318;        /* 6,5:1 auf Weiß */
 
   /* Platzhalter (bewusst „Baustellen"-Optik) */
   --todo-bg: #FDF3E3;
@@ -40,17 +47,17 @@
   --todo-ink: #7C4A03;     /* 6,7:1 auf --todo-bg */
 
   /* Schriften */
-  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --display: "Manrope", "Manrope Fallback", sans-serif;
+  --sans: "Source Sans 3", "Source Sans Fallback", sans-serif;
 
-  /* Typografische Skala: 14 · 15 · 18 · 21 · 22–26 · 30–48 · 38–72 */
+  /* Typografische Skala */
   --fs-xs: .875rem;
   --fs-sm: .9375rem;
   --fs-base: 1.125rem;
   --fs-md: 1.3125rem;
-  --fs-lg: clamp(1.375rem, 1.2rem + .6vw, 1.625rem);
-  --fs-xl: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
-  --fs-2xl: clamp(2.375rem, 1.5rem + 3.9vw, 4.5rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --fs-xl: clamp(1.75rem, 1.25rem + 2.1vw, 2.75rem);
+  --fs-2xl: clamp(2.25rem, 1.4rem + 3.9vw, 4.25rem);
 
   /* Abstände im 8-px-Raster */
   --s-1: .5rem;
@@ -64,24 +71,18 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --col-gap: clamp(1.5rem, 4vw, 4rem);
 
-  /* Form */
-  --radius: 4px;           /* Buttons, Felder */
-  --radius-sheet: 6px;     /* Abbildungen, Formular */
+  --radius-sheet: var(--radius-lg);
   --header-h: 4.5rem;
-
-  /* Bewegung */
-  --ease-out: cubic-bezier(.23, 1, .32, 1);
-  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
 }
 
 /* ---------- 2. Schriften (lokal, SIL Open Font License, siehe fonts/) ---------- */
 
 @font-face {
-  font-family: "Newsreader";
+  font-family: "Manrope";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("../fonts/newsreader-latin-500.woff2") format("woff2");
+  src: url("../fonts/manrope-latin-wght.woff2") format("woff2");
 }
 
 @font-face {
@@ -90,6 +91,21 @@
   font-weight: 200 900;
   font-display: swap;
   src: url("../fonts/source-sans-3-latin-wght.woff2") format("woff2");
+}
+
+/* Ersatzschriften mit angepasster Laufweite: Der Wechsel auf die Webschrift
+   verschiebt kaum etwas (CLS), und die H1 wird dabei nicht größer (kein spätes LCP).
+   Gemessen 05.12.2026: Manrope 760 = 1,01 × Arial Bold, Source Sans 3 = 0,92 × Arial. */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Roboto");
+  size-adjust: 103%;
+}
+
+@font-face {
+  font-family: "Source Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Roboto");
+  size-adjust: 92.5%;
 }
 
 /* ---------- 3. Reset & Basis ---------- */
@@ -150,13 +166,13 @@ button {
 }
 
 ::selection {
-  background: var(--copper-soft);
+  background: var(--primary-soft);
   color: var(--ink);
 }
 
 input,
 textarea {
-  caret-color: var(--copper);
+  caret-color: var(--primary);
 }
 
 /* Kein Doppeltipp-Zoom-Verzug auf Bedienelementen */
@@ -169,7 +185,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--copper);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -214,9 +230,9 @@ html {
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 500;
-  letter-spacing: -.012em;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -.025em;
   text-wrap: balance;
 }
 
@@ -227,8 +243,9 @@ summary {
 
 h1 {
   font-size: var(--fs-2xl);
-  line-height: 1.07;
-  letter-spacing: -.02em;
+  font-weight: 760;
+  line-height: 1.05;
+  letter-spacing: -.035em;
 }
 
 h2 {
@@ -300,7 +317,7 @@ q {
   font-size: var(--fs-sm);
   font-weight: 600;
   line-height: 1.4;
-  color: var(--copper);
+  color: var(--primary);
 }
 
 .margin-note {
@@ -352,7 +369,7 @@ a {
 .section-main p a:not(.btn),
 .margin-note a {
   text-decoration: underline;
-  text-decoration-color: var(--copper);
+  text-decoration-color: var(--primary);
   text-decoration-thickness: 1px;
   text-underline-offset: .22em;
 }
@@ -374,7 +391,7 @@ a {
   min-height: 3rem;
   padding: .75rem 1.375rem;
   border: 1px solid var(--ink);
-  border-radius: var(--radius);
+  border-radius: var(--pill);
   background: var(--ink);
   color: var(--paper);
   font-family: var(--sans);
@@ -394,8 +411,8 @@ a {
 
 @media (hover: hover) and (pointer: fine) {
   .btn:hover {
-    background: var(--copper);
-    border-color: var(--copper);
+    background: var(--primary);
+    border-color: var(--primary);
   }
 }
 
@@ -426,7 +443,7 @@ a {
   font-weight: 600;
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--copper);
+  text-decoration-color: var(--primary);
   text-decoration-thickness: 1.5px;
   text-underline-offset: .3em;
 }
@@ -463,19 +480,15 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: .625rem;
   min-height: 2.75rem;
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.4375rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -.01em;
   text-decoration: none;
 }
 
-.brand-mark {
-  flex: none;
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 1.875rem;
 }
 
 .nav-list a {
@@ -515,7 +528,7 @@ a {
     right: 0;
     bottom: .5rem;
     height: 1px;
-    background: var(--copper);
+    background: var(--primary);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 200ms var(--ease-out);
@@ -637,7 +650,7 @@ a {
     display: block;
     padding-block: .875rem;
     border-bottom: 1px solid var(--rule);
-    font-family: var(--serif);
+    font-family: var(--display);
     font-size: 1.5rem;
     font-weight: 500;
     line-height: 1.2;
@@ -645,7 +658,7 @@ a {
 
   .js .nav-list a[aria-current="true"] {
     text-decoration: underline;
-    text-decoration-color: var(--copper);
+    text-decoration-color: var(--primary);
     text-decoration-thickness: 2px;
     text-underline-offset: .2em;
   }
@@ -671,7 +684,7 @@ a {
   font-size: var(--fs-sm);
   font-weight: 600;
   line-height: 1.4;
-  color: var(--copper);
+  color: var(--primary);
 }
 
 .hero h1 {
@@ -738,7 +751,7 @@ a {
 }
 
 .figure figcaption strong {
-  color: var(--copper);
+  color: var(--primary);
 }
 
 @media (min-width: 48rem) {
@@ -793,7 +806,7 @@ a {
 }
 
 .wave-agent {
-  fill: var(--copper);
+  fill: var(--primary);
 }
 
 .wave-caller {
@@ -833,7 +846,7 @@ a {
 }
 
 .wave-legend .is-agent::before {
-  background: var(--copper);
+  background: var(--primary);
 }
 
 .call-lines {
@@ -851,12 +864,12 @@ a {
 }
 
 .who--agent {
-  color: var(--copper);
+  color: var(--primary);
 }
 
 .call-lines q {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.42;
@@ -897,7 +910,7 @@ a {
 
 .note-fields dd {
   min-height: 1.6em;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.1875rem;
   font-weight: 500;
   line-height: 1.35;
@@ -933,7 +946,7 @@ a {
 
 .box path {
   fill: none;
-  stroke: var(--copper);
+  stroke: var(--primary);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -950,14 +963,24 @@ a {
   color: var(--ink-2);
 }
 
-/* „Unterschrift": die Doppelwelle aus dem Logo */
+/* „Unterschrift": Bogen, der in einem Knoten endet (Motiv der Marke) */
 .note-sign::before {
   content: "";
   flex: none;
-  width: 20px;
-  height: 15px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M2 8c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5' fill='none' stroke='%231C1F1E' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M2 15c3-4.5 6 4.5 9 0s6 4.5 9 0 5.5 4.5 8 .5' fill='none' stroke='%239A4220' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 16V11A8 8 0 0 1 10 3h1.5' fill='none' stroke='%230B5D73' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='3.5' r='2.4' fill='none' stroke='%2313A3B8' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / contain;
 }
+
+/* Verzögerungen der Sequenz (ms) */
+.hero-figure [data-d="400"] { --d: 400; }
+.hero-figure [data-d="950"] { --d: 950; }
+.hero-figure [data-d="1350"] { --d: 1350; }
+.hero-figure [data-d="1470"] { --d: 1470; }
+.hero-figure [data-d="1590"] { --d: 1590; }
+.hero-figure [data-d="1800"] { --d: 1800; }
+.hero-figure [data-d="1920"] { --d: 1920; }
+.hero-figure [data-d="2050"] { --d: 2050; }
 
 /* Einmalige Sequenz der Hero-Abbildung (nur mit JavaScript, sonst sofort Endzustand) */
 .js .hero-figure .wave-cover {
@@ -1052,7 +1075,7 @@ a {
   content: "–";
   position: absolute;
   left: 0;
-  color: var(--copper);
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -1095,7 +1118,7 @@ a {
 
 .situations p {
   max-width: 30ch;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: var(--fs-md);
   font-weight: 500;
   line-height: 1.38;
@@ -1135,7 +1158,7 @@ a {
 .offer-tag {
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--copper);
+  color: var(--primary);
 }
 
 .offer h3 {
@@ -1180,17 +1203,17 @@ a {
 .flow-num {
   display: block;
   margin-bottom: .75rem;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 2.25rem;
   font-weight: 500;
   line-height: 1;
-  color: var(--copper);
+  color: var(--primary);
   font-variant-numeric: lining-nums;
 }
 
 .flow h4,
 .flow h3 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
   font-weight: 500;
   line-height: 1.25;
@@ -1244,7 +1267,7 @@ a {
 }
 
 .demo-label strong {
-  color: var(--copper);
+  color: var(--primary);
 }
 
 .demo-bar {
@@ -1291,7 +1314,7 @@ a {
 }
 
 .demo-tab[aria-selected="true"] {
-  border-bottom-color: var(--copper);
+  border-bottom-color: var(--primary);
   color: var(--ink);
 }
 
@@ -1328,7 +1351,7 @@ a {
   font-weight: 600;
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--copper);
+  text-decoration-color: var(--primary);
   text-decoration-thickness: 1px;
   text-underline-offset: .25em;
 }
@@ -1365,27 +1388,9 @@ a {
   white-space: nowrap;
 }
 
-/* Mit JavaScript: Reiter. Alle Gespräche liegen übereinander, die Höhe bleibt beim Umschalten gleich */
-.js .demo-panels {
-  display: grid;
-}
-
+/* Mit JavaScript: Reiter. Nur das gewählte Gespräch steht im Layout (hidden), die anderen kosten keine Rechenzeit */
 .js .demo-panel {
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
   margin-top: 0;
-}
-
-/* Das Blatt füllt die Höhe des längsten Gesprächs. Der freie Platz liegt
-   unten im Blatt statt als Lücke darunter */
-.js .figure-sheet--demo {
-  flex: 1;
-  grid-template-rows: auto 1fr;
-}
-
-.js .demo-panel.is-inactive {
-  visibility: hidden;
 }
 
 .demo-panel:focus-visible {
@@ -1417,7 +1422,7 @@ a {
 
 .line q {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.1875rem;
   font-weight: 500;
   line-height: 1.45;
@@ -1556,7 +1561,7 @@ a {
 .mail-body {
   max-width: 38ch;
   margin-top: var(--s-3);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.5;
@@ -1577,7 +1582,7 @@ a {
 .reasons h3,
 .extra h3,
 .steps h3 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
   font-weight: 500;
   line-height: 1.25;
@@ -1669,11 +1674,11 @@ a {
 
 .step-num {
   grid-row: 1 / span 2;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.75rem;
   font-weight: 500;
   line-height: 1;
-  color: var(--copper);
+  color: var(--primary);
   font-variant-numeric: lining-nums;
 }
 
@@ -1789,7 +1794,7 @@ img.founder-photo {
   position: relative;
   display: block;
   padding: 1.25rem 3rem 1.25rem 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: var(--fs-md);
   font-weight: 500;
   line-height: 1.35;
@@ -1812,8 +1817,8 @@ img.founder-photo {
   height: 1rem;
   margin-top: -.5rem;
   background:
-    linear-gradient(var(--copper), var(--copper)) center / 100% 1.5px no-repeat,
-    linear-gradient(var(--copper), var(--copper)) center / 1.5px 100% no-repeat;
+    linear-gradient(var(--primary), var(--primary)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) center / 1.5px 100% no-repeat;
   transition: transform 200ms var(--ease-out);
 }
 
@@ -1824,7 +1829,7 @@ img.founder-photo {
 @media (hover: hover) and (pointer: fine) {
   .faq summary:hover {
     text-decoration: underline;
-    text-decoration-color: var(--copper);
+    text-decoration-color: var(--primary);
     text-decoration-thickness: 1px;
     text-underline-offset: .22em;
   }
@@ -1913,7 +1918,7 @@ img.founder-photo {
 }
 
 .req {
-  color: var(--copper);
+  color: var(--primary);
 }
 
 .optional {
@@ -1951,7 +1956,7 @@ img.founder-photo {
 .field select {
   appearance: none;
   padding-right: 2.75rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231C1F1E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230E1B2C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right .9rem center;
   background-size: 12px 8px;
@@ -1961,7 +1966,7 @@ img.founder-photo {
 .field select:focus-visible,
 .field textarea:focus-visible {
   border-color: var(--ink);
-  outline: 2px solid var(--copper);
+  outline: 2px solid var(--primary);
   outline-offset: 1px;
 }
 
@@ -2027,7 +2032,7 @@ img.founder-photo {
 }
 
 .form-status.is-success {
-  background: var(--copper-soft);
+  background: var(--primary-soft);
   color: var(--ink);
 }
 
@@ -2067,7 +2072,7 @@ img.founder-photo {
 }
 
 .contact-lines dd {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
   font-weight: 500;
   line-height: 1.3;
@@ -2085,7 +2090,7 @@ img.founder-photo {
 @media (hover: hover) and (pointer: fine) {
   .contact-lines a:hover {
     text-decoration: underline;
-    text-decoration-color: var(--copper);
+    text-decoration-color: var(--primary);
     text-decoration-thickness: 1px;
     text-underline-offset: .2em;
   }
@@ -2133,7 +2138,7 @@ img.founder-photo {
 }
 
 .prose li::marker {
-  color: var(--copper);
+  color: var(--primary);
 }
 
 .page-hero h1 {
@@ -2162,8 +2167,8 @@ img.founder-photo {
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  background: var(--copper-soft);
-  color: var(--copper);
+  background: var(--primary-soft);
+  color: var(--primary);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -2237,7 +2242,8 @@ img.founder-photo {
 /* ---------- 22. Footer ---------- */
 
 .site-footer {
-  background: var(--band);
+  background: var(--navy);
+  color: var(--on-navy);
   padding-block: var(--s-6) var(--s-4);
 }
 
@@ -2245,7 +2251,7 @@ img.founder-photo {
   display: grid;
   gap: var(--s-4);
   padding-bottom: var(--s-5);
-  border-bottom: 1px solid var(--rule-strong);
+  border-bottom: 1px solid rgba(201, 214, 223, .22);
 }
 
 /* Mobil zweispaltig: Marke und Kontakt (lange E-Mail-Adresse) über die volle Breite,
@@ -2280,12 +2286,23 @@ img.founder-photo {
   }
 }
 
+.site-footer .brand {
+  color: var(--on-navy);
+}
+
+.footer-logo {
+  display: block;
+  width: auto;
+  height: 2rem;
+}
+
 .footer-claim {
-  max-width: 22ch;
+  max-width: 24ch;
   margin-top: var(--s-2);
-  font-family: var(--serif);
-  font-size: 1.375rem;
-  font-weight: 500;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -.02em;
   line-height: 1.3;
 }
 
@@ -2293,7 +2310,7 @@ img.founder-photo {
   margin-bottom: .25rem;
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--on-navy-2);
 }
 
 .footer-list {
@@ -2303,14 +2320,14 @@ img.founder-photo {
 .footer-list a {
   display: inline-block;
   padding-block: .55rem;
-  color: var(--ink);
+  color: var(--on-navy);
   text-decoration: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .footer-list a:hover {
     text-decoration: underline;
-    text-decoration-color: var(--copper);
+    text-decoration-color: var(--accent-on-navy);
     text-underline-offset: .22em;
   }
 }
@@ -2322,7 +2339,7 @@ img.founder-photo {
   gap: var(--s-1) var(--s-4);
   padding-top: var(--s-3);
   font-size: var(--fs-sm);
-  color: var(--ink-2);
+  color: var(--on-navy-2);
 }
 
 /* ---------- 23. Anruf-Button (nur Mobil) ---------- */
@@ -2337,14 +2354,14 @@ img.founder-photo {
   gap: .5rem;
   min-height: 3rem;
   padding: .75rem 1.125rem;
-  border-radius: var(--radius);
+  border-radius: var(--pill);
   background: var(--ink);
   color: var(--paper);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
-  box-shadow: 0 10px 24px -12px rgba(28, 31, 30, .55);
+  box-shadow: 0 10px 24px -12px rgba(14, 27, 44, .55);
   transition: transform 160ms var(--ease-out);
 }
 

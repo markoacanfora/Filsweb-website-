@@ -263,7 +263,7 @@
         var on = i === index;
         tab.setAttribute("aria-selected", on ? "true" : "false");
         tab.tabIndex = on ? 0 : -1;
-        panels[i].classList.toggle("is-inactive", !on);
+        panels[i].hidden = !on;
       });
       current = index;
       if (focusTab) tabs[index].focus();
@@ -280,7 +280,7 @@
     // Ausgangszustand
     demo.classList.add("is-ready");
     panels.forEach(function (panel, i) {
-      panel.classList.toggle("is-inactive", i !== 0);
+      panel.hidden = i !== 0;
     });
 
     if (reduceMotion.matches || !("IntersectionObserver" in window)) {
