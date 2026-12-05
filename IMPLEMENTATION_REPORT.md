@@ -1,3 +1,5 @@
+> **Hinweis 05.12.2026:** Dieser Bericht dokumentiert den Stand vor dem Umbau (Richtung „Editorial“). Die Messwerte bleiben als Vergleichsbasis gültig. Neue Phasen unten anhängen. Aktuelle Regeln: `.claude/skills/filsweb-conversion-website/SKILL.md`.
+
 # IMPLEMENTATION_REPORT.md – Filsweb-Website V1
 
 Stand 03.12.2026 · Branch `website-v1` (nur lokal, nichts hochgeladen, `main` unverändert) · Designrichtung B „Editorial"

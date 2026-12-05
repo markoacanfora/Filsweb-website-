@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://filsweb.de/#org",
+      "name": "Filsweb – Marko Acanfora und Nick Ostwald GbR",
+      "alternateName": "Filsweb",
+      "url": "https://filsweb.de/",
+      "logo": "https://filsweb.de/assets/logo/filsweb-logo.png",
+      "description": "Schnelle Websites, lokale Sichtbarkeit bei Google und in KI-Suchen sowie KI-Telefonassistenten für kleine Betriebe im Landkreis Göppingen und der Region Stuttgart.",
+      "telephone": "+4915120467972",
+      "email": "[[PLATZHALTER: info@filsweb.de, sobald eingerichtet]]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kolpingweg 4",
+        "postalCode": "73079",
+        "addressLocality": "Süßen",
+        "addressRegion": "Baden-Württemberg",
+        "addressCountry": "DE"
+      },
+      "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Landkreis Göppingen"},
+        {"@type": "City", "name": "Stuttgart"},
+        {"@type": "City", "name": "Esslingen am Neckar"},
+        {"@type": "City", "name": "Ulm"},
+        {"@type": "AdministrativeArea", "name": "Alb-Donau-Kreis"}
+      ],
+      "founder": [{"@id": "https://filsweb.de/#marko"}, {"@id": "https://filsweb.de/#nick"}],
+      "knowsLanguage": "de",
+      "sameAs": [],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Leistungen",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sichtbarkeit: Website, lokales SEO und KI-Suche", "url": "https://filsweb.de/sichtbarkeit.html"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "KI-Telefonassistent", "url": "https://filsweb.de/ki-telefonassistent.html"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Komplettsystem: Website und KI-Telefonassistent", "url": "https://filsweb.de/komplettsystem.html"}},
+          {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "itemOffered": {"@type": "Service", "name": "Kostenloser Sichtbarkeits- und Erreichbarkeits-Check", "url": "https://filsweb.de/check.html"}}
+        ]
+      }
+    },
+    {"@type": "Person", "@id": "https://filsweb.de/#marko", "name": "Marko Acanfora", "jobTitle": "Mitgründer", "worksFor": {"@id": "https://filsweb.de/#org"}},
+    {"@type": "Person", "@id": "https://filsweb.de/#nick", "name": "Nick Ostwald", "jobTitle": "Mitgründer", "worksFor": {"@id": "https://filsweb.de/#org"}},
+    {"@type": "WebSite", "@id": "https://filsweb.de/#website", "url": "https://filsweb.de/", "name": "Filsweb", "inLanguage": "de-DE", "publisher": {"@id": "https://filsweb.de/#org"}}
+  ]
+}

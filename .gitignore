@@ -7,3 +7,10 @@
 # Systemdateien
 .DS_Store
 Thumbs.db
+
+# QA-Werkzeuge
+node_modules/
+qa/
+test-results/
+playwright-report/
+.lighthouseci/

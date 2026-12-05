@@ -1,0 +1,19 @@
+{
+  "name": "filsweb-website-qa",
+  "private": true,
+  "description": "Nur QA-Werkzeuge. Die Website selbst braucht keinen Build.",
+  "scripts": {
+    "serve": "http-server . -p 8080 -c-1 -s",
+    "validate": "html-validate \"*.html\"",
+    "test": "playwright test",
+    "lighthouse": "lhci autorun",
+    "qa": "npm run validate && npm run test && npm run lighthouse"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@lhci/cli": "^0.14.0",
+    "@playwright/test": "^1.49.0",
+    "html-validate": "^9.0.0",
+    "http-server": "^14.1.1"
+  }
+}
