@@ -30,14 +30,16 @@ Notizen aus dem Design-Review).
 
 | Datei / Ordner     | Inhalt |
 | ------------------ | ------ |
-| `index.html`       | Startseite: Hero mit Telefonnotiz, Alltag, Lösungen, Voice Agents, Beispielgespräch, Automatisierungen, Weitere Lösungen, Zusammenarbeit, Über uns, FAQ, Kontakt |
+| `index.html`       | Startseite: Hero, Alltag, Ablauf, Leistungen, Beispielgespräch, Check, Über uns, FAQ, Anfrage |
 | `bewertungen.html` | Eigene Seite zum NFC-Bewertungsaufsteller (Inhalt wie bisher, neues Design) |
 | `impressum.html`   | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
-| `css/style.css`    | Das komplette Design in einer Datei. Der Kopfkommentar listet die Abschnitte |
-| `js/main.js`       | Navigation, Hero-Abbildung, Beispielgespräch, Kontaktformular, Jahreszahl |
-| `fonts/`           | Newsreader (Überschriften) und Source Sans 3 (Text), lokal eingebunden, SIL Open Font License, Lizenztexte daneben |
-| `assets/`          | Favicon und Vorschaubild für geteilte Links (`og.png`, 1200 × 630) |
+| `css/style.css`    | Design aller Seiten, inkl. Logo- und Hero-Animation. Der Kopfkommentar listet die Abschnitte |
+| `css/bewegung.css` | Animationen unterhalb des ersten Bildschirms (Pipeline, Beispielgespräch, Einblenden). Lädt nach dem ersten Bild, vor `main.js` |
+| `css/unterseiten.css` | Zusätzliche Styles nur für Unterseiten |
+| `js/main.js`       | Navigation, Sticky-Leiste (Handy), Pipeline-Fallback, Beispielgespräch, Kontaktformular, Jahreszahl. Lädt nach dem ersten Bild (Skript im `<head>`) |
+| `fonts/`           | Manrope (Überschriften) und Source Sans 3 (Text), lokal eingebunden, SIL Open Font License, Lizenztexte daneben |
+| `assets/`          | Favicon, Vorschaubild (`og.png`), Logo in `assets/logo/`. Die `.min.svg` sind Web-Kopien (gerundet, ohne Metadaten); das Header-Logo steht davon inline im HTML |
 | `_entwurf/`        | Nur lokal: Vorschau der drei Designrichtungen, `og-vorlage.html` als Quelle für `og.png` |
 
 ## Vor dem Livegang

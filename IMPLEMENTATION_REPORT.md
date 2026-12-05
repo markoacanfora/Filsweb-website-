@@ -323,6 +323,7 @@ Neue Marke (Logo, Navy/Petrol/Teal, Manrope), neue Startseite nach dem roten Fad
 | Ausgangslage (vor Phase 1) | 0,91–0,93 | 2,15–2,20 s | 250–307 ms | 0 | 100 |
 | Phase 1 Marke | 0,97 | 2,18 s | 126–146 ms | 0 | 100 |
 | Phase 2 Startseite | 0,99 | 1,95 s | 6–74 ms | 0 | 100 |
+| Phase 3 Bewegung | 0,99 | 1,80 s | 0–41 ms | 0 | 100 |
 
 ### Phase 1: Marke
 - Tokens aus SKILL.md, Kupfer, Papier, Newsreader (Datei und `@font-face`) und die alte Wellen-Bildmarke entfernt.
@@ -337,3 +338,12 @@ Neue Marke (Logo, Navy/Petrol/Teal, Manrope), neue Startseite nach dem roten Fad
 - Unterseiten haben denselben Header und Footer; ihr Inhalt folgt in Phase 4.
 - Ladezeit: `main.js` lädt nach dem `load`-Ereignis; Logo im Header inline aus `assets/logo/filsweb-logo.min.svg` (Pfade gerundet, ohne C2PA-Metadaten, 12,5 statt 31,4 KB; Originale unverändert). Einrückung im HTML auf ein Leerzeichen pro Ebene.
 - Annahmen im Text: `OFFENE_PUNKTE.md`, Abschnitt P1–P8.
+
+### Phase 3: Bewegung
+- Logo: Zeichen deckt sich von unten auf (`clip-path`), Knoten leuchtet kurz (≤ 900 ms), nur beim ersten Aufruf einer Sitzung (`sessionStorage`, Klasse `.intro`).
+- Hero-Kette: einmal beim ersten Sichtkontakt: Suchtreffer, Anruf mit Wackeln und Wellenform, Notiz füllt sich, Häkchen zeichnen sich (ca. 2,9 s). Ohne JavaScript und bei reduzierter Bewegung Endzustand.
+- Pipeline: Strich und Knoten scroll-gekoppelt (`view-timeline`, in `@supports`); sonst `.is-visible` per IntersectionObserver. Handy: senkrechte Verbindungen wachsen.
+- Beispielgespräch: Klingel-Moment mit Wackeln und Schein, „Nochmal abspielen“. Leistungskarten: Hover hebt 2 px, Schatten nur über Deckkraft, Bogen-Pfeil läuft zum Knoten. Formular-Erfolg: Button wird zum Häkchen. Seitenwechsel: 200-ms-Überblenden (View Transitions, nur wo unterstützt).
+- Behoben: Die Zeilen des Beispielgesprächs blendeten beim Scharfschalten sichtbar aus (Ursache des sporadischen axe-Kontrastfehlers).
+- Ladezeit: Bewegung unterhalb des ersten Bildschirms in `css/bewegung.css`, Unterseiten-Styles in `css/unterseiten.css`. `bewegung.css` und `main.js` laden erst nach dem ersten Bild (`PerformanceObserver` auf `paint`, spätestens nach 3 s). Ergebnis: LCP 1,80 s, FCP 1,20 s, Perf. 0,99, TBT ≤ 41 ms, CLS 0.
+- Geprüft nach den Standards aus `review-animations` (der Skill lässt sich nur von euch aufrufen; Prüfung von Hand): Hover-Bewegung nur bei `hover: hover`, Bogen-Pfeil auf 260 ms gekürzt, Sticky-Leiste mit `--ease-out`.

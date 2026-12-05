@@ -118,6 +118,24 @@
     }
   }
 
+  /* ---------- 3b. Pipeline ohne scroll-gekoppelte Animationen ----------
+     Wo der Browser animation-timeline nicht kennt, zeichnet sich der Bogen
+     einmal, sobald die Pipeline ins Bild kommt (CSS: .is-visible). */
+  var pipeline = document.querySelector("[data-pipeline]");
+  var scrollDriven = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
+  if (pipeline && !scrollDriven) {
+    if (hasIO && !reduceMotion.matches) {
+      var pipeSpy = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        pipeline.classList.add("is-visible");
+        pipeSpy.disconnect();
+      }, { rootMargin: "0px 0px -25% 0px" });
+      pipeSpy.observe(pipeline);
+    } else {
+      pipeline.classList.add("is-visible");
+    }
+  }
+
   /* ---------- 4. Beispielgespräch ----------
      Erst klingelt es kurz, dann erscheinen die Zeilen nacheinander, und die
      Notiz füllt sich, sobald eine Zeile „ausgesprochen" ist. Startet einmal von
@@ -265,7 +283,10 @@
     };
 
     // Ausgangszustand: nur das gewählte Gespräch steht im Layout
-    demo.classList.add("is-ready");
+    // ohne Übergang: sonst blenden die Zeilen nach dem Laden sichtbar aus
+    demo.classList.add("is-resetting", "is-ready");
+    void demo.offsetWidth;
+    demo.classList.remove("is-resetting");
     panels.forEach(function (panel, i) {
       panel.hidden = i !== 0;
     });

@@ -1,0 +1,97 @@
+/* Filsweb – Unterseiten (Rechtliches, Bewertungsaufsteller, Leistungsseiten).
+ Nur auf Unterseiten eingebunden, nach style.css. Die Startseite lädt diese Datei nicht. */
+
+.page,
+.page-hero {
+ padding-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+.section-grid {
+ display: grid;
+ gap: var(--s-3) var(--col-gap);
+}
+
+.rubric {
+ font-family: var(--display);
+ font-size: var(--fs-sm);
+ font-weight: 650;
+ line-height: 1.4;
+ color: var(--primary);
+}
+
+.margin-note {
+ max-width: 34ch;
+ padding-top: var(--s-2);
+ border-top: 1px solid var(--rule);
+ font-size: var(--fs-sm);
+ line-height: 1.55;
+ color: var(--ink-2);
+}
+
+@media (min-width: 64rem) {
+ .section-grid {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+ }
+
+ .section-grid > .rubric {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: .5rem;
+ }
+
+ .section-grid > .section-main {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+ }
+
+ .section-grid > .margin-note {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: var(--s-3);
+ }
+}
+
+.prose h1 {
+ font-size: var(--fs-xl);
+ line-height: 1.1;
+}
+
+.prose h2 {
+ margin-top: var(--s-5);
+ font-size: var(--fs-lg);
+ line-height: 1.25;
+}
+
+.prose h3 {
+ margin-top: var(--s-4);
+ font-family: var(--sans);
+ font-size: 1.0625rem;
+ font-weight: 650;
+ letter-spacing: 0;
+}
+
+.prose p,
+.prose ul {
+ margin-top: var(--s-2);
+}
+
+.prose ul {
+ padding-left: 1.25rem;
+ list-style: disc;
+}
+
+.prose li + li {
+ margin-top: .375rem;
+}
+
+.prose li::marker {
+ color: var(--primary);
+}
+
+.prose a {
+ text-decoration-color: var(--accent);
+ text-underline-offset: .2em;
+}
+
