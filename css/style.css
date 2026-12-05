@@ -37,9 +37,9 @@
  --shadow-lift: 0 1px 2px rgba(14, 27, 44, .06), 0 24px 48px -20px rgba(14, 27, 44, .28);
 
  /* Platzhalter (bewusst „Baustellen"-Optik) */
- --todo-bg: #FDF3E3;
- --todo-border: #D97706;
- --todo-ink: #7C4A03;     /* 6,7:1 auf --todo-bg */
+ --todo-bg: #FFFFFF;      /* Platzhalter neutral: sichtbar, aber nicht als Warnung */
+ --todo-border: #7A8C9B;
+ --todo-ink: #4A5868;     /* 7,3:1 auf Weiß */
 
  /* Schriften */
  --display: "Manrope", "Manrope Fallback", sans-serif;
@@ -235,6 +235,11 @@ h3 {
 
 p {
  max-width: 65ch;
+ text-wrap: pretty;
+}
+
+li {
+ text-wrap: pretty;
 }
 
 strong {
@@ -252,7 +257,7 @@ q {
  max-width: 52ch;
 }
 
-/* Rubrik über der Überschrift: kleiner Bogen mit Knoten, dann der Text */
+/* Rubrik über der Überschrift */
 .eyebrow {
  display: flex;
  align-items: center;
@@ -266,34 +271,24 @@ q {
  color: var(--primary);
 }
 
-.eyebrow::before {
- content: "";
- flex: none;
- width: 18px;
- height: 18px;
- background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 16V11A8 8 0 0 1 10 3h1.5' fill='none' stroke='%230B5D73' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='3.5' r='2.4' fill='none' stroke='%2313A3B8' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / contain;
-}
 
 .section--navy .eyebrow {
  color: var(--accent-on-navy);
 }
 
-.section--navy .eyebrow::before {
- background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 16V11A8 8 0 0 1 10 3h1.5' fill='none' stroke='%237FD3E3' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='3.5' r='2.4' fill='none' stroke='%2313A3B8' stroke-width='2'/%3E%3C/svg%3E");
-}
 
 /* Überleitung am Ende einer Sektion: stellt die Frage der nächsten */
 .bridge {
  display: flex;
  align-items: center;
- gap: .75rem;
+ gap: .625rem;
  margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
  font-family: var(--display);
- font-size: var(--fs-md);
- font-weight: 650;
- letter-spacing: -.015em;
- line-height: 1.35;
- color: var(--ink);
+ font-size: var(--fs-base);
+ font-weight: 600;
+ letter-spacing: -.01em;
+ line-height: 1.4;
+ color: var(--ink-2);
 }
 
 .bridge::before {
@@ -305,7 +300,7 @@ q {
 }
 
 .section--navy .bridge {
- color: var(--on-navy);
+ color: var(--on-navy-2);
 }
 
 .section--navy .bridge::before {
@@ -1305,17 +1300,8 @@ a {
 }
 
 .offer--wide {
- background: var(--navy);
- border-color: var(--navy);
- color: var(--on-navy);
-}
-
-.offer--wide .offer-kicker {
- color: var(--accent-on-navy);
-}
-
-.offer--wide p {
- color: var(--on-navy-2);
+ background: var(--band);
+ border-color: var(--rule-strong);
 }
 
 @media (min-width: 48rem) {
@@ -1361,7 +1347,6 @@ a {
 
 .offer--wide .offer-link {
  margin-top: var(--s-3);
- color: var(--on-navy);
 }
 
 .arc-arrow {
@@ -1423,9 +1408,17 @@ a {
  }
 }
 
+/* Preisfrage sichtbar beantworten, nicht als Fußnote */
 .offers-price {
  margin-top: var(--s-3);
- color: var(--ink-2);
+ padding: var(--s-2) 0 0;
+ border-top: 1px solid var(--rule);
+ font-family: var(--display);
+ font-size: var(--fs-md);
+ font-weight: 650;
+ letter-spacing: -.015em;
+ line-height: 1.4;
+ color: var(--ink);
 }
 
 /* ---------- 13. Demo ---------- */
@@ -1955,6 +1948,12 @@ img.founder-photo {
  max-width: 16ch;
 }
 
+.end-who {
+ margin-top: var(--s-2);
+ font-weight: 600;
+ color: var(--on-navy);
+}
+
 .direct {
  margin-top: var(--s-5);
  padding-top: var(--s-3);
@@ -2179,8 +2178,9 @@ img.founder-photo {
 
 /* ---------- 18. Footer ---------- */
 
+/* Etwas heller als die Abschluss-Sektion, damit beide nicht zu einer Fläche verschmelzen */
 .site-footer {
- background: var(--navy);
+ background: var(--ink);
  color: var(--on-navy);
  padding-block: var(--s-6) var(--s-4);
 }
@@ -2345,7 +2345,7 @@ img.founder-photo {
 .platzhalter-inline {
  -webkit-box-decoration-break: clone;
  box-decoration-break: clone;
- padding: .05em .4em;
+ padding: .15em .6em;
  border: 1px dashed var(--todo-border);
  border-radius: 4px;
  background: var(--todo-bg);

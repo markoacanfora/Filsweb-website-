@@ -2,7 +2,7 @@
    1. Konfiguration (Formular)
    2. Header, Navigation (mobil), aktiver Abschnitt
    3. Sticky-Leiste (Handy)
-   4. Beispielgespräch: Reiter, Klingeln, Abspielen/Pause, Alles zeigen
+   4. Beispielgespräch: Reiter, Klingeln, Starten/Pause, Alles zeigen
    5. Kontaktformular (Formspree, sonst mailto-Fallback)
    6. Jahreszahl im Footer
 */
@@ -156,7 +156,7 @@
     var state = "idle"; // idle | ringing | playing | paused | done | static
     var announce = false;
     var resumeOnShow = false;
-    var labels = { idle: "Abspielen", ringing: "Pause", playing: "Pause", paused: "Weiter", done: "Nochmal abspielen", "static": "Abspielen" };
+    var labels = { idle: "Gespräch starten", ringing: "Pause", playing: "Pause", paused: "Weiter", done: "Nochmal abspielen", "static": "Gespräch starten" };
     var RING_MS = 1100;
 
     var talk = document.createElement("span");

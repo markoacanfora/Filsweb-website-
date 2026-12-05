@@ -53,14 +53,14 @@
      <li><a href="index.html#ueber-uns">Über uns</a></li>
      <li><a href="index.html#faq">FAQ</a></li>
     </ul>
-    <a class="btn btn--small nav-cta" href="check.html">Check anfragen</a>
+    <a class="btn btn--small nav-cta" href="check.html#anfrage">Check anfragen</a>
    </nav>
   </div>
  </header>
  <!-- header:end -->
 
  <main id="main">
-  <section class="page-hero" id="start" aria-labelledby="page-title">
+  <section class="page-hero page-hero--split" id="start" aria-labelledby="page-title">
    <div class="container">
     <nav class="crumbs" aria-label="Brotkrumen">
      <ol>
@@ -68,14 +68,40 @@
       <li aria-current="page">Komplettsystem</li>
      </ol>
     </nav>
-    <p class="eyebrow">Komplettsystem</p>
-    <h1 id="page-title">Gefunden werden. Erreichbar bleiben.</h1>
-    <p class="lede">Wer Sie bei Google findet, ruft an. Wer anruft, soll jemanden erreichen. Im Komplettsystem bauen wir beides zusammen: die Website und Einträge, damit man Sie findet, und den Telefonassistenten, damit jemand rangeht.</p>
-    <div class="cta-row">
-     <a class="btn" href="check.html">Kostenlosen Check anfragen</a>
-     <a class="cta-link" href="index.html#demo">Beispielgespräch ansehen</a>
+    <div class="page-hero-grid">
+     <div class="page-hero-copy">
+     <p class="eyebrow">Komplettsystem</p>
+     <h1 id="page-title">Gefunden werden. Erreichbar bleiben.</h1>
+     <p class="lede">Wer Sie bei Google findet, ruft an. Wer anruft, soll jemanden erreichen. Im Komplettsystem bauen wir beides zusammen: die Website und Einträge, damit man Sie findet, und den Telefonassistenten, damit jemand rangeht.</p>
+     <div class="cta-row">
+      <a class="btn" href="check.html#anfrage">Kostenlosen Check anfragen</a>
+      <a class="cta-link" href="index.html#demo">Beispielgespräch ansehen</a>
+     </div>
+     <p class="cta-note">15 Minuten, kostenlos, ohne Vertrag. Sie bekommen das Ergebnis auch, wenn Sie nichts kaufen.</p>
+     </div>
+     <figure class="diagram page-visual" aria-labelledby="visual-caption">
+      <svg viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+       <path class="d-link" d="M158 150 C 204 150, 204 46, 244 46"/>
+       <path class="d-link" d="M158 150 L 244 150"/>
+       <path class="d-link" d="M158 150 C 204 150, 204 254, 244 254"/>
+       <circle class="d-node" cx="250" cy="46" r="5.5"/>
+       <circle class="d-node" cx="250" cy="150" r="5.5"/>
+       <circle class="d-node" cx="250" cy="254" r="5.5"/>
+       <rect class="d-source" x="8" y="78" width="150" height="144" rx="14"/>
+       <text class="d-title" x="26" y="112">Ihre Angaben</text>
+       <text class="d-item" x="26" y="146">Leistungen</text>
+       <text class="d-item" x="26" y="174">Öffnungszeiten</text>
+       <text class="d-item" x="26" y="202">Einzugsgebiet</text>
+       <rect class="d-target" x="262" y="20" width="154" height="52" rx="12"/>
+       <text class="d-label" x="278" y="52">Website</text>
+       <rect class="d-target" x="262" y="124" width="154" height="52" rx="12"/>
+       <text class="d-label" x="278" y="156">Google-Profil</text>
+       <rect class="d-target" x="262" y="228" width="154" height="52" rx="12"/>
+       <text class="d-label" x="278" y="260">Telefonassistent</text>
+      </svg>
+      <figcaption id="visual-caption">Ein Stand für alles: Website, Google-Profil und Telefonassistent arbeiten mit denselben Angaben.</figcaption>
+     </figure>
     </div>
-    <p class="cta-note">15 Minuten, kostenlos, ohne Vertrag. Sie bekommen das Ergebnis auch, wenn Sie nichts kaufen.</p>
    </div>
   </section>
 
@@ -127,9 +153,13 @@
 
   <section class="section" id="fuer-wen" aria-labelledby="fuer-wen-title">
    <div class="container">
+    <div class="split">
+    <div class="split-head">
     <p class="eyebrow">Für wen</p>
     <h2 id="fuer-wen-title">Für Betriebe, bei denen Aufträge mit einem Anruf&nbsp;anfangen.</h2>
 
+    </div>
+    <div class="split-body">
     <ul class="arc-list arc-list--wide">
      <li>Freie Werkstätten, Kfz-Sachverständige und Prüfstellen</li>
      <li>Friseure und Kosmetik</li>
@@ -138,6 +168,8 @@
      <li>Hausverwaltungen</li>
     </ul>
     <p class="section-after">Wir arbeiten mit Betrieben im Landkreis Göppingen, in Stuttgart, Esslingen, Ulm und im Alb-Donau-Kreis.</p>
+    </div>
+    </div>
     <p class="bridge"><span>Was Sie vielleicht noch fragen:</span></p>
    </div>
   </section>
@@ -146,7 +178,7 @@
    <div class="container faq-grid">
     <div class="faq-side">
      <p class="eyebrow">Fragen</p>
-     <h2 id="faq-title">Was Sie vielleicht noch fragen.</h2>
+     <h2 id="faq-title">Kurz beantwortet.</h2>
      <p class="section-intro">Ihre Frage ist nicht dabei? Rufen Sie an: <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a></p>
     </div>
     <div class="faq-list">
@@ -184,13 +216,13 @@
    </div>
   </section>
 
-  <section class="section section--navy section--end cta-band" id="anfrage" data-hide-bar aria-labelledby="anfrage-title">
+  <section class="section section--navy section--end cta-band" id="abschluss" data-hide-bar aria-labelledby="anfrage-title">
    <div class="container">
     <p class="eyebrow">Kostenloser Check</p>
     <h2 id="anfrage-title">Wo hakt es bei Ihnen heute?</h2>
     <p class="section-intro">Im Check sehen Sie, ob man Sie findet und ob beim Anruf jemand rangeht. Danach wissen Sie, womit Sie anfangen sollten.</p>
     <div class="cta-row">
-     <a class="btn btn--light" href="check.html">Kostenlosen Check anfragen</a>
+     <a class="btn btn--light" href="check.html#anfrage">Kostenlosen Check anfragen</a>
     </div>
     <p class="cta-note">15 Minuten, kostenlos, ohne Vertrag. Sie bekommen das Ergebnis auch, wenn Sie nichts kaufen.</p>
     <p class="cta-band-direct">Lieber gleich anrufen? <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a></p>
@@ -245,7 +277,7 @@
 
  <div class="action-bar" data-action-bar>
   <a class="btn btn--ghost" href="tel:+4915120467972"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Anrufen</a>
-  <a class="btn" href="check.html">Check anfragen</a>
+  <a class="btn" href="check.html#anfrage">Check anfragen</a>
  </div>
  <!-- footer:end -->
 </body>

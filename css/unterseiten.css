@@ -238,3 +238,217 @@
  text-underline-offset: .2em;
  white-space: nowrap;
 }
+
+.bridge a {
+ text-decoration-color: var(--accent);
+ text-decoration-thickness: 2px;
+ text-underline-offset: .2em;
+}
+
+/* Hover für Textlinks im Fließtext: Unterstreichung wird dunkel */
+@media (hover: hover) and (pointer: fine) {
+ .crumbs a,
+ .part a,
+ .bridge a,
+ .page-hero .eyebrow a,
+ .prose a {
+  transition: text-decoration-color 200ms ease;
+ }
+
+ .crumbs a:hover,
+ .part a:hover,
+ .bridge a:hover,
+ .page-hero .eyebrow a:hover,
+ .prose a:hover {
+  text-decoration-color: var(--ink);
+ }
+
+ .cta-band-direct a:hover {
+  text-decoration-color: var(--on-navy);
+ }
+}
+
+/* ---------- Hero mit Abbildung oder Formular ---------- */
+
+.page-hero-grid {
+ display: grid;
+ gap: var(--s-5) var(--col-gap);
+ align-items: center;
+}
+
+@media (min-width: 64rem) {
+ .page-hero--split .page-hero-grid {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+ }
+
+ .page-hero--split .page-hero-copy h1 {
+  max-width: 16ch;
+ }
+}
+
+.page-visual {
+ margin: 0;
+}
+
+.page-visual figcaption {
+ margin-top: var(--s-2);
+ font-size: var(--fs-xs);
+ line-height: 1.5;
+ color: var(--ink-2);
+}
+
+/* Karten aus der Startseite, hier ohne Animation und leicht versetzt */
+.page-visual .chain-stage {
+ grid-template-columns: minmax(0, 1fr);
+ gap: 1rem;
+}
+
+.page-visual .chain-card {
+ grid-column: auto;
+}
+
+@media (min-width: 40rem) {
+ .page-visual .chain-call {
+  margin-right: 2.5rem;
+ }
+
+ .page-visual .chain-note {
+  margin-left: 2.5rem;
+ }
+}
+
+/* Skizzen in der Bildsprache des Logos: Bogen, der in einem Knoten endet */
+.diagram svg {
+ display: block;
+ width: 100%;
+ height: auto;
+ overflow: visible;
+}
+
+.diagram text {
+ font-family: var(--display);
+ fill: var(--ink);
+}
+
+.d-title {
+ font-size: 17px;
+ font-weight: 720;
+ letter-spacing: -.02em;
+}
+
+.d-item,
+.d-label {
+ font-size: 15px;
+ font-weight: 600;
+}
+
+.d-item {
+ fill: var(--ink-2) !important;
+}
+
+.d-small {
+ font-size: 12px;
+ font-weight: 600;
+ fill: var(--primary) !important;
+}
+
+.d-source,
+.d-target,
+.d-stand,
+.d-phone {
+ fill: var(--paper);
+ stroke: var(--rule-strong);
+ stroke-width: 1.5;
+}
+
+.d-source,
+.d-stand {
+ stroke: var(--ink);
+}
+
+.d-link,
+.d-nfc path,
+.d-screen {
+ fill: none;
+ stroke: var(--primary);
+ stroke-width: 2;
+ stroke-linecap: round;
+}
+
+.d-screen {
+ stroke: var(--rule-strong);
+}
+
+.d-counter {
+ fill: none;
+ stroke: var(--ink);
+ stroke-width: 2;
+ stroke-linecap: round;
+}
+
+.d-node {
+ fill: var(--accent);
+}
+
+.d-node--hollow {
+ fill: none;
+ stroke: var(--accent);
+ stroke-width: 2;
+}
+
+/* Formular im Hero der Check-Seite */
+.page-hero .form-card {
+ border: 1px solid var(--rule);
+ box-shadow: var(--shadow-card);
+}
+
+.page-hero .end-who {
+ margin-top: var(--s-3);
+ color: var(--ink);
+}
+
+.hero-direct {
+ margin-top: var(--s-4);
+ padding-top: var(--s-3);
+ border-top: 1px solid var(--rule);
+ color: var(--ink-2);
+}
+
+.hero-direct a {
+ color: var(--ink);
+ font-weight: 650;
+ text-decoration-color: var(--accent);
+ text-underline-offset: .2em;
+ white-space: nowrap;
+}
+
+/* ---------- Sektion mit Kopf links und Inhalt rechts ---------- */
+
+.split {
+ display: grid;
+ gap: var(--s-4) var(--col-gap);
+}
+
+@media (min-width: 64rem) {
+ .split {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+ }
+
+ .split-head {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+ }
+
+ .split-body > :first-child {
+  margin-top: 0;
+ }
+}
+
+.split-body > .platzhalter {
+ margin-top: var(--s-3);
+}
+
+.page-hero-grid:has(> .form-card) {
+ align-items: start;
+}

@@ -60,7 +60,7 @@
  <!-- header:end -->
 
  <main id="main">
-  <section class="page-hero" id="start" aria-labelledby="page-title">
+  <section class="page-hero page-hero--split" id="anfrage" data-hide-bar aria-labelledby="page-title">
    <div class="container">
     <nav class="crumbs" aria-label="Brotkrumen">
      <ol>
@@ -68,40 +68,99 @@
       <li aria-current="page">Kostenloser Check</li>
      </ol>
     </nav>
-    <p class="eyebrow">Kostenloser Check</p>
-    <h1 id="page-title">Wie finden Kunden Ihren Betrieb&nbsp;heute?</h1>
-    <p class="lede">Wir suchen Ihren Betrieb bei Google, in Maps und in ChatGPT, rufen einmal testweise bei Ihnen an und zeigen Ihnen, was dabei herauskommt.</p>
-    <div class="cta-row">
-     <a class="btn" href="#anfrage">Kostenlosen Check anfragen</a>
-     <a class="cta-link" href="#ablauf">So läuft der Check</a>
+    <div class="page-hero-grid">
+     <div class="page-hero-copy">
+     <p class="eyebrow">Kostenloser Check</p>
+     <h1 id="page-title">Wie finden Kunden Ihren Betrieb&nbsp;heute?</h1>
+     <p class="lede">Wir suchen Ihren Betrieb bei Google, in Maps und in ChatGPT, rufen einmal testweise bei Ihnen an und zeigen Ihnen, was dabei herauskommt.</p>
+     <p class="end-who">Es meldet sich Marko Acanfora oder Nick Ostwald, so schnell wie möglich.</p>
+     <p class="cta-note">15 Minuten, kostenlos, ohne Vertrag. Sie bekommen das Ergebnis auch, wenn Sie nichts kaufen.</p>
+     <p class="hero-direct">Lieber gleich anrufen? <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a></p>
+     </div>
+<div class="form-card">
+     <h2 class="form-title" id="form-title">Check anfragen</h2>
+     <noscript><p class="form-noscript">Das Formular braucht JavaScript. Rufen Sie uns gern an: <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a>, oder schreiben Sie an <a href="mailto:info@markoraffaele.com">info@markoraffaele.com</a>.</p></noscript>
+     <form id="kontakt-form" action="https://formspree.io/f/DEIN_FORMULAR_ID" method="POST" novalidate aria-labelledby="form-title">
+      <p class="form-required">Felder mit <span aria-hidden="true">*</span><span class="sr-only">Sternchen</span> brauchen wir, um uns zu melden.</p>
+
+      <div class="field">
+       <label for="f-name">Ihr Name <span class="req" aria-hidden="true">*</span></label>
+       <input id="f-name" name="Name" type="text" autocomplete="name" required data-error="Bitte geben Sie Ihren Namen an.">
+       <p class="field-error" id="f-name-error" hidden></p>
+      </div>
+
+      <div class="field">
+       <label for="f-betrieb">Betrieb und Ort <span class="req" aria-hidden="true">*</span></label>
+       <input id="f-betrieb" name="Betrieb" type="text" autocomplete="organization" required data-error="Bitte nennen Sie Ihren Betrieb und den Ort, damit wir ihn suchen können.">
+       <p class="field-error" id="f-betrieb-error" hidden></p>
+      </div>
+
+      <div class="field">
+       <label for="f-kontakt">Telefon oder E-Mail <span class="req" aria-hidden="true">*</span></label>
+       <input id="f-kontakt" name="Kontakt" type="text" autocomplete="tel" spellcheck="false" autocapitalize="none" required data-check="kontakt" data-error="Bitte geben Sie eine Telefonnummer oder E-Mail an, damit wir Sie erreichen.">
+       <p class="field-error" id="f-kontakt-error" hidden></p>
+      </div>
+
+      <div class="field">
+       <label for="f-branche">Branche <span class="optional">(optional)</span></label>
+       <select id="f-branche" name="Branche">
+        <option value="" selected>Bitte wählen</option>
+        <option>Werkstatt oder Kfz-Gutachter</option>
+        <option>Friseur oder Kosmetik</option>
+        <option>Gastronomie</option>
+        <option>Handwerk (SHK, Elektro, Dach)</option>
+        <option>Hausverwaltung</option>
+        <option>Etwas anderes</option>
+       </select>
+      </div>
+
+      <div class="field">
+       <label for="f-nachricht">Nachricht <span class="optional">(optional)</span></label>
+       <textarea id="f-nachricht" name="Nachricht" rows="3"></textarea>
+      </div>
+
+      <div class="hp-field" aria-hidden="true">
+       <label for="f-gotcha">Dieses Feld bitte leer lassen</label>
+       <input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="_subject" value="Check-Anfrage über filsweb.de">
+      <input type="hidden" name="Seite" value="Check-Seite">
+
+      <button class="btn btn--block form-submit" type="submit"><span class="form-submit-label">Check anfragen</span><svg class="form-submit-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></button>
+      <p class="form-send-note" data-send-note>Beim Absenden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht. Sie schicken sie dann selbst ab.</p>
+      <p class="form-privacy">Ihre Angaben verwenden wir nur für Ihre Anfrage. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <p class="form-status" role="status" aria-live="polite"></p>
+     </form>
     </div>
-    <p class="cta-note">15 Minuten, kostenlos, ohne Vertrag. Sie bekommen das Ergebnis auch, wenn Sie nichts kaufen.</p>
+    </div>
    </div>
   </section>
 
   <section class="section" id="ablauf" aria-labelledby="ablauf-title">
    <div class="container">
+    <div class="split">
+    <div class="split-head">
     <p class="eyebrow">Ablauf</p>
-    <h2 id="ablauf-title">In vier Schritten zum&nbsp;Ergebnis.</h2>
+    <h2 id="ablauf-title">In drei Schritten zum&nbsp;Ergebnis.</h2>
 
+    </div>
+    <div class="split-body">
     <ol class="steps">
      <li class="reveal">
       <h3>Sie fragen an</h3>
-      <p>Name, Betrieb und eine Nummer reichen. Das Formular steht weiter unten.</p>
-     </li>
-     <li class="reveal">
-      <h3>Wir machen einen Termin aus</h3>
-      <p>Wir melden uns bei Ihnen und suchen einen Termin, der in Ihren Tag passt.</p>
+      <p>Name, Betrieb und eine Nummer reichen. Wir melden uns und machen einen Termin aus.</p>
      </li>
      <li class="reveal">
       <h3>Wir suchen und rufen an</h3>
-      <p>Vorher suchen wir Sie so, wie Ihre Kunden es tun. Dann rufen wir einmal zu einer ganz normalen Zeit bei Ihnen an.</p>
+      <p>Wir suchen Sie so, wie Ihre Kunden es tun. Dann rufen wir einmal zu einer ganz normalen Zeit bei Ihnen an.</p>
      </li>
      <li class="reveal">
       <h3>Sie sehen das Ergebnis</h3>
-      <p>In 15 Minuten gehen wir mit Ihnen durch, was gut läuft und wo Anfragen verloren gehen. Danach entscheiden Sie in Ruhe.</p>
+      <p>Wir gehen mit Ihnen durch, was gut läuft und wo Anfragen verloren gehen. Das Ergebnis gehört Ihnen, auch wenn Sie nichts kaufen.</p>
      </li>
     </ol>
+    </div>
+    </div>
     <p class="bridge"><span>Diese fünf Fragen beantworten wir:</span></p>
    </div>
   </section>
@@ -173,75 +232,16 @@
    </div>
   </section>
 
-  <section class="section section--navy section--end" id="anfrage" data-hide-bar aria-labelledby="anfrage-title">
-   <div class="container end-grid">
-    <div class="end-copy">
-     <p class="eyebrow">Kostenloser Check</p>
-     <h2 id="anfrage-title">Check anfragen.</h2>
-     <p class="section-intro">Schreiben Sie uns, wer Sie sind und wo Ihr Betrieb sitzt. Wir melden uns und machen einen Termin für den Check aus.</p>
-     <p class="cta-note">15 Minuten, kostenlos, ohne Vertrag. Sie bekommen das Ergebnis auch, wenn Sie nichts kaufen.</p>
-     <div class="direct">
-      <p class="direct-label">Lieber gleich anrufen?</p>
-      <p class="direct-line"><a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a></p>
-      <p class="direct-line direct-line--small"><a href="mailto:info@markoraffaele.com">info@markoraffaele.com</a></p>
-     </div>
+  <section class="section section--navy section--end cta-band" id="abschluss" data-hide-bar aria-labelledby="anfrage-title">
+   <div class="container">
+    <p class="eyebrow">Kostenloser Check</p>
+    <h2 id="anfrage-title">Wie finden Kunden Ihren Betrieb heute?</h2>
+    <p class="section-intro">Das Formular steht oben auf dieser Seite. Name, Betrieb und eine Nummer reichen.</p>
+    <div class="cta-row">
+     <a class="btn btn--light" href="#anfrage">Kostenlosen Check anfragen</a>
     </div>
-
-    <div class="form-card">
-     <h3 class="form-title" id="form-title">Check anfragen</h3>
-     <noscript><p class="form-noscript">Das Formular braucht JavaScript. Rufen Sie uns gern an: <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a>, oder schreiben Sie an <a href="mailto:info@markoraffaele.com">info@markoraffaele.com</a>.</p></noscript>
-     <form id="kontakt-form" action="https://formspree.io/f/DEIN_FORMULAR_ID" method="POST" novalidate aria-labelledby="form-title">
-      <p class="form-required">Felder mit <span aria-hidden="true">*</span><span class="sr-only">Sternchen</span> brauchen wir, um uns zu melden.</p>
-
-      <div class="field">
-       <label for="f-name">Ihr Name <span class="req" aria-hidden="true">*</span></label>
-       <input id="f-name" name="Name" type="text" autocomplete="name" required data-error="Bitte geben Sie Ihren Namen an.">
-       <p class="field-error" id="f-name-error" hidden></p>
-      </div>
-
-      <div class="field">
-       <label for="f-betrieb">Betrieb und Ort <span class="req" aria-hidden="true">*</span></label>
-       <input id="f-betrieb" name="Betrieb" type="text" autocomplete="organization" required data-error="Bitte nennen Sie Ihren Betrieb und den Ort, damit wir ihn suchen können.">
-       <p class="field-error" id="f-betrieb-error" hidden></p>
-      </div>
-
-      <div class="field">
-       <label for="f-kontakt">Telefon oder E-Mail <span class="req" aria-hidden="true">*</span></label>
-       <input id="f-kontakt" name="Kontakt" type="text" autocomplete="tel" spellcheck="false" autocapitalize="none" required data-check="kontakt" data-error="Bitte geben Sie eine Telefonnummer oder E-Mail an, damit wir Sie erreichen.">
-       <p class="field-error" id="f-kontakt-error" hidden></p>
-      </div>
-
-      <div class="field">
-       <label for="f-branche">Branche <span class="optional">(optional)</span></label>
-       <select id="f-branche" name="Branche">
-        <option value="" selected>Bitte wählen</option>
-        <option>Werkstatt oder Kfz-Gutachter</option>
-        <option>Friseur oder Kosmetik</option>
-        <option>Gastronomie</option>
-        <option>Handwerk (SHK, Elektro, Dach)</option>
-        <option>Hausverwaltung</option>
-        <option>Etwas anderes</option>
-       </select>
-      </div>
-
-      <div class="field">
-       <label for="f-nachricht">Nachricht <span class="optional">(optional)</span></label>
-       <textarea id="f-nachricht" name="Nachricht" rows="3"></textarea>
-      </div>
-
-      <div class="hp-field" aria-hidden="true">
-       <label for="f-gotcha">Dieses Feld bitte leer lassen</label>
-       <input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-      </div>
-      <input type="hidden" name="_subject" value="Check-Anfrage über filsweb.de">
-      <input type="hidden" name="Seite" value="Check-Seite">
-
-      <button class="btn btn--block form-submit" type="submit"><span class="form-submit-label">Check anfragen</span><svg class="form-submit-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></button>
-      <p class="form-send-note" data-send-note>Beim Absenden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht. Sie schicken sie dann selbst ab.</p>
-      <p class="form-privacy">Ihre Angaben verwenden wir nur für Ihre Anfrage. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-      <p class="form-status" role="status" aria-live="polite"></p>
-     </form>
-    </div>
+    <p class="cta-note">15 Minuten, kostenlos, ohne Vertrag. Sie bekommen das Ergebnis auch, wenn Sie nichts kaufen.</p>
+    <p class="cta-band-direct">Lieber gleich anrufen? <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a></p>
    </div>
   </section>
  </main>
