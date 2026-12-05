@@ -80,10 +80,13 @@ Keine Platzhalter, aber Aussagen, die wir aus Briefing und Textregeln abgeleitet
 | U5 | KI-Telefonassistent | „Zurückrufen, beraten und Termine zusagen machen weiter Sie und Ihr Team.“ | Nur getestete Funktionen nennen (I4); ändern, falls Terminbuchung kommt |
 | U6 | Komplettsystem | Änderungen (z. B. Betriebsurlaub) einmal melden, wir tragen sie auf Website, Google-Profil und im Assistenten nach | Briefing „gemeinsame Daten“; setzt laufende Betreuung voraus |
 | U7 | Komplettsystem (FAQ) | Einstieg mit nur einem Baustein möglich, der andere später | Startseite „einzeln oder zusammen“ |
-| U8 | Check | Ablauf in vier Schritten mit Terminabsprache; Ergebnisgespräch dauert 15 Minuten | Briefing (15-Minuten-Check) |
+| U8 | Check | Ablauf in drei Schritten wie auf der Startseite, Ergebnisgespräch 15 Minuten | Briefing (15-Minuten-Check) |
 | U9 | Bewertungsaufsteller | Aufsteller auch einzeln ohne Website erhältlich; Anfrage läuft über das Check-Formular (eigenes Formular der alten Seite entfernt) | alte Seite, E5 |
 | U10 | Bewertungsaufsteller | Beispiel „4,8 Sterne bei vierzig Bewertungen“ ersetzt durch „viele aktuelle Bewertungen“, „Drei Sekunden“ gestrichen | Regel: keine unbelegten Zahlen |
 | U11 | `robots.txt` | Auch Trainings-Crawler (GPTBot, ClaudeBot, Google-Extended) sind freigegeben | SKILL.md verlangt die Freigabe; Opt-out wäre eine bewusste Entscheidung |
+| U12 | Startseite (Abschluss), Check | „Es meldet sich Marko Acanfora oder Nick Ostwald, so schnell wie möglich.“ | Critique Phase 5; Antwortzeit offen (E4), daher „so schnell wie möglich“ aus `copy-rules-de.md` |
+| U13 | Bewertungsaufsteller | Skizze des Aufstellers mit „Bewerten Sie uns bei Google“ und „Handy hier dranhalten“ | Zeichnung, kein Produktfoto; Aufdruck des echten Aufstellers bitte prüfen |
+| U14 | Komplettsystem | Skizze „Ihre Angaben → Website, Google-Profil, Telefonassistent“ | Text der Seite (U6) |
 
 ## Außerhalb der Website (Marko/Nick)
 

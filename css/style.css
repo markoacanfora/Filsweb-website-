@@ -167,9 +167,19 @@ select {
  -webkit-tap-highlight-color: transparent;
 }
 
+/* Fokus in Petrol (7,4:1 auf Weiß), auf Navy im hellen Teal */
 :focus-visible {
- outline: 3px solid var(--accent);
+ outline: 3px solid var(--primary);
  outline-offset: 3px;
+}
+
+.section--navy :focus-visible,
+.site-footer :focus-visible {
+ outline-color: var(--accent-on-navy);
+}
+
+.section--navy .form-card :focus-visible {
+ outline-color: var(--primary);
 }
 
 .skip-link {
@@ -702,6 +712,27 @@ a {
   margin-top: var(--s-3);
   min-height: 3.25rem;
  }
+
+ .js .nav-tel {
+  display: block;
+  margin-top: var(--s-2);
+  text-align: center;
+  color: var(--ink-2);
+ }
+
+ .nav-tel a {
+  display: inline-block;
+  padding-block: .75rem;
+  font-weight: 650;
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-underline-offset: .25em;
+ }
+}
+
+/* Telefon im Menü nur auf dem Handy; auf dem Desktop steht die Nummer im Footer */
+.nav-tel {
+ display: none;
 }
 
 /* ---------- 8. Hero & Kette ---------- */
@@ -710,8 +741,7 @@ a {
  position: relative;
  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(1rem, .5rem + 2vw, 2rem);
  background:
-  radial-gradient(60rem 30rem at 95% -10%, rgba(19, 163, 184, .10), transparent 60%),
-  radial-gradient(40rem 24rem at 0% 110%, rgba(11, 93, 115, .06), transparent 60%);
+  radial-gradient(60rem 30rem at 95% -10%, rgba(19, 163, 184, .10), transparent 60%);
 }
 
 .hero-grid {
@@ -1074,14 +1104,17 @@ a {
  background: var(--paper);
 }
 
+/* Uhrzeit und Branche: an der Branche erkennt sich der Leser wieder */
 .scene-time {
  display: flex;
  align-items: baseline;
  gap: .625rem;
  margin-bottom: .75rem;
- font-size: var(--fs-sm);
- font-weight: 600;
- color: var(--ink-2);
+ font-family: var(--display);
+ font-size: 1rem;
+ font-weight: 700;
+ letter-spacing: -.01em;
+ color: var(--ink);
 }
 
 .scene-time span {
@@ -1640,16 +1673,7 @@ a {
 }
 
 .demo-after {
- display: flex;
- flex-wrap: wrap;
- align-items: center;
- justify-content: space-between;
- gap: var(--s-3);
  margin-top: var(--s-5);
-}
-
-.demo-after .bridge {
- margin-top: 0;
 }
 
 /* ---------- 14. Check ---------- */
@@ -2081,7 +2105,7 @@ img.founder-photo {
 .field select:focus-visible,
 .field textarea:focus-visible {
  border-color: var(--ink);
- outline: 3px solid var(--accent);
+ outline: 3px solid var(--primary);
  outline-offset: 1px;
 }
 
@@ -2089,12 +2113,31 @@ img.founder-photo {
  border-color: var(--error);
 }
 
+/* Fehler nicht nur über Farbe: Zeichen davor */
 .field-error {
+ display: flex;
+ gap: .4rem;
  margin-top: .4rem;
  font-size: var(--fs-sm);
  font-weight: 600;
  line-height: 1.45;
  color: var(--error);
+}
+
+.field-error::before {
+ content: "!";
+ flex: none;
+ display: grid;
+ place-items: center;
+ width: 1.1rem;
+ height: 1.1rem;
+ margin-top: .1rem;
+ border-radius: 50%;
+ background: var(--error);
+ color: var(--paper);
+ font-size: .75rem;
+ font-weight: 800;
+ line-height: 1;
 }
 
 .hp-field {

@@ -325,6 +325,7 @@ Neue Marke (Logo, Navy/Petrol/Teal, Manrope), neue Startseite nach dem roten Fad
 | Phase 2 Startseite | 0,99 | 1,95 s | 6–74 ms | 0 | 100 |
 | Phase 3 Bewegung | 0,99 | 1,80 s | 0–41 ms | 0 | 100 |
 | Phase 4 Unterseiten (6 Seiten × 3 Läufe) | 0,99 | 1,80 s | 0–41 ms | 0 | 100 |
+| Phase 5 Critique und Polish (6 Seiten × 3 Läufe) | 0,99 | 1,80 s | 0–59 ms | 0 | 100 |
 
 ### Phase 1: Marke
 - Tokens aus SKILL.md, Kupfer, Papier, Newsreader (Datei und `@font-face`) und die alte Wellen-Bildmarke entfernt.
@@ -358,3 +359,46 @@ Neue Marke (Logo, Navy/Petrol/Teal, Manrope), neue Startseite nach dem roten Fad
 - QA: alle acht Seiten in `tests/site.spec.js`, die sechs indexierbaren in `lighthouserc.json`. Behoben: horizontales Scrollen bei 320/360 px durch geschützte Leerzeichen in langen Überschriften; Lighthouse-SEO 0,92 wegen Linktext „Start“ in den Brotkrumen, jetzt „Startseite“.
 - Ergebnis: html-validate 0 Fehler, Playwright 57/57 (axe 0), alle LHCI-Läufe Perf. 0,99, LCP 1,80 s, CLS 0, A11y/BP/SEO 100. Startseite unverändert schnell, weil die Unterseiten-Styles nur in `unterseiten.css` stehen.
 - Neue Platzhalter und Annahmen: `OFFENE_PUNKTE.md`, Abschnitte „Platzhalter auf den Unterseiten“ und U1–U11.
+
+### Phase 5: Critique, Guidelines, Polish
+
+Prüfungen am 5. Dezember 2026:
+- `/impeccable critique` mit zwei getrennten Prüfungen: Designprüfung und Detektor. Ergebnis vorher 22/32 (Heuristiken 7 und 10 n/a, Persuade-Seite).
+  - 1 × P0, 5 × P1, 11 × P2, 15 × P3.
+  - Detektor: 40 `cramped-padding` und 3 `dark-glow`, alle Fehlalarme (Trennlinien, Sektionsränder, normaler Kartenschatten).
+  - Echt waren Einzelwörter in der letzten Zeile und der zu knappe Rand des Foto-Platzhalters.
+- `web-design-guidelines`: fehlende Hover-Zustände an Textlinks der Unterseiten; sonst bestanden (Fokus, Labels, `aria-live`, Bildmaße, Safe Area, `touch-action`, keine `transition: all`).
+
+Behoben (P1/P2):
+- Unterseiten zweispaltig mit eigener Abbildung:
+  - Sichtbarkeit: Suchtreffer.
+  - KI-Telefonassistent: Anruf und Notiz.
+  - Komplettsystem: Skizze „Ihre Angaben“ an drei Ziele.
+  - Bewertungen: Skizze des Aufstellers.
+  - Abschnitte mit Schritten oder Listen: Überschrift links, Inhalt rechts.
+- `check.html`: Formular im ersten Bildschirm. Alle CTAs der Unterseiten und die Sticky-Leiste führen direkt zu `check.html#anfrage`.
+- Platzhalter neutral (weiß, grau gestrichelt) statt orange. Rubriken ohne Bogen-Icon, der Bogen bleibt für Verbindungen. Überleitungen leiser.
+- Startseite:
+  - Komplettsystem-Karte hell, Preisfrage als sichtbare Zeile.
+  - KI-Karte mit vier Punkten statt zwei.
+  - Abschluss nennt, wer sich meldet.
+  - Footer heller abgesetzt.
+  - Demo-Knopf „Gespräch starten“ statt „Abspielen“, weil es keinen Ton gibt.
+
+Polish (P3):
+- „Fragen“ statt „FAQ“ im Menü, Telefonnummer im Handymenü.
+- Sticky-Leiste erscheint, sobald der Haupt-Button aus dem Bild ist.
+- Fokusring in Petrol (Navy: helles Teal).
+- Fehlermeldungen mit Zeichen statt nur Farbe.
+- Hero-Verlauf ohne harte Kante, Demo-Überleitung linksbündig, Branche auf den Szenenkarten kräftiger.
+- `text-wrap: pretty` für Absätze.
+
+Bewusst offen:
+- F1 Formularversand (T1) und F2 E-Mail-Domain (I1): brauchen Konten bzw. Angaben der Gründer; im README als Pflicht vor dem Livegang markiert.
+- F17 Hero-Headline: Entscheidung E1.
+- F20 Menü-Markierung auf Unterseiten: Die Menüpunkte zeigen auf Abschnitte der Startseite, `aria-current` wäre dort falsch; die Brotkrumen zeigen den Ort.
+- F22 Reihenfolge Button/Hinweis: würde das Desktop-Layout aller Hero-Bereiche ändern; kein Nutzerproblem.
+- F23 `inputmode="tel"`: Die Handy-Zahlentastatur hat kein „@“, E-Mail-Adressen wären dann kaum eingebbar.
+- F24 Tippziele: betroffen sind nur Links im Fließtext, die WCAG 2.5.8 ausnimmt.
+
+Ergebnis: html-validate 0, Playwright 57/57 (axe 0), alle LHCI-Läufe Perf. 0,99, LCP 1,80 s, TBT ≤ 59 ms, CLS 0, A11y/BP/SEO 100.

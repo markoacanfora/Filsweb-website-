@@ -1,7 +1,7 @@
 # Filsweb – Website
 
-Statische Website ohne Framework und ohne Build-Prozess: HTML, eine
-CSS-Datei, eine JavaScript-Datei. Läuft auf jedem einfachen Hosting
+Statische Website ohne Framework und ohne Build-Prozess: HTML, drei
+CSS-Dateien, eine JavaScript-Datei. Läuft auf jedem einfachen Hosting
 (IONOS, Strato, Netcup, all-inkl, …). Für die Datenschutzerklärung ist ein
 Hoster mit Rechenzentrum in der EU die einfachste Wahl.
 
@@ -73,12 +73,14 @@ Hosters eintragen (steht im Vertrag). Beim Hoster den Vertrag zur
 Auftragsverarbeitung (AVV) abschließen, das geht meist online. Erst danach
 den Platzhalter unter dem Absatz löschen.
 
-### 3. Formular-Versand einrichten (empfohlen)
+### 3. Formular-Versand einrichten (Pflicht vor dem Livegang)
 
-Solange kein Formulardienst eingerichtet ist, öffnet „Erstgespräch
+Solange kein Formulardienst eingerichtet ist, öffnet „Check
 anfragen" das E-Mail-Programm des Besuchers mit fertig ausgefüllter
 Nachricht an `info@markoraffaele.com`. Die Seite sagt das unter dem Button
-offen dazu. Bequemer für Besucher ist ein Formulardienst, z. B. Formspree:
+offen dazu. Für viele Besucher ist das eine Sackgasse (kein Mailprogramm
+eingerichtet, Wechsel in eine andere App). Deshalb vor dem Livegang einen
+Formulardienst einrichten, z. B. Formspree:
 
 1. Auf [formspree.io](https://formspree.io) ein Konto anlegen, mit der
    Adresse, auf der Anfragen ankommen sollen.
@@ -127,49 +129,38 @@ Ohne Komprimierung lädt die Seite auf dem Handy merklich langsamer
 
 ## Pflege
 
-- **FAQ und Suchmaschinen:** Im `<head>` von `index.html` stehen die
-  FAQ-Antworten zusätzlich als strukturierte Daten (`FAQPage`), aber nur
-  die fünf Antworten ohne Platzhalter. Wenn du eine Antwort änderst oder
-  einen Platzhalter füllst, dort denselben Text eintragen. Die Texte müssen
-  mit der sichtbaren FAQ übereinstimmen.
+- **Gemeinsame Teile:** Header, Footer, Sticky-Leiste und die strukturierten
+  Daten (JSON-LD) stehen in jeder Seite zwischen Kommentarmarken wie
+  `<!-- header:start -->` und `<!-- header:end -->`. Ändert ihr dort etwas,
+  dann in allen acht Seiten gleich.
+- **Strukturierte Daten:** Jede Seite trägt im `<head>` einen `@graph` nach
+  `.claude/skills/filsweb-conversion-website/schema-vorlage.json`, die
+  Leistungsseiten zusätzlich `Service` und `BreadcrumbList`. Kein
+  `FAQPage`- und kein Bewertungs-Markup. Sobald `info@filsweb.de` steht, den
+  Platzhalter bei `email` ersetzen.
+- **FAQ:** Die Antworten auf Startseite und Leistungsseiten sind bewusst
+  gleich formuliert. Wer eine Antwort ändert, ändert sie überall.
 - **Beispielgespräch:** Die drei Gespräche stehen in `index.html` im
-  Abschnitt `#beispiel`. Der erste Satz des KI-Assistenten sagt immer, dass
-  eine KI spricht. Das bitte so lassen, es ist auch bei echten Voice Agents
-  Pflicht. Die Abspieldauer richtet sich automatisch nach der Textlänge.
-  Dieser erste Satz steht schon vor dem Abspielen da, und mit „Alles
-  zeigen" sehen Besucher das ganze Gespräch samt Notiz auf einmal.
-- **Navigation:** Der Menüpunkt des Abschnitts, in dem man gerade liest,
-  ist unterstrichen. Das Beispielgespräch zählt zu „Voice Agents"
-  (`data-nav="voice-agents"` am Abschnitt). Ein neuer Abschnitt ohne
-  eigenen Menüpunkt lässt sich auf dieselbe Weise einem Menüpunkt zuordnen.
-  Ohne diese Angabe bleibt die Markierung dort aus.
-- **Dritte Säule „Website und KI-Sichtbarkeit":** Wenn ihr das nicht
-  anbieten wollt, in `index.html` den Kasten unter „Was wir außerdem
-  machen" und die gleichnamige Option im Kontaktformular löschen (beide
-  Stellen sind mit `E4` kommentiert).
+  Abschnitt `#demo`. Der erste Satz des Assistenten sagt immer, dass eine KI
+  spricht. Das bitte so lassen. Auf `ki-telefonassistent.html` stehen
+  Anruf und Notiz als feste Abbildung, ebenfalls als „nachgestellt“ markiert.
+- **Neue Seite:** in `sitemap.xml`, `llms.txt`, `tests/site.spec.js` und
+  (wenn indexierbar) `lighthouserc.json` eintragen.
+- **Sticky-Leiste (Handy):** erscheint, sobald der Haupt-Button des
+  Seitenkopfs aus dem Bild ist, und verschwindet über Abschnitten mit
+  `data-hide-bar` (Formular, Abschluss) und über dem Footer.
+- **Bewegung:** Logo beim ersten Besuch, Hero-Kette einmal, Pipeline beim
+  Scrollen, Beispielgespräch auf Knopfdruck. Bei „Bewegung reduzieren“
+  steht alles sofort vollständig da.
+- **Formular-Felder:** Pflicht sind Name, Betrieb und Ort sowie Telefon oder
+  E-Mail. Bitte keine weiteren Pflichtfelder.
 - **Vorschaubild ändern:** `_entwurf/og-vorlage.html` über einen lokalen
-  Server öffnen (siehe unten), Fenster auf 1200 × 630 stellen, Screenshot
-  als `assets/og.png` speichern. Oder ein eigenes Bild in dieser Größe
-  verwenden.
-- **Bewegung:** Animiert sind nur die Hero-Abbildung (einmal beim Laden)
-  und das Beispielgespräch (abspielbar, pausierbar). Wer im Betriebssystem
-  „Bewegung reduzieren" eingestellt hat, sieht beides sofort vollständig.
-- **Anruf-Button (Mobil):** Auf Handys schwebt unten rechts ein
-  „Anrufen"-Button, ab Tablet-Breite ist er ausgeblendet. Über dem Hero,
-  dem Kontaktbereich und dem Footer verschwindet er, weil es dort eigene
-  Kontaktwege gibt und er sonst Inhalte verdeckt. Diese Abschnitte tragen
-  dafür `data-hide-fab`. Ein neuer Abschnitt mit eigenem Kontakt-Button
-  lässt sich genauso markieren.
-- **Formular-Felder:** Pflicht sind nur Name, „Telefon oder E-Mail" und
-  (auf der Startseite) „Ihr Anliegen". Jedes weitere Pflichtfeld kostet
-  Anfragen, also bitte nicht mehr Felder zur Pflicht machen.
-- **Lokal ansehen:** Ein Doppelklick auf `index.html` reicht für einen
-  ersten Blick. Für eine Vorschau wie auf dem Server im Ordner
-  `python -m http.server 8000` starten und `http://localhost:8000` öffnen.
-  Manche Browser (z. B. Firefox) laden die Schriften nur so.
-- **Keine Cookies, kein Tracking:** Die Seite lädt beim Aufruf nichts von
-  fremden Servern. Das bitte so lassen, es hält die Datenschutzerklärung
-  einfach.
+  Server öffnen, Fenster auf 1200 × 630 stellen, Screenshot als
+  `assets/og.png` speichern.
+- **Prüfen:** `npm run serve` in einem Terminal, `npm run qa` in einem
+  zweiten (html-validate, Playwright mit axe, Lighthouse CI).
+- **Keine Cookies, kein Tracking:** Die Seite lädt nichts von fremden
+  Servern. Das bitte so lassen.
 
 ## Rechtlicher Hinweis
 

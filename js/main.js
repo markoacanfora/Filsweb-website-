@@ -90,7 +90,8 @@
      verschwindet, sobald Formular oder Footer unten ins Bild kommen. */
   var bar = document.querySelector("[data-action-bar]");
   if (bar) {
-    var top = document.querySelector("main > section");
+    // Sobald der Haupt-Button aus dem Bild ist (ohne Button: der Seitenkopf)
+    var top = document.querySelector("main > section .cta-row") || document.querySelector("main > section");
     var hideZones = [].slice.call(document.querySelectorAll("[data-hide-bar], .site-footer"));
     if (hasIO && top) {
       var pastTop = false;
