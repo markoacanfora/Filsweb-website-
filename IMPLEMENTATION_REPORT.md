@@ -313,3 +313,27 @@ Ausgangsstand auf `main`: `ef1aabc`. Auf `website-v1` folgen:
 | letzter Commit | Bericht und README zum Anruf-Button nachgezogen |
 
 Nichts davon ist hochgeladen oder gepusht.
+
+## 10. Umbau 2026 (Branch `rebrand`)
+
+Neue Marke (Logo, Navy/Petrol/Teal, Manrope), neue Startseite nach dem roten Faden in `.claude/skills/filsweb-conversion-website/SKILL.md`. Lighthouse mobil, 3 Läufe, Median, lokal mit `npm run serve` (ohne Komprimierung).
+
+| Stand | Perf. | LCP | TBT | CLS | A11y/BP/SEO |
+|---|---|---|---|---|---|
+| Ausgangslage (vor Phase 1) | 0,91–0,93 | 2,15–2,20 s | 250–307 ms | 0 | 100 |
+| Phase 1 Marke | 0,97 | 2,18 s | 126–146 ms | 0 | 100 |
+| Phase 2 Startseite | 0,99 | 1,95 s | 6–74 ms | 0 | 100 |
+
+### Phase 1: Marke
+- Tokens aus SKILL.md, Kupfer, Papier, Newsreader (Datei und `@font-face`) und die alte Wellen-Bildmarke entfernt.
+- Manrope für Überschriften, metrisch angepasste Ersatzschriften gegen Layoutsprünge.
+- LCP lag mit 2,18 s noch über der Schwelle; in Phase 2 behoben.
+
+### Phase 2: Startseite
+- Neun Sektionen mit Überleitungssätzen: Hero, Alltag, Ablauf (Pipeline), Leistungen, Beispielgespräch (Navy), Check, Über uns mit Grundsätzen, FAQ, Abschluss mit Kurzformular (Navy).
+- Alle Texte neu, geprüft gegen die Verbotsliste in `copy-rules-de.md` und auf Sätze über 20 Wörter.
+- Beispielgespräch: Kfz-Gutachter, Salon, Hausverwaltung; Klingel-Moment, Live-Region nur bei selbst gestarteter Wiedergabe, Reiter per Pfeiltasten, „Alles zeigen“.
+- Sticky-Leiste auf dem Handy („Anrufen“, „Check anfragen“) ersetzt den `call-fab`; erscheint nach dem Hero, verschwindet über Formular und Footer.
+- Unterseiten haben denselben Header und Footer; ihr Inhalt folgt in Phase 4.
+- Ladezeit: `main.js` lädt nach dem `load`-Ereignis; Logo im Header inline aus `assets/logo/filsweb-logo.min.svg` (Pfade gerundet, ohne C2PA-Metadaten, 12,5 statt 31,4 KB; Originale unverändert). Einrückung im HTML auf ein Leerzeichen pro Ebene.
+- Annahmen im Text: `OFFENE_PUNKTE.md`, Abschnitt P1–P8.

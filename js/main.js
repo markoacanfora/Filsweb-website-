@@ -1,8 +1,8 @@
 /* Filsweb – main.js
    1. Konfiguration (Formular)
-   2. Header-Zustand, Navigation (mobil), aktiver Abschnitt, Anruf-Button
-   3. Hero-Abbildung: einmalige Sequenz
-   4. Beispielgespräch: Reiter, Abspielen/Pause, Alles zeigen
+   2. Header, Navigation (mobil), aktiver Abschnitt
+   3. Sticky-Leiste (Handy)
+   4. Beispielgespräch: Reiter, Klingeln, Abspielen/Pause, Alles zeigen
    5. Kontaktformular (Formspree, sonst mailto-Fallback)
    6. Jahreszahl im Footer
 */
@@ -11,13 +11,15 @@
   "use strict";
 
   /* ---------- 1. Konfiguration ----------
-     FALLBACK_EMAIL: Solange die Formspree-ID im HTML noch "DEIN_FORMULAR_ID"
-     ist, öffnet das Formular das E-Mail-Programm des Besuchers mit fertig
-     ausgefüllter Nachricht an diese Adresse. Details in der README.md. */
+     Solange die Formspree-ID im HTML noch "DEIN_FORMULAR_ID" ist, öffnet das
+     Formular das E-Mail-Programm mit fertig ausgefüllter Nachricht an
+     FALLBACK_EMAIL (OFFENE_PUNKTE.md, T1 und I1). */
   var FALLBACK_EMAIL = "info@markoraffaele.com";
   var FORMSPREE_PLACEHOLDER = "DEIN_FORMULAR_ID";
+  var PHONE = "+49 151 20467972";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var hasIO = "IntersectionObserver" in window;
 
   /* ---------- 2. Header und Navigation ---------- */
   var header = document.querySelector(".site-header");
@@ -29,7 +31,7 @@
       header.classList.toggle("is-scrolled", window.scrollY > 8);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    // Erst nach dem ersten Bild prüfen: scrollY beim Start zu lesen erzwingt ein zusätzliches Layout
+    // Erst nach dem ersten Bild prüfen: scrollY beim Start erzwingt sonst ein Layout
     requestAnimationFrame(function () { setTimeout(onScroll, 0); });
   }
 
@@ -37,7 +39,6 @@
     var isOpen = function () {
       return nav.classList.contains("is-open");
     };
-
     var setOpen = function (open) {
       nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -46,42 +47,33 @@
     toggle.addEventListener("click", function () {
       setOpen(!isOpen());
     });
-
-    // Escape schließt und setzt den Fokus zurück auf den Menü-Knopf
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && isOpen()) {
         setOpen(false);
         toggle.focus();
       }
     });
-
-    // Klick auf einen Link oder außerhalb des Headers schließt das Menü
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) setOpen(false);
     });
-
     document.addEventListener("pointerdown", function (e) {
       if (isOpen() && header && !header.contains(e.target)) setOpen(false);
     });
-
-    // Wechsel auf Desktop-Breite: Menü-Zustand zurücksetzen
     var desktop = window.matchMedia("(min-width: 64rem)");
-    var onDesktop = function () {
-      if (desktop.matches) setOpen(false);
-    };
-    if (desktop.addEventListener) desktop.addEventListener("change", onDesktop);
+    if (desktop.addEventListener) {
+      desktop.addEventListener("change", function () {
+        if (desktop.matches) setOpen(false);
+      });
+    }
   }
 
-  // Aktiver Abschnitt: Der Menüpunkt des Abschnitts, der gerade auf 40 % der
-  // Fensterhöhe liegt, bekommt aria-current. Ein Abschnitt ohne eigenen
-  // Menüpunkt kann mit data-nav auf einen anderen zeigen.
+  // Aktiver Abschnitt: Der Menüpunkt des Abschnitts auf 40 % Fensterhöhe bekommt aria-current
   var navLinks = nav ? [].slice.call(nav.querySelectorAll('.nav-list a[href^="#"]')) : [];
-
-  if (navLinks.length && "IntersectionObserver" in window) {
+  if (navLinks.length && hasIO) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        var href = "#" + (entry.target.getAttribute("data-nav") || entry.target.id);
+        var href = "#" + entry.target.id;
         navLinks.forEach(function (link) {
           if (link.getAttribute("href") === href) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
@@ -93,58 +85,44 @@
     });
   }
 
-  // Anruf-Button (Handy): steht nur, wo unter ihm kein Abschnitt mit
-  // data-hide-fab liegt (Hero, Kontaktbereich, Footer). Beobachtet wird dafür
-  // das untere Fünftel des Fensters, in dem der Button sitzt.
-  var fab = document.querySelector(".call-fab");
-
-  if (fab) {
-    var fabZones = document.querySelectorAll("[data-hide-fab]");
-    if ("IntersectionObserver" in window && fabZones.length) {
-      var under = [];
-      var fabSpy = new IntersectionObserver(function (entries) {
+  /* ---------- 3. Sticky-Leiste (Handy) ----------
+     Steht erst, wenn der Hero (bzw. der Seitenkopf) aus dem Bild ist, und
+     verschwindet, sobald Formular oder Footer unten ins Bild kommen. */
+  var bar = document.querySelector("[data-action-bar]");
+  if (bar) {
+    var top = document.querySelector("main > section");
+    var hideZones = [].slice.call(document.querySelectorAll("[data-hide-bar], .site-footer"));
+    if (hasIO && top) {
+      var pastTop = false;
+      var covering = [];
+      var update = function () {
+        bar.classList.toggle("is-shown", pastTop && covering.length === 0);
+      };
+      new IntersectionObserver(function (entries) {
+        pastTop = !entries[0].isIntersecting;
+        update();
+      }).observe(top);
+      var zoneSpy = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          var i = under.indexOf(entry.target);
-          if (entry.isIntersecting && i < 0) under.push(entry.target);
-          else if (!entry.isIntersecting && i > -1) under.splice(i, 1);
+          var i = covering.indexOf(entry.target);
+          if (entry.isIntersecting && i < 0) covering.push(entry.target);
+          else if (!entry.isIntersecting && i > -1) covering.splice(i, 1);
         });
-        fab.classList.toggle("is-shown", under.length === 0);
-      }, { rootMargin: "-80% 0px 0px 0px" });
-      fabZones.forEach(function (zone) {
-        fabSpy.observe(zone);
+        update();
+      }, { rootMargin: "0px 0px -15% 0px" });
+      hideZones.forEach(function (zone) {
+        zoneSpy.observe(zone);
       });
     } else {
-      fab.classList.add("is-shown");
+      bar.classList.add("is-shown");
     }
   }
 
-  /* ---------- 3. Hero-Abbildung ----------
-     Läuft einmal, sobald die Abbildung zu einem Drittel sichtbar ist.
-     Bei reduzierter Bewegung steht sofort der Endzustand da. */
-  var heroFigure = document.querySelector(".hero-figure");
-
-  if (heroFigure) {
-    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-      heroFigure.classList.add("is-done");
-    } else {
-      var heroObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            heroFigure.classList.add("is-playing");
-            heroObserver.disconnect();
-          }
-        });
-      }, { threshold: 0.3 });
-      heroObserver.observe(heroFigure);
-    }
-  }
-
-  /* ---------- 4. Beispielgespräch (Demo-Stufe A) ----------
-     Zeilen erscheinen nacheinander, die Notiz füllt sich, sobald eine Zeile
-     „ausgesprochen" ist. Startet einmal von selbst, wenn das Gespräch ins Bild
-     kommt. Pause, Weiter, Alles zeigen und Reiter (Pfeiltasten) sind bedienbar.
-     Die erste Zeile steht schon vorher da (CSS). Der ganze Text steht immer
-     im HTML, Screenreader lesen ihn vollständig. */
+  /* ---------- 4. Beispielgespräch ----------
+     Erst klingelt es kurz, dann erscheinen die Zeilen nacheinander, und die
+     Notiz füllt sich, sobald eine Zeile „ausgesprochen" ist. Startet einmal von
+     selbst, wenn das Gespräch ins Bild kommt. Der ganze Text steht immer im HTML;
+     startet jemand die Wiedergabe selbst, liest eine Live-Region die Zeilen vor. */
   var demo = document.querySelector("[data-demo]");
 
   if (demo) {
@@ -153,12 +131,15 @@
     var playBtn = demo.querySelector(".demo-play");
     var playLabel = demo.querySelector(".demo-play-label");
     var allBtn = demo.querySelector(".demo-all");
+    var live = demo.querySelector("[data-demo-live]");
     var current = 0;
     var step = 0;
     var timer = null;
-    var state = "idle"; // idle | playing | paused | done | static
+    var state = "idle"; // idle | ringing | playing | paused | done | static
+    var announce = false;
     var resumeOnShow = false;
-    var labels = { idle: "Abspielen", playing: "Pause", paused: "Weiter", done: "Nochmal abspielen", "static": "Abspielen" };
+    var labels = { idle: "Abspielen", ringing: "Pause", playing: "Pause", paused: "Weiter", done: "Nochmal abspielen", "static": "Abspielen" };
+    var RING_MS = 1100;
 
     var talk = document.createElement("span");
     talk.className = "talk";
@@ -172,8 +153,7 @@
     var setState = function (next) {
       state = next;
       playLabel.textContent = labels[state];
-      playBtn.classList.toggle("is-playing", state === "playing");
-      // „Alles zeigen" ruht, solange ohnehin das ganze Gespräch dasteht
+      playBtn.classList.toggle("is-playing", state === "playing" || state === "ringing");
       allBtn.setAttribute("aria-disabled", state === "done" || state === "static" ? "true" : "false");
     };
 
@@ -193,16 +173,17 @@
       clearTimeout(timer);
       removeTalk();
       panel.classList.add("is-resetting");
+      panel.classList.remove("is-ringing", "is-complete");
       [].slice.call(panel.querySelectorAll(".is-shown, .is-active, .is-filled, .is-checked")).forEach(function (el) {
         el.classList.remove("is-shown", "is-active", "is-filled", "is-checked");
       });
-      panel.classList.remove("is-complete");
       void panel.offsetWidth; // Zustand ohne Übergang übernehmen
       panel.classList.remove("is-resetting");
       step = 0;
     };
 
     var showAll = function (panel) {
+      panel.classList.remove("is-ringing");
       linesOf(panel).forEach(function (line) {
         line.classList.remove("is-active");
         line.classList.add("is-shown");
@@ -212,13 +193,13 @@
     };
 
     var duration = function (line) {
-      var chars = line.textContent.length;
-      return Math.min(4600, Math.max(1500, 700 + chars * 38));
+      return Math.min(4600, Math.max(1500, 700 + line.textContent.length * 38));
     };
 
     var advance = function () {
       var panel = panels[current];
       var lines = linesOf(panel);
+      panel.classList.remove("is-ringing");
       if (step > 0) {
         lines[step - 1].classList.remove("is-active");
         fill(panel, lines[step - 1]);
@@ -226,6 +207,7 @@
       if (step >= lines.length) {
         removeTalk();
         panel.classList.add("is-complete");
+        if (announce && live) live.textContent = "Ende des Beispielgesprächs. Die Telefonnotiz ist vollständig.";
         setState("done");
         return;
       }
@@ -233,17 +215,23 @@
       step += 1;
       line.classList.add("is-shown", "is-active");
       line.querySelector(".who").appendChild(talk);
+      if (announce && live) live.textContent = line.textContent;
+      setState("playing");
       timer = setTimeout(advance, duration(line));
     };
 
-    var play = function () {
+    var play = function (byUser) {
+      announce = !!byUser;
       if (state === "done" || state === "static") reset(panels[current]);
-      setState("playing");
-      advance();
+      // Klingel-Moment vor der ersten Zeile
+      panels[current].classList.add("is-ringing");
+      setState("ringing");
+      timer = setTimeout(advance, RING_MS);
     };
 
     var pause = function () {
       clearTimeout(timer);
+      panels[current].classList.remove("is-ringing");
       var active = panels[current].querySelector(".line.is-active");
       if (active) active.classList.remove("is-active");
       setState("paused");
@@ -271,30 +259,27 @@
         showAll(panels[current]);
         setState("static");
       } else {
-        reset(panels[current]);
         setState("idle");
-        play();
+        play(true);
       }
     };
 
-    // Ausgangszustand
+    // Ausgangszustand: nur das gewählte Gespräch steht im Layout
     demo.classList.add("is-ready");
     panels.forEach(function (panel, i) {
       panel.hidden = i !== 0;
     });
 
-    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+    if (reduceMotion.matches || !hasIO) {
       showAll(panels[0]);
       setState("static");
     } else {
       setState("idle");
-      // Startet, sobald das Gespräch das untere Drittel des Fensters verlassen hat.
-      // Bewusst kein Schwellenwert in Prozent der Höhe: auf kleinen Bildschirmen
-      // ist das Gespräch höher als das Fenster.
+      // Startet, sobald das Gespräch das untere Drittel des Fensters verlassen hat
       var demoObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          if (state === "idle") play();
+          if (state === "idle") play(false);
           demoObserver.disconnect();
         });
       }, { rootMargin: "0px 0px -30% 0px" });
@@ -302,13 +287,11 @@
     }
 
     playBtn.addEventListener("click", function () {
-      if (state === "playing") pause();
+      if (state === "playing" || state === "ringing") pause();
       else if (state === "paused") resume();
-      else play();
+      else play(true);
     });
 
-    // Ganzes Gespräch sofort zeigen, zum Lesen im eigenen Tempo.
-    // „Abspielen" startet danach wieder von vorn.
     allBtn.addEventListener("click", function () {
       if (state === "done" || state === "static") return;
       clearTimeout(timer);
@@ -335,7 +318,7 @@
 
     // Im Hintergrund-Tab anhalten, beim Zurückkommen weiterlaufen lassen
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden && state === "playing") {
+      if (document.hidden && (state === "playing" || state === "ringing")) {
         pause();
         resumeOnShow = true;
       } else if (!document.hidden && resumeOnShow) {
@@ -355,7 +338,6 @@
     var formspreeReady = form.action.indexOf(FORMSPREE_PLACEHOLDER) === -1;
     var requiredFields = [].slice.call(form.querySelectorAll("[required]"));
 
-    // Der Hinweis „E-Mail-Programm öffnet sich" gilt nur, solange Formspree fehlt
     if (formspreeReady && sendNote) sendNote.hidden = true;
 
     var showStatus = function (message, isError) {
@@ -380,7 +362,6 @@
       return "";
     };
 
-    // Fehlertext unter dem Feld zeigen und per aria-describedby mit dem Feld verbinden
     var setError = function (field, message) {
       var errorId = field.id + "-error";
       var box = document.getElementById(errorId);
@@ -411,7 +392,7 @@
       return firstInvalid;
     };
 
-    // Beim Tippen nur Fehler entfernen, nie neue zeigen. Geprüft wird beim Verlassen des Feldes
+    // Beim Tippen nur Fehler entfernen, nie neue zeigen. Geprüft wird beim Verlassen
     requiredFields.forEach(function (field) {
       field.addEventListener("input", function () {
         if (field.getAttribute("aria-invalid") === "true" && !errorFor(field)) setError(field, "");
@@ -429,11 +410,9 @@
         lines.push(key + ": " + value);
       });
       var subject = data.get("_subject") || "Anfrage über filsweb.de";
-      return (
-        "mailto:" + FALLBACK_EMAIL +
+      return "mailto:" + FALLBACK_EMAIL +
         "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.join("\n\n"))
-      );
+        "&body=" + encodeURIComponent(lines.join("\n\n"));
     };
 
     form.addEventListener("submit", function (e) {
@@ -447,19 +426,14 @@
       }
       showStatus("", false);
 
-      // Formspree noch nicht eingerichtet → mailto-Fallback oder Hinweis
+      // Formspree noch nicht eingerichtet → mailto-Fallback, ehrlich angesagt
       if (!formspreeReady) {
-        if (FALLBACK_EMAIL) {
-          window.location.href = buildMailto();
-          showStatus("Ihr E-Mail-Programm sollte sich jetzt mit der fertigen Nachricht öffnen. Schicken Sie sie dort ab. Falls sich nichts tut, schreiben Sie uns direkt an " + FALLBACK_EMAIL + ".", false);
-        } else {
-          showStatus("Das Formular ist noch nicht freigeschaltet. Rufen Sie uns gern direkt an: +49 151 20467972.", true);
-        }
+        window.location.href = buildMailto();
+        showStatus("Ihr E-Mail-Programm sollte sich jetzt mit der fertigen Nachricht öffnen. Schicken Sie sie dort ab. Falls sich nichts tut, schreiben Sie uns an " + FALLBACK_EMAIL + " oder rufen Sie an: " + PHONE + ".", false);
         return;
       }
 
-      // Formspree-Versand ohne Seitenwechsel
-      if (submitBtn) submitBtn.disabled = true;
+      submitBtn.disabled = true;
       showStatus("Wird gesendet …", false);
 
       fetch(form.action, {
@@ -469,18 +443,24 @@
       })
         .then(function (response) {
           if (!response.ok) throw new Error("HTTP " + response.status);
-          var card = form.closest(".form-card") || form;
-          card.innerHTML =
-            '<div class="form-success">' +
-            "<h3>Danke für Ihre Anfrage!</h3>" +
-            "<p>Ihre Nachricht ist angekommen. Wir melden uns so schnell wie möglich bei Ihnen – in dringenden Fällen erreichen Sie uns unter " +
-            '<a href="tel:+4915120467972">+49 151 20467972</a>.</p>' +
-            "</div>";
-          card.setAttribute("role", "status");
+          // Der Button wird zum Häkchen, danach steht die Bestätigung da
+          submitBtn.classList.add("is-done");
+          showStatus("", false);
+          setTimeout(function () {
+            var card = form.closest(".form-card") || form;
+            card.innerHTML =
+              '<div class="form-success" tabindex="-1">' +
+              "<h3>Danke, Ihre Anfrage ist da.</h3>" +
+              "<p>Wir melden uns so schnell wie möglich. Sie müssen nichts vorbereiten. " +
+              'Wenn es eilt: <a href="tel:+4915120467972">' + PHONE + "</a>.</p>" +
+              "</div>";
+            card.setAttribute("role", "status");
+            card.querySelector(".form-success").focus();
+          }, reduceMotion.matches ? 0 : 900);
         })
         .catch(function () {
-          if (submitBtn) submitBtn.disabled = false;
-          showStatus("Das hat leider nicht geklappt. Versuchen Sie es später noch einmal – oder rufen Sie uns an: +49 151 20467972.", true);
+          submitBtn.disabled = false;
+          showStatus("Das hat leider nicht geklappt. Versuchen Sie es später noch einmal oder rufen Sie an: " + PHONE + ".", true);
         });
     });
   }

@@ -45,6 +45,21 @@ Neu aufgesetzt für den Umbau (Logo, Farben, Struktur, Leistungsseiten). Alte Fa
 | T2 | Komprimierung (gzip/Brotli) und Caching beim Hoster | offen |
 | T3 | `robots.txt`, `sitemap.xml`, `llms.txt` anlegen | offen (Aufgabe für Claude Code) |
 
+## Annahmen im Text der Startseite (Phase 2, bitte prüfen)
+
+Keine Platzhalter, aber Aussagen, die wir aus Briefing und Textregeln abgeleitet haben. Stimmt etwas nicht, ändern oder streichen.
+
+| ID | Stelle | Formulierung | Grundlage |
+|---|---|---|---|
+| P1 | Über uns | „aus Süßen und Eislingen“ | Vorschlag in `copy-rules-de.md` |
+| P2 | Über uns | „Bevor Sie etwas bezahlen, sehen Sie im Check, was wir für Ihren Betrieb tun würden.“ | Check-Angebot im Briefing |
+| P3 | Grundsätze | „Wir setzen auf Anbieter mit Servern in der EU und nennen Ihnen jeden Dienst, bevor es losgeht.“ | Briefing; Anbieter selbst noch offen (I6) |
+| P4 | Grundsätze, Kontakt | Die Nummer +49 151 20467972 als gemeinsame Nummer „von uns beiden“ | bisherige Seite |
+| P5 | Leistungen | „Nach dem Check bekommen Sie einen Festpreis.“ | Zwischenlösung zu E2 |
+| P6 | Leistungen | Sichtbarkeit umfasst Einträge in Verzeichnissen „wie Gelbe Seiten und Das Örtliche“ sowie Bing und Apple Karten | Briefing, Leistung 1 |
+| P7 | Hero, Demo | Fiktive Beispiele: „Gutachterbüro Muster“, Lena Brandt, Murat Yilmaz, Hausverwaltung; als „nachgestellt“ gekennzeichnet | Regel: keine erfundenen Kunden, Beispiele erkennbar |
+| P8 | Check | Der Check enthält einen Testanruf „zu einer ganz normalen Zeit“ und eine Abfrage in ChatGPT | Briefing (15-Minuten-Check) |
+
 ## Außerhalb der Website (Marko/Nick)
 
 Google-Unternehmensprofil (Gebietsunternehmen), Bing Places, Apple Business Connect, Gelbe Seiten, Das Örtliche, 11880, Yelp, LinkedIn-Firmenseite, IHK/Wirtschaftsförderung. Überall identisch: Name, Adresse, Telefon.
