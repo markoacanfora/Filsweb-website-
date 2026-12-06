@@ -1,4 +1,4 @@
-# OFFENE_PUNKTE.md – Stand 05.12.2026
+# OFFENE_PUNKTE.md – Stand 06.12.2026
 
 Neu aufgesetzt für den Umbau (Logo, Farben, Struktur, Leistungsseiten). Alte Fassung in der Git-Historie. Kennungen: E = Entscheidung, I = Information, A = Asset, T = Technik, R = Recht. Im Code steht an jeder offenen Stelle `[[PLATZHALTER: … (Kennung)]]`.
 
@@ -11,14 +11,15 @@ Neu aufgesetzt für den Umbau (Logo, Farben, Struktur, Leistungsseiten). Alte Fa
 | R1 | Impressum und Datenschutz auf die GbR „Filsweb – Marko Acanfora und Nick Ostwald GbR“ umstellen (beide Gesellschafter, Anschrift, ggf. USt-IdNr.) | Einzelunternehmen Marko bleibt korrekt, solange die GbR nicht besteht | offen |
 | I1 | E-Mail `info@filsweb.de` einrichten (IONOS) | `info@markoraffaele.com` bleibt im Code, Platzhalter im Schema | offen |
 | T1 | Formularversand: EU-Dienst oder Versand über den Hoster; Hoster und Standort festlegen | mailto-Fallback mit ehrlichem Hinweis | offen |
-| A1 | Gründerfotos Marko und Nick (hochkant 4:5, mind. 1200 px, gut belichtet, gern bei der Arbeit) | Foto-Platzhalter im gleichen Seitenverhältnis | offen |
+| A1 | Gründerfotos Marko und Nick (hochkant 4:5, mind. 1200 px, gut belichtet, gern bei der Arbeit) | Entfällt seit Runde 2 (B15): keine Gründerfotos, stattdessen Monogramme MA/NO | entfallen |
 | I2 | Kurztexte der Gründer (je 2–3 Sätze: Rolle, warum Filsweb) | Platzhalter | offen |
+| I9 | Direkter Kontaktweg zu Nick (Telefon oder E-Mail), oder bestätigen, dass die gemeinsame Nummer reicht | Platzhalter in der Gründerkarte | offen |
 
 ## Entscheidungen
 
 | ID | Punkt | Vorschlag | Status |
 |---|---|---|---|
-| E1 | Hero-Headline | „Ihre Kunden suchen Sie. Wir sorgen dafür, dass sie Sie finden und jemand rangeht.“ oder „Gefunden werden. Erreichbar bleiben.“ (`copy-rules-de.md`) | offen |
+| E1 | Hero-Headline | „Ihre Kunden suchen Sie. Wir sorgen dafür, dass sie Sie finden und jemand rangeht.“ oder „Gefunden werden. Erreichbar bleiben.“ (`copy-rules-de.md`) | entschieden (Runde 2): „Gefunden werden. Und keinen Anruf mehr verpassen.“ |
 | E2 | Preise zeigen? | Ab-Preise je Leistung, sobald festgelegt (Businessplan: Spannen, noch offen). Bis dahin „Festpreis nach dem Check“ | offen |
 | E3 | Risikoumkehr | Nur, was gehalten wird, z. B. „monatlich kündbar“ oder „Website erst bezahlen, wenn sie online ist“ | offen |
 | E4 | Antwortzeit im Formular-Erfolg | „werktags innerhalb von 24 Stunden“ nur, wenn haltbar | offen |
@@ -51,13 +52,15 @@ Keine Platzhalter, aber Aussagen, die wir aus Briefing und Textregeln abgeleitet
 
 | ID | Stelle | Formulierung | Grundlage |
 |---|---|---|---|
-| P1 | Über uns | „aus Süßen und Eislingen“ | Vorschlag in `copy-rules-de.md` |
+| P1 | Über uns | „Wir sitzen in Süßen bei Stuttgart und arbeiten per Video und Telefon mit Betrieben in ganz Deutschland, Österreich und der Schweiz.“ | Runde 2, B5 |
 | P2 | Über uns | „Bevor Sie etwas bezahlen, sehen Sie im Check, was wir für Ihren Betrieb tun würden.“ | Check-Angebot im Briefing |
 | P3 | Grundsätze | „Wir setzen auf Anbieter mit Servern in der EU und nennen Ihnen jeden Dienst, bevor es losgeht.“ | Briefing; Anbieter selbst noch offen (I6) |
 | P4 | Grundsätze, Kontakt | Die Nummer +49 151 20467972 als gemeinsame Nummer „von uns beiden“ | bisherige Seite |
 | P5 | Leistungen | „Nach dem Check bekommen Sie einen Festpreis.“ | Zwischenlösung zu E2 |
 | P6 | Leistungen | Sichtbarkeit umfasst Einträge in Verzeichnissen „wie Gelbe Seiten und Das Örtliche“ sowie Bing und Apple Karten | Briefing, Leistung 1 |
-| P7 | Hero, Demo | Fiktive Beispiele: „Gutachterbüro Muster“, Lena Brandt, Murat Yilmaz, Hausverwaltung; als „nachgestellt“ gekennzeichnet | Regel: keine erfundenen Kunden, Beispiele erkennbar |
+| P7 | Hero, Demo, Alltag | Erfundene Beispiele („… Muster“, Jonas Weber, Lena Brandt, Murat Yilmaz, Novak, Sabine Roth), als „Beispiel“ gekennzeichnet; Hero wechselt zwischen 10 Branchen | Regel: keine erfundenen Kunden, Beispiele erkennbar (B11) |
+| P9 | Hero-Band | Situationen aus 12 Branchen („Kfz-Werkstatt unterm Auto“ usw.) als Illustration, keine Zielgruppenliste | Runde 2, B6 |
+| P10 | FAQ | „Wo es passt, kommen wir auch vorbei.“ | bitte bestätigen |
 | P8 | Check | Der Check enthält einen Testanruf „zu einer ganz normalen Zeit“ und eine Abfrage in ChatGPT | Briefing (15-Minuten-Check) |
 
 ## Platzhalter auf den Unterseiten (Phase 4)
