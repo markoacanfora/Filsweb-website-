@@ -12,6 +12,10 @@
  --ink-2: #4A5868;        /* 7,3:1 auf Weiß · 6,7:1 auf Band */
  --primary: #0B5D73;      /* Petrol, Links und Rubriken, 7,4:1 */
  --accent: #13A3B8;       /* Teal, NUR Grafik, Fokus, Knoten, nie Text */
+ --signal: #FF6B4A;       /* Signal-Koralle: NUR primärer CTA (+ 1–2 Hervorhebungen) */
+ --signal-hover: #FF5A36;
+ --on-signal: #0E1B2C;    /* Navy auf Koralle 6,2:1; nie weiße Schrift auf Koralle */
+ --signal-edge: #D9492A;  /* 1-px-Rand, damit der Button auch auf Weiß eine Kante hat */
  --paper: #FFFFFF;
  --band: #F2F6F8;
  --navy: #0B1422;
@@ -35,6 +39,7 @@
  --error: #B42318;        /* 6,5:1 auf Weiß */
  --shadow-card: 0 1px 2px rgba(14, 27, 44, .06), 0 12px 32px -12px rgba(14, 27, 44, .18);
  --shadow-lift: 0 1px 2px rgba(14, 27, 44, .06), 0 24px 48px -20px rgba(14, 27, 44, .28);
+ --shadow-signal: 0 1px 1px rgba(14, 27, 44, .10), 0 8px 20px -8px rgba(255, 107, 74, .65);
 
  /* Platzhalter (bewusst „Baustellen"-Optik) */
  --todo-bg: #FFFFFF;      /* Platzhalter neutral: sichtbar, aber nicht als Warnung */
@@ -362,6 +367,94 @@ q {
  white-space: nowrap;
 }
 
+/* Hintergrund: drei weiche Aqua-Flächen hinter allem (SKILL.md „Hintergrund“, motion.md 7).
+ Sie treiben langsam (nur transform, 42–56 s) und gehen bei Scrollen und Maus bis 24 px mit
+ (main.js, äußeres span). Flächen mit eigenem Grund (Band, Navy) decken sie ab. */
+.bg-aqua {
+ position: fixed;
+ inset: 0;
+ z-index: -1;
+ overflow: hidden;
+ pointer-events: none;
+}
+
+.bg-blob {
+ position: absolute;
+ display: block;
+}
+
+.bg-blob i {
+ display: block;
+ width: 100%;
+ height: 100%;
+ border-radius: 50%;
+}
+
+.bg-blob--1 {
+ top: -22vmax;
+ right: -18vmax;
+ width: 62vmax;
+ height: 62vmax;
+}
+
+.bg-blob--1 i {
+ background: radial-gradient(closest-side, #D6EEF3 0%, rgba(214, 238, 243, .55) 45%, rgba(214, 238, 243, 0) 100%);
+}
+
+.bg-blob--2 {
+ top: 30vh;
+ left: -26vmax;
+ width: 54vmax;
+ height: 54vmax;
+}
+
+.bg-blob--2 i {
+ background: radial-gradient(closest-side, #E3F4F8 0%, rgba(227, 244, 248, .6) 45%, rgba(227, 244, 248, 0) 100%);
+}
+
+.bg-blob--3 {
+ bottom: -24vmax;
+ right: 8vw;
+ width: 48vmax;
+ height: 48vmax;
+}
+
+.bg-blob--3 i {
+ background: radial-gradient(closest-side, #EAF7F1 0%, rgba(234, 247, 241, .6) 45%, rgba(234, 247, 241, 0) 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+ .bg-blob i {
+  will-change: transform;
+  animation: fw-drift-1 48s ease-in-out infinite alternate;
+ }
+
+ .bg-blob--2 i {
+  animation-name: fw-drift-2;
+  animation-duration: 56s;
+ }
+
+ .bg-blob--3 i {
+  animation-name: fw-drift-3;
+  animation-duration: 42s;
+ }
+}
+
+@keyframes fw-drift-1 {
+ from { transform: translate3d(0, 0, 0) scale(1); }
+ to { transform: translate3d(-7vmax, 6vmax, 0) scale(1.08); }
+}
+
+@keyframes fw-drift-2 {
+ from { transform: translate3d(0, 0, 0) scale(1.05); }
+ to { transform: translate3d(8vmax, -5vmax, 0) scale(.95); }
+}
+
+@keyframes fw-drift-3 {
+ from { transform: translate3d(0, 0, 0); }
+ to { transform: translate3d(-9vmax, -4vmax, 0) scale(1.1); }
+}
+
 /* ---------- 6. Buttons & Links ---------- */
 
 a {
@@ -375,13 +468,14 @@ a {
  gap: .5rem;
  min-height: 3.25rem;
  padding: .8rem 1.5rem;
- border: 1.5px solid var(--ink);
+ border: 1px solid var(--signal-edge);
  border-radius: var(--pill);
- background: var(--ink);
- color: var(--paper);
+ background: var(--signal);
+ color: var(--on-signal);
+ box-shadow: var(--shadow-signal);
  font-family: var(--sans);
  font-size: 1.0625rem;
- font-weight: 650;
+ font-weight: 700;
  line-height: 1.2;
  text-align: center;
  text-decoration: none;
@@ -400,6 +494,20 @@ a {
 
 @media (hover: hover) and (pointer: fine) {
  .btn:hover {
+  background: var(--signal-hover);
+ }
+}
+
+/* Sekundär: Navy (nur, wo neben dem Koralle-Button ein zweiter Weg steht) */
+.btn--navy {
+ border-color: var(--ink);
+ background: var(--ink);
+ color: var(--paper);
+ box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+ .btn--navy:hover {
   background: var(--primary);
   border-color: var(--primary);
  }
@@ -419,6 +527,7 @@ a {
  border-color: var(--paper);
  background: var(--paper);
  color: var(--ink);
+ box-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -433,6 +542,7 @@ a {
  background: transparent;
  color: var(--ink);
  border-color: var(--rule-strong);
+ box-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -509,17 +619,55 @@ a {
 
 /* ---------- 7. Header & Navigation ---------- */
 
+/* Glas-Header: hebt sich vom Aqua-Grund ab. Beim Scrollen wird er sichtbar flacher
+ (nur transform: der Header rutscht 8 px nach oben, die Leiste 4 px zurück) und bekommt
+ Kante und Schatten. Die Glasfläche liegt auf ::before, damit backdrop-filter keinen
+ Bezugsrahmen für das fixierte Handy-Menü bildet. */
 .site-header {
  position: sticky;
  top: 0;
  z-index: 50;
- background: rgba(255, 255, 255, .96);
- border-bottom: 1px solid transparent;
- transition: border-color 200ms ease;
+ transition: transform 260ms var(--ease-out);
+}
+
+.site-header::before {
+ content: "";
+ position: absolute;
+ inset: 0;
+ z-index: -1;
+ background: rgba(255, 255, 255, .76);
+ -webkit-backdrop-filter: blur(14px) saturate(1.4);
+ backdrop-filter: blur(14px) saturate(1.4);
+ border-bottom: 1px solid rgba(14, 27, 44, .06);
+ box-shadow: 0 0 0 rgba(14, 27, 44, 0);
+ transition: box-shadow 260ms var(--ease-out), border-color 260ms ease, background-color 260ms ease;
 }
 
 .site-header.is-scrolled {
- border-bottom-color: var(--rule);
+ transform: translateY(-.5rem);
+}
+
+.site-header.is-scrolled::before {
+ background: rgba(255, 255, 255, .8);
+ border-bottom-color: rgba(14, 27, 44, .1);
+ box-shadow: 0 10px 30px -18px rgba(14, 27, 44, .35);
+}
+
+.header-bar {
+ transition: transform 260ms var(--ease-out);
+}
+
+.site-header.is-scrolled .header-bar {
+ transform: translateY(.25rem);
+}
+
+.brand-logo {
+ transform-origin: left center;
+ transition: transform 260ms var(--ease-out);
+}
+
+.site-header.is-scrolled .brand-logo {
+ transform: scale(.94);
 }
 
 .header-bar {
@@ -613,36 +761,28 @@ a {
   color: var(--ink);
  }
 
+ /* Zwei gleich dicke Linien als SVG (ganzzahlige Koordinaten, kein Subpixel) */
  .nav-toggle-icon {
-  position: relative;
-  width: 1.125rem;
-  height: .75rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  overflow: visible;
  }
 
- .nav-toggle-icon span {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  transition: transform 200ms var(--ease-out);
+ .nav-toggle-icon line {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 10px 10px;
+  transition: transform 220ms var(--ease-out);
  }
 
- .nav-toggle-icon span:first-child {
-  top: 0;
+ .nav-toggle[aria-expanded="true"] .nav-toggle-icon line:first-child {
+  transform: rotate(45deg) translateY(4px);
  }
 
- .nav-toggle-icon span:last-child {
-  bottom: 0;
- }
-
- .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:first-child {
-  transform: translateY(5px) rotate(45deg);
- }
-
- .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:last-child {
-  transform: translateY(-5px) rotate(-45deg);
+ .nav-toggle[aria-expanded="true"] .nav-toggle-icon line:last-child {
+  transform: rotate(-45deg) translateY(-4px);
  }
 
  /* Ohne JavaScript steht die Navigation unter dem Logo */
@@ -683,6 +823,11 @@ a {
   opacity: 0;
   transform: translateY(-.5rem);
   transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out), visibility 0s linear 150ms;
+ }
+
+ .site-header:has(.site-nav.is-open),
+ .site-header:has(.site-nav.is-open) .header-bar {
+  transform: none;
  }
 
  .js .site-nav.is-open {
@@ -740,8 +885,6 @@ a {
 .hero {
  position: relative;
  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(1rem, .5rem + 2vw, 2rem);
- background:
-  radial-gradient(60rem 30rem at 95% -10%, rgba(19, 163, 184, .10), transparent 60%);
 }
 
 .hero-grid {
@@ -2570,6 +2713,7 @@ img.founder-photo {
 /* ---------- 23. Druck ---------- */
 
 @media print {
+ .bg-aqua,
  .site-header,
  .action-bar,
  .demo-bar {

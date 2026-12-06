@@ -85,6 +85,48 @@
     });
   }
 
+  /* ---------- 2b. Aqua-Hintergrund: Parallaxe ----------
+     Die Flächen treiben per CSS. Hier gehen sie zusätzlich bis 24 px mit, beim
+     Scrollen (über die ganze Seite verteilt) und mit der Maus. Nur bei feinem
+     Zeiger und ohne Wunsch nach reduzierter Bewegung; ein Bild pro Frame. */
+  var blobs = [].slice.call(document.querySelectorAll(".bg-blob"));
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (blobs.length && finePointer.matches && !reduceMotion.matches) {
+    var depth = [1, -.7, .55];
+    var target = { x: 0, y: 0, s: 0 };
+    var now = { x: 0, y: 0, s: 0 };
+    var frame = 0;
+    var tick = function () {
+      frame = 0;
+      now.x += (target.x - now.x) * .08;
+      now.y += (target.y - now.y) * .08;
+      now.s += (target.s - now.s) * .12;
+      blobs.forEach(function (blob, i) {
+        var d = depth[i] || 1;
+        var x = now.x * 12 * d;
+        var y = (now.y * 8 + now.s * 16) * d;   // höchstens 24 px
+        blob.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
+      });
+      var moving = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) + Math.abs(target.s - now.s) > .002;
+      if (moving) frame = requestAnimationFrame(tick);
+    };
+    var kick = function () {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    var maxScroll = function () {
+      return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+    window.addEventListener("pointermove", function (e) {
+      target.x = (e.clientX / window.innerWidth) * 2 - 1;   // −1 … 1
+      target.y = (e.clientY / window.innerHeight) * 2 - 1;
+      kick();
+    }, { passive: true });
+    window.addEventListener("scroll", function () {
+      target.s = -(window.scrollY / maxScroll());           // 0 … −1
+      kick();
+    }, { passive: true });
+  }
+
   /* ---------- 3. Sticky-Leiste (Handy) ----------
      Steht erst, wenn der Hero (bzw. der Seitenkopf) aus dem Bild ist, und
      verschwindet, sobald Formular oder Footer unten ins Bild kommen. */

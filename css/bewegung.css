@@ -83,9 +83,10 @@
   }
 
   @media (min-width: 56rem) {
-   .pipeline-line path {
-    stroke-dasharray: 1;
-    animation: fw-draw linear both;
+   /* Aufdecken per clip-path statt Strichlänge (motion.md „Bekannte Fehler“):
+      rechter Rand wandert von Knoten 1 (12,5 %) zu Knoten 4 (87,5 %) */
+   .pipeline-line {
+    animation: fw-pipe linear both;
     animation-duration: 1ms;
     animation-timeline: --pipe;
     animation-range: cover 20% cover 45%;
@@ -127,9 +128,8 @@
 
  /* Fallback ohne animation-timeline: main.js setzt .is-visible einmal */
  @supports not (animation-timeline: view()) {
-  .js .pipeline .pipeline-line path {
-   stroke-dasharray: 1;
-   transition: stroke-dashoffset 1400ms var(--ease-in-out);
+  .js .pipeline .pipeline-line {
+   transition: clip-path 1400ms linear;
   }
 
   .js .pipeline .node::after {
@@ -146,8 +146,8 @@
   .js .pipeline .station:nth-child(3)::before { transition-delay: 930ms; }
   .js .pipeline .station:nth-child(4) .node::after { transition-delay: 1400ms; }
 
-  .js .pipeline:not(.is-visible) .pipeline-line path {
-   stroke-dashoffset: 1;
+  .js .pipeline:not(.is-visible) .pipeline-line {
+   clip-path: inset(-16px 87.5% -16px 0);
   }
 
   .js .pipeline:not(.is-visible) .node::after {
@@ -173,6 +173,11 @@
 
 @keyframes fw-reveal {
  from { opacity: 0; translate: 0 24px; }
+}
+
+@keyframes fw-pipe {
+ from { clip-path: inset(-16px 87.5% -16px 0); }
+ to { clip-path: inset(-16px 12.5% -16px 0); }
 }
 
 @keyframes fw-node {
