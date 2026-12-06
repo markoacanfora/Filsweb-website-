@@ -2542,9 +2542,13 @@ a {
 
 /* ---------- 17. Abschluss & Formular ---------- */
 
+/* C5: Abschluss als abgesetzte Karte, damit er nicht in den Footer übergeht */
 .section--end {
  padding-bottom: calc(var(--section) + 1rem);
- border-bottom: 1px solid var(--rule-navy);
+ margin: 0 clamp(.5rem, 2vw, 1.5rem) clamp(2.5rem, 6vw, 5rem);
+ border-radius: clamp(1.25rem, 2.5vw, 2rem);
+ box-shadow: 0 24px 60px -30px rgba(14, 27, 44, .55);
+ overflow: clip;
 }
 
 .end-grid {
