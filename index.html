@@ -49,7 +49,6 @@
     <ul class="nav-list">
      <li><a href="#leistungen">Leistungen</a></li>
      <li><a href="#demo">Beispielgespräch</a></li>
-     <li><a href="#check">Check</a></li>
      <li><a href="#ueber-uns">Über uns</a></li>
      <li><a href="#faq">Fragen</a></li>
     </ul>
@@ -114,14 +113,6 @@
       <a class="cta-link" href="#demo">Beispielgespräch ansehen</a>
      </div>
      <p class="cta-note">Kostenlos · 15&nbsp;Minuten · unverbindlich</p>
-     <div class="branch-pick" role="group" aria-labelledby="branch-pick-label">
-      <p class="branch-pick-label" id="branch-pick-label">Beispiel für Ihren Betrieb</p>
-      <button class="chip" type="button" data-pick="handwerk" aria-pressed="false">Handwerk</button>
-      <button class="chip" type="button" data-pick="werkstatt" aria-pressed="false">Kfz-Werkstatt</button>
-      <button class="chip" type="button" data-pick="salon" aria-pressed="false">Friseursalon</button>
-      <button class="chip" type="button" data-pick="restaurant" aria-pressed="false">Restaurant</button>
-      <button class="chip" type="button" data-pick="hausverwaltung" aria-pressed="false">Hausverwaltung</button>
-     </div>
     </div>
    </div>
 
@@ -204,7 +195,7 @@
       </li>
      </ol>
     </div>
-    <p class="section-close">Dafür gibt es drei Bausteine. Sie können mit einem anfangen und den Rest später dazunehmen.</p>
+    <p class="section-close">Dafür gibt es drei Bausteine. Den Rest können Sie später dazunehmen.</p>
    </div>
   </section>
 
@@ -212,7 +203,7 @@
    <div class="container">
     <div class="section-head">
      <p class="eyebrow">Leistungen</p>
-     <h2 id="leistungen-title">Gefunden werden, erreichbar bleiben oder beides.</h2>
+     <h2 id="leistungen-title">Fangen Sie mit dem Baustein an, der am meisten fehlt.</h2>
     </div>
     <div class="offers">
      <article class="offer" aria-labelledby="offer-sicht-title">
@@ -248,7 +239,6 @@
      </article>
     </div>
     <p class="offers-price">Was es kostet, hängt vom Umfang ab. Nach dem Check bekommen Sie einen Festpreis.</p>
-    <p class="section-close">Wie so ein Anruf abläuft, können Sie gleich mitlesen.</p>
    </div>
   </section>
 
@@ -436,7 +426,7 @@
      </div>
     </div>
 
-    <div class="demo-after">
+    <div class="demo-after" data-hide-bar>
      <a class="btn" href="#anfrage">Kostenlosen Check anfragen</a>
      <p class="section-close">Wie das für Ihren Betrieb aussähe, zeigen wir Ihnen im kostenlosen Check.</p>
     </div>
@@ -473,12 +463,9 @@
       <li>Lädt Ihre Website auf dem Handy schnell?</li>
       <li>Geht beim Testanruf jemand ran?</li>
      </ul>
-     <a class="btn" href="#anfrage">Kostenlosen Check anfragen</a>
+     <a class="btn" href="#anfrage" data-hide-bar>Kostenlosen Check anfragen</a>
      <p class="cta-note">Kostenlos · 15&nbsp;Minuten · unverbindlich. <a href="check.html">Ablauf im Detail</a></p>
     </aside>
-   </div>
-   <div class="container">
-    <p class="section-close">Den Check macht einer von uns beiden selbst.</p>
    </div>
   </section>
 
@@ -516,7 +503,6 @@
       <li>Jeder Assistent, den wir einrichten, sagt am Anfang, dass er eine KI ist.</li>
       <li>Aufgezeichnet wird nur, wenn der Anrufer zustimmt.</li>
       <li>Wir setzen auf Server in der EU und nennen Ihnen jeden Dienst vorab.</li>
-      <li>Sie erreichen uns direkt unter <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a>.</li>
      </ul>
     </div>
    </div>
@@ -530,19 +516,6 @@
      <p class="section-intro">Ihre Frage fehlt? Rufen Sie an: <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a></p>
     </div>
     <div class="faq-list">
-     <details class="faq">
-      <summary>Nervt KI am Telefon nicht?</summary>
-      <div class="faq-answer">
-       <p>Viele kennen nur Sprachmenüs mit „Drücken Sie die 1“. Unser Telefonassistent spricht in ganzen Sätzen, fragt nach und hält sich kurz. Er sagt gleich am Anfang, dass er eine KI ist. Wer lieber mit einem Menschen spricht, hinterlässt seine Nummer und bekommt einen Rückruf.</p>
-      </div>
-     </details>
-     <details class="faq">
-      <summary>Kann ich meine Telefonnummer behalten?</summary>
-      <div class="faq-answer">
-       <p>Ihre Kunden sollen weiter Ihre gewohnte Nummer wählen. Üblich ist dafür eine Rufumleitung, zum Beispiel wenn nach einigen Klingeltönen niemand abnimmt. Ob und wie das mit Ihrem Anschluss klappt, prüfen wir im Check.</p>
-       <p class="platzhalter">[[PLATZHALTER: Bestätigen, dass die Umleitung einer bestehenden Nummer getestet ist, und ggf. Anbieter nennen (I4)]]</p>
-      </div>
-     </details>
      <details class="faq">
       <summary>Was kostet das?</summary>
       <div class="faq-answer">
@@ -558,10 +531,41 @@
       </div>
      </details>
      <details class="faq">
+      <summary>Nervt KI am Telefon nicht?</summary>
+      <div class="faq-answer">
+       <p>Viele kennen nur Sprachmenüs mit „Drücken Sie die 1“. Unser Telefonassistent spricht in ganzen Sätzen, fragt nach und hält sich kurz. Er sagt gleich am Anfang, dass er eine KI ist. Wer lieber mit einem Menschen spricht, hinterlässt seine Nummer und bekommt einen Rückruf.</p>
+      </div>
+     </details>
+     <details class="faq">
+      <summary>Kann ich meine Telefonnummer behalten?</summary>
+      <div class="faq-answer">
+       <p>Ihre Kunden sollen weiter Ihre gewohnte Nummer wählen. Üblich ist dafür eine Rufumleitung, zum Beispiel wenn nach einigen Klingeltönen niemand abnimmt. Ob und wie das mit Ihrem Anschluss klappt, prüfen wir im Check.</p>
+       <p class="platzhalter">[[PLATZHALTER: Bestätigen, dass die Umleitung einer bestehenden Nummer getestet ist, und ggf. Anbieter nennen (I4)]]</p>
+      </div>
+     </details>
+     <details class="faq">
+      <summary>Sie sind ziemlich jung. Warum sollte ich Ihnen vertrauen?</summary>
+      <div class="faq-answer">
+       <p>Stimmt, wir sind jung und haben noch keine lange Referenzliste. Deshalb zeigen wir Ihnen alles, bevor Sie etwas bezahlen: im Check, am Beispiel und mit einem Testanruf. Sie sprechen immer direkt mit einem von uns beiden.</p>
+      </div>
+     </details>
+     <details class="faq">
       <summary>Wo landen die Daten?</summary>
       <div class="faq-answer">
        <p>Wir verarbeiten nur, was für die Aufgabe nötig ist. Wo die Daten liegen und wie lange, besprechen wir vor dem Start mit Ihnen. Gespräche werden nur mit Einwilligung aufgezeichnet.</p>
        <p class="platzhalter">[[PLATZHALTER: Anbieter der Telefon-Plattform, Serverstandort, Speicherdauer, Auftragsverarbeitungsvertrag (I6)]]</p>
+      </div>
+     </details>
+     <details class="faq">
+      <summary>Was macht der Assistent, wenn er etwas nicht weiß?</summary>
+      <div class="faq-answer">
+       <p>Er sagt das ehrlich, nimmt Name und Nummer auf und gibt das Anliegen an Sie weiter. Bei heiklen Fällen, Beschwerden oder Notfällen ist ohnehin ein Mensch die bessere Wahl. Dann sorgt die Notiz dafür, dass Sie schnell Bescheid wissen.</p>
+      </div>
+     </details>
+     <details class="faq">
+      <summary>Für welche Betriebe lohnt sich das?</summary>
+      <div class="faq-answer">
+       <p>Für Betriebe, die von Anfragen leben und bei denen das Telefon klingelt, während alle arbeiten. Ob es sich bei Ihnen lohnt, sehen Sie im Check. Wir zeigen Ihnen, wie man Sie heute findet und ob beim Testanruf jemand rangeht.</p>
       </div>
      </details>
      <details class="faq">
@@ -576,24 +580,6 @@
        <p>Ja. Filsweb sitzt in Süßen bei Stuttgart. Check, Abstimmung und Einrichtung laufen per Video, Telefon und E-Mail, deshalb arbeiten wir mit Betrieben in ganz Deutschland, Österreich und der Schweiz. Wo es passt, kommen wir auch vorbei.</p>
       </div>
      </details>
-     <details class="faq">
-      <summary>Für welche Betriebe lohnt sich das?</summary>
-      <div class="faq-answer">
-       <p>Für Betriebe, die von Anfragen leben und bei denen das Telefon klingelt, während alle arbeiten. Ob es sich bei Ihnen lohnt, sehen Sie im Check. Wir zeigen Ihnen, wie man Sie heute findet und ob beim Testanruf jemand rangeht.</p>
-      </div>
-     </details>
-     <details class="faq">
-      <summary>Was macht der Assistent, wenn er etwas nicht weiß?</summary>
-      <div class="faq-answer">
-       <p>Er sagt das ehrlich, nimmt Name und Nummer auf und gibt das Anliegen an Sie weiter. Bei heiklen Fällen, Beschwerden oder Notfällen ist ohnehin ein Mensch die bessere Wahl. Dann sorgt die Notiz dafür, dass Sie schnell Bescheid wissen.</p>
-      </div>
-     </details>
-     <details class="faq">
-      <summary>Sie sind ziemlich jung. Warum sollte ich Ihnen vertrauen?</summary>
-      <div class="faq-answer">
-       <p>Stimmt, wir sind jung und haben noch keine lange Referenzliste. Deshalb zeigen wir Ihnen alles, bevor Sie etwas bezahlen: im Check, am Beispiel und mit einem Testanruf. Sie sprechen immer direkt mit einem von uns beiden.</p>
-      </div>
-     </details>
     </div>
    </div>
   </section>
@@ -602,7 +588,7 @@
    <div class="container end-grid">
     <div class="end-copy">
      <p class="eyebrow">Kostenloser Check</p>
-     <h2 id="anfrage-title">Wie finden Kunden Ihren Betrieb heute?</h2>
+     <h2 id="anfrage-title">Findet man Sie, und geht jemand ran?</h2>
      <p class="section-intro">Das finden wir gemeinsam heraus. Schreiben Sie uns, wer Sie sind und wo Ihr Betrieb sitzt.</p>
      <p class="end-who">Es meldet sich Marko Acanfora oder Nick Ostwald, so schnell wie möglich.</p>
      <p class="cta-note">Kostenlos · 15&nbsp;Minuten · unverbindlich</p>

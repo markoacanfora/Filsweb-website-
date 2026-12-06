@@ -2618,7 +2618,7 @@ a {
  border-radius: var(--radius-lg);
  background: var(--paper);
  color: var(--ink);
- box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+ box-shadow: none;
 }
 
 .form-title {
@@ -2709,6 +2709,10 @@ a {
 }
 
 /* Fehler nicht nur über Farbe: Zeichen davor */
+.field-error[hidden] {
+ display: none;
+}
+
 .field-error {
  display: flex;
  gap: .4rem;
@@ -3055,10 +3059,6 @@ a {
   animation: fw-fade 400ms ease 620ms backwards;
  }
 
- .hero .branch-pick {
-  animation: fw-fade 400ms ease 760ms backwards;
- }
-
  .hero .chain-search {
   animation: fw-rise 460ms var(--ease-out) 380ms backwards;
  }
@@ -3302,62 +3302,6 @@ a {
  }
 }
 
-/* ---------- Branchenwahl im Hero (RUNDE_2 D3) ----------
-   Nur mit JS und erst ab Desktop: mobil übernehmen die Demo-Reiter,
-   damit der erste Bildschirm bei 390 × 700 vollständig bleibt. */
-.branch-pick {
- display: none;
-}
-
-@media (min-width: 64rem) {
- .js .branch-pick {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem .375rem;
-  margin-top: var(--s-4);
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--rule);
-  max-width: 40rem;
- }
-}
-
-.branch-pick-label {
- flex-basis: 100%;
- max-width: none;
- margin: 0 0 .25rem;
- font-size: var(--fs-sm);
- color: var(--ink-2);
-}
-
-.chip {
- display: inline-flex;
- align-items: center;
- min-height: 2.5rem;
- padding: .375rem .8125rem;
- border: 1px solid var(--rule-strong);
- border-radius: var(--pill);
- background: var(--paper);
- color: var(--ink);
- font: 600 .875rem/1.2 var(--display);
- cursor: pointer;
- transition: transform 160ms var(--ease-out);
-}
-
-.chip:hover {
- border-color: var(--primary);
-}
-
-.chip:active {
- transform: scale(.97);
-}
-
-.chip[aria-pressed="true"] {
- border-color: var(--primary);
- background: var(--primary-soft);
- color: var(--primary);
-}
-
 /* ---------- Rechner (RUNDE_2 D1) ---------- */
 .calc {
  display: grid;
@@ -3432,4 +3376,61 @@ a {
  margin: 0;
  font-size: var(--fs-sm);
  color: var(--ink-2);
+}
+
+/* ---------- Critique Runde 2 ---------- */
+/* Detektor: Koralle-Schein wirkt auf Navy wie ein Glühen */
+.section--navy .btn {
+ box-shadow: 0 1px 1px rgba(0, 0, 0, .25);
+}
+
+/* F4: ohne JS kein Formular, das an einen Platzhalter sendet */
+.no-js #kontakt-form {
+ display: none;
+}
+
+/* F14: Scroll-Leisten zeigen am Rand, dass es weitergeht */
+@media (max-width: 63.99rem) {
+ .scenes {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent);
+ }
+}
+
+.demo-tabs {
+ padding-right: 1.5rem;
+ -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+ mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+}
+
+/* F3: Nachricht zum Kopieren, falls sich kein E-Mail-Programm öffnet */
+.mail-fallback {
+ display: grid;
+ gap: .75rem;
+ margin-top: var(--s-2);
+ padding: var(--s-2);
+ border: 1px solid var(--rule-strong);
+ border-radius: var(--radius);
+ background: var(--band);
+ color: var(--ink);
+}
+
+.mail-fallback p {
+ margin: 0;
+ font-size: var(--fs-sm);
+}
+
+.mail-text {
+ margin: 0;
+ padding: .75rem;
+ border-radius: 8px;
+ background: var(--paper);
+ font: inherit;
+ font-size: var(--fs-sm);
+ white-space: pre-wrap;
+ overflow-wrap: anywhere;
+}
+
+.mail-copy {
+ justify-self: start;
 }

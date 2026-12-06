@@ -720,17 +720,54 @@
       });
     });
 
-    var buildMailto = function () {
+    var mailBody = function () {
       var data = new FormData(form);
       var lines = [];
       data.forEach(function (value, key) {
         if (key.charAt(0) === "_" || key === "Seite" || !value) return;
         lines.push(key + ": " + value);
       });
-      var subject = data.get("_subject") || "Anfrage über filsweb.de";
+      return lines.join("\n\n");
+    };
+
+    var buildMailto = function () {
+      var subject = new FormData(form).get("_subject") || "Anfrage über filsweb.de";
       return "mailto:" + FALLBACK_EMAIL +
         "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.join("\n\n"));
+        "&body=" + encodeURIComponent(mailBody());
+    };
+
+    // Öffnet sich kein E-Mail-Programm, geht die Anfrage trotzdem nicht verloren:
+    // fertige Nachricht zum Kopieren, Adresse und Telefonnummer daneben
+    var showFallback = function () {
+      var old = form.querySelector(".mail-fallback");
+      if (old) old.parentNode.removeChild(old);
+      var box = document.createElement("div");
+      box.className = "mail-fallback";
+      var hint = document.createElement("p");
+      hint.textContent = "Kein E-Mail-Programm aufgegangen? Kopieren Sie den Text und schicken Sie ihn an " + FALLBACK_EMAIL + ", oder rufen Sie an: " + PHONE + ".";
+      var text = document.createElement("pre");
+      text.className = "mail-text";
+      text.textContent = mailBody();
+      box.appendChild(hint);
+      box.appendChild(text);
+      if (navigator.clipboard && window.isSecureContext) {
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "btn btn--navy mail-copy";
+        copy.textContent = "Text kopieren";
+        copy.addEventListener("click", function () {
+          navigator.clipboard.writeText(mailBody()).then(function () {
+            copy.textContent = "Kopiert";
+          }, function () {
+            copy.textContent = "Bitte Text markieren und kopieren";
+          });
+        });
+        box.appendChild(copy);
+      }
+      var anchor = form.querySelector(".form-status");
+      if (anchor) anchor.insertAdjacentElement("afterend", box);
+      else form.appendChild(box);
     };
 
     form.addEventListener("submit", function (e) {
@@ -747,7 +784,8 @@
       // Formspree noch nicht eingerichtet → mailto-Fallback, ehrlich angesagt
       if (!formspreeReady) {
         window.location.href = buildMailto();
-        showStatus("Ihr E-Mail-Programm sollte sich jetzt mit der fertigen Nachricht öffnen. Schicken Sie sie dort ab. Falls sich nichts tut, schreiben Sie uns an " + FALLBACK_EMAIL + " oder rufen Sie an: " + PHONE + ".", false);
+        showStatus("Ihr E-Mail-Programm sollte sich jetzt mit der fertigen Nachricht öffnen. Erst wenn Sie sie dort abschicken, ist Ihre Anfrage bei uns.", false);
+        showFallback();
         return;
       }
 
