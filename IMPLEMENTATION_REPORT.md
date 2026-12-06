@@ -402,3 +402,27 @@ Bewusst offen:
 - F24 Tippziele: betroffen sind nur Links im Fließtext, die WCAG 2.5.8 ausnimmt.
 
 Ergebnis: html-validate 0, Playwright 57/57 (axe 0), alle LHCI-Läufe Perf. 0,99, LCP 1,80 s, TBT ≤ 59 ms, CLS 0, A11y/BP/SEO 100.
+
+## 11. Runde 2 (Branch `runde-2`, 06.12.2026)
+
+Grundlage: `RUNDE_2.md`. Skills neu eingespielt (filsweb-conversion-website, humanizer, offers, schema, seo-audit).
+
+| Commit | Inhalt |
+|---|---|
+| d327c9d | Block 1 (B1–B4, B14): Glas-Header, SVG-Menü-Icon, treibender Aqua-Hintergrund (Scroll und Maus), Koralle für alle primären CTAs, Pipeline-Linie trifft alle Knoten |
+| 633592a | Block 2 (B5–B13, B15): Hero neu, Beispiel wechselt die Branche, keine Region, Überleitungen im Fließtext, Scroll-Reveals, Monogramme statt Fotos |
+| 15cfecd | Block 3 (B16, C8): Texte der Startseite neu, Fließtext ohne FAQ 586 Wörter (vorher 704) |
+| 5a209ef | Block 4 (C1–C7): Überleitungen der Unterseiten, Titles ≤ 60 Zeichen ohne Süßen, Abschluss als Karte getrennt vom Footer |
+| 234f5b8 | Block 5 (D1, D3): Rechner „Was kostet ein verpasster Anruf?“ auf `ki-telefonassistent.html`, Branchenwahl |
+| b76611e, b1858a0, c057923 | Block 6: Critique-Korrekturen in drei Durchgängen |
+
+Abweichungen und Entscheidungen:
+- D3 Branchenwahl: zuerst als Chips im Hero gebaut; die Critique wertete drei Branchen-Leisten vor dem ersten Scrollen als Überladung. Jetzt sind die Demo-Reiter die eine Branchenwahl („vor der Demo“, wie in RUNDE_2 erlaubt); jede Auswahl setzt auch das Hero-Beispiel.
+- Mobil bleibt der Textlink „Beispielgespräch ansehen“ ausgeblendet, sonst fällt die Mikrozeile aus dem ersten Bildschirm (B9).
+- Formular: `action="mailto:…"` als Rückfall ohne geladenes JS, Formspree-Endpunkt in `data-endpoint` (README angepasst). Nach dem Absenden fertige Nachricht zum Kopieren.
+- Schema: `areaServed` der Service-Einträge auf DE/AT/CH; E-Mail im Schema bleibt Platzhalter (I1).
+- `review-animations` liegt in `.claude/skills/`, ist aber nicht per Skill-Aufruf freigegeben (`disable-model-invocation`); die Regeln wurden direkt aus der SKILL.md angewandt.
+
+Messwerte (Lighthouse CI, Mobil-Emulation, je 3 Läufe, alle 6 Seiten): Performance 99, Barrierefreiheit 100, Best Practices 100, SEO 100, LCP 1,80–1,95 s, CLS 0, TBT 0 ms. html-validate 0 Fehler, Playwright 57/57 (axe 0, Reduced Motion ohne laufende Animation).
+
+Impeccable-Critique Startseite: vorher 22/32 (8 Heuristiken, 7 und 10 n/a). Jetzt 31/40 über alle 10, auf derselben Basis 25/32. Verlauf dieser Runde: 23 → 24 → 25 von 32. Offen aus der Critique: Demo startet mit viel leerer Fläche (P1), Check-Erklärung und Formular liegen auseinander, Geschichte vor der Demo dreimal erzählt, Glas-Header über Navy, Telefonnummer im Desktop-Header.
