@@ -127,6 +127,187 @@
     }, { passive: true });
   }
 
+  /* ---------- 2c. Hero: Beispiel wechselt alle ~5 s die Branche ----------
+     Erfundene Betriebe („… Muster“), als Beispiel gekennzeichnet. Das erste
+     Beispiel steht im HTML. Auf dem Handy zeigt eine Karte nacheinander Suche,
+     Anruf und Notiz (data-step 0–2). Hält an bei Hover, Fokus, verstecktem Tab
+     und auf Knopfdruck; bei reduzierter Bewegung kein Wechsel, nur „Nächstes“. */
+  var EXAMPLES = [
+    { branche: "Sanitärbetrieb", q: "heizung notdienst in der nähe", n: "Sanitär Muster", m: "Sanitär und Heizung · bis 17 Uhr", t: "7:12", g: "Guten Morgen, hier spricht der KI-Assistent von Sanitär Muster.", name: "Jonas Weber", a: "Heizung ausgefallen", r: "bis mittags", c: "dringend" },
+    { branche: "Friseursalon", q: "friseur termin samstag", n: "Salon Muster", m: "Friseursalon · bis 19 Uhr", t: "14:31", g: "Hallo, hier spricht der KI-Assistent vom Salon Muster.", name: "Murat Yilmaz", a: "Haarschnitt am Samstag", r: "nach 17 Uhr", c: "Terminwunsch" },
+    { branche: "Kfz-Werkstatt", q: "werkstatt inspektion in der nähe", n: "Autowerkstatt Muster", m: "Kfz-Werkstatt · bis 18 Uhr", t: "7:42", g: "Guten Morgen, hier spricht der KI-Assistent der Autowerkstatt Muster.", name: "Lena Brandt", a: "Inspektion und Bremsen", r: "in der Mittagspause", c: "Terminwunsch" },
+    { branche: "Restaurant", q: "restaurant tisch für 6 personen", n: "Restaurant Muster", m: "Restaurant · Küche ab 17 Uhr", t: "11:05", g: "Guten Tag, hier spricht der KI-Assistent vom Restaurant Muster.", name: "Familie Novak", a: "Tisch für 6, Freitag", r: "zur Bestätigung", c: "Reservierungswunsch" },
+    { branche: "Hausverwaltung", q: "hausverwaltung wasserschaden", n: "Hausverwaltung Muster", m: "Hausverwaltung · bis 16 Uhr", t: "18:20", g: "Guten Abend, hier spricht der KI-Assistent der Hausverwaltung Muster.", name: "Sabine Roth", a: "Wasserschaden im Bad", r: "heute Abend", c: "dringend" },
+    { branche: "Fahrschule", q: "fahrschule anmelden klasse b", n: "Fahrschule Muster", m: "Fahrschule · Büro bis 18 Uhr", t: "16:48", g: "Hallo, hier spricht der KI-Assistent der Fahrschule Muster.", name: "Mia Schuster", a: "Anmeldung Klasse B", r: "nach der Schule", c: "Neuanmeldung" },
+    { branche: "Immobilienbüro", q: "makler wohnung besichtigung", n: "Immobilien Muster", m: "Immobilienbüro · bis 18 Uhr", t: "12:20", g: "Guten Tag, hier spricht der KI-Assistent von Immobilien Muster.", name: "Daniel Hofer", a: "Besichtigung 3 Zimmer", r: "ab 17 Uhr", c: "Besichtigungswunsch" },
+    { branche: "Reinigungsfirma", q: "büroreinigung angebot", n: "Reinigung Muster", m: "Gebäudereinigung · bis 17 Uhr", t: "9:35", g: "Guten Morgen, hier spricht der KI-Assistent von Reinigung Muster.", name: "Petra Lang", a: "Angebot Büroreinigung", r: "morgen früh", c: "Angebot gewünscht" },
+    { branche: "Pension", q: "pension zimmer frei", n: "Pension Muster", m: "Pension · Rezeption bis 20 Uhr", t: "21:10", g: "Guten Abend, hier spricht der KI-Assistent der Pension Muster.", name: "Thomas Berger", a: "Doppelzimmer, 2 Nächte", r: "morgen Vormittag", c: "Buchungsanfrage" },
+    { branche: "Gutachterbüro", q: "kfz gutachter nach unfall", n: "Gutachterbüro Muster", m: "Kfz-Sachverständiger · bis 18 Uhr", t: "10:15", g: "Guten Tag, hier spricht der KI-Assistent vom Gutachterbüro Muster.", name: "Anna Keller", a: "Gutachten nach Unfall", r: "heute noch", c: "Besichtigung vor Ort" }
+  ];
+
+  var chain = document.querySelector("[data-chain]");
+  var heroChain = null;
+  if (chain) {
+    heroChain = (function () {
+      var hero = chain.closest(".hero");
+      var stage = chain.querySelector(".chain-stage");
+      var pauseBtn = chain.querySelector(".chain-pause");
+      var nextBtn = chain.querySelector(".chain-next");
+      var slots = {};
+      [].slice.call(chain.querySelectorAll("[data-k]")).forEach(function (el) {
+        (slots[el.getAttribute("data-k")] = slots[el.getAttribute("data-k")] || []).push(el);
+      });
+      var mobile = window.matchMedia("(max-width: 39.99rem)");
+      var index = 0;
+      var userPaused = false;
+      var hovered = false;
+      var focused = false;
+      var timers = [];   // Schritte innerhalb eines Beispiels
+      var rotation = 0;  // nächster Branchenwechsel
+      var SWAP_MS = 5200;
+      var OUT_MS = 260;
+
+      var clearTimers = function () {
+        timers.forEach(clearTimeout);
+        timers = [];
+      };
+      var later = function (fn, ms) {
+        timers.push(setTimeout(fn, ms));
+      };
+      var halted = function () {
+        return userPaused || hovered || focused || document.hidden || reduceMotion.matches;
+      };
+      var fillIn = function (ex) {
+        Object.keys(slots).forEach(function (key) {
+          if (ex[key] === undefined) return;
+          slots[key].forEach(function (el) { el.textContent = ex[key]; });
+        });
+      };
+      // Handy: Suche → Anruf → Notiz innerhalb eines Beispiels
+      var runSteps = function () {
+        if (reduceMotion.matches) {
+          stage.setAttribute("data-step", "2");
+          return;
+        }
+        stage.setAttribute("data-step", "0");
+        later(function () { stage.setAttribute("data-step", "1"); }, 1500);
+        later(function () { stage.setAttribute("data-step", "2"); }, 3100);
+      };
+      var show = function (i) {
+        clearTimers();
+        index = (i + EXAMPLES.length) % EXAMPLES.length;
+        chain.classList.add("is-out");
+        if (mobile.matches) stage.setAttribute("data-step", "-1");
+        later(function () {
+          fillIn(EXAMPLES[index]);
+          chain.classList.remove("is-new");
+          void chain.offsetWidth; // Animationen der neuen Branche neu starten
+          chain.classList.add("is-new");
+          chain.classList.remove("is-out");
+          if (mobile.matches) runSteps();
+        }, reduceMotion.matches ? 0 : (mobile.matches ? 440 : OUT_MS));
+      };
+      var schedule = function (first) {
+        clearTimeout(rotation);
+        if (halted()) return;
+        rotation = setTimeout(function () {
+          show(index + 1);
+          schedule();
+        }, first || SWAP_MS);
+      };
+      var sync = function () {
+        if (pauseBtn) {
+          pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+          pauseBtn.setAttribute("aria-label", userPaused ? "Wechselnde Beispiele weiterlaufen lassen" : "Wechselnde Beispiele anhalten");
+        }
+        if (hero) hero.classList.toggle("is-paused", userPaused);
+      };
+
+      var start = function () {
+        chain.classList.add("is-cycling");
+        stage.setAttribute("data-step", "2");
+        if (reduceMotion.matches && pauseBtn) pauseBtn.hidden = true;
+        schedule(2400); // das erste Beispiel steht schon seit dem Laden
+      };
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener("click", function () {
+          userPaused = !userPaused;
+          sync();
+          schedule();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          show(index + 1);
+          schedule();
+        });
+      }
+      chain.addEventListener("mouseenter", function () { hovered = true; schedule(); });
+      chain.addEventListener("mouseleave", function () { hovered = false; schedule(); });
+      chain.addEventListener("focusin", function () { focused = true; schedule(); });
+      chain.addEventListener("focusout", function () { focused = false; schedule(); });
+      document.addEventListener("visibilitychange", function () { schedule(); });
+
+      // Erst übernehmen, wenn der Auftritt beim Laden (Handy: bis zur Notiz) durch ist
+      setTimeout(start, Math.max(0, 4600 - (window.performance ? performance.now() : 0)));
+
+      return {
+        // Für die Branchenwahl (D3): bestimmtes Beispiel zeigen und anhalten
+        showBranche: function (name) {
+          for (var i = 0; i < EXAMPLES.length; i++) {
+            if (EXAMPLES[i].branche === name) {
+              userPaused = true;
+              sync();
+              schedule();
+              show(i);
+              return;
+            }
+          }
+        }
+      };
+    })();
+  }
+
+  /* ---------- 2d. Sektionen gleiten beim ersten Sichtkontakt herein ----------
+     Überschrift, Text und Karten gestaffelt (70 ms), einmalig. Was beim Laden
+     schon im Bild ist, bleibt stehen. Danach werden die Klassen entfernt, damit
+     die eigenen Übergänge der Karten (Hover) wieder gelten. CSS: bewegung.css. */
+  var REVEAL = [
+    ".section-head > *", ".scenes > li", ".stations > li", ".offers > *", ".offers-price",
+    ".demo", ".demo-after", ".steps > li", ".checklist", ".founders > *", ".principles",
+    ".faq-side > *", ".faq-list", ".end-copy > *", ".form-card", ".section-close",
+    ".section-grid > *", ".parts > *", ".split > *", ".calc"
+  ].join(",");
+  if (hasIO && !reduceMotion.matches) {
+    var revealSpy = new IntersectionObserver(function (entries) {
+      var k = 0; // Versatz innerhalb dessen, was gemeinsam ins Bild kommt
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var delay = Math.min(k, 6) * 70;
+        k += 1;
+        revealSpy.unobserve(el);
+        el.style.transitionDelay = delay + "ms";
+        el.classList.add("is-in");
+        setTimeout(function () {
+          el.classList.remove("reveal", "is-in");
+          el.style.transitionDelay = "";
+        }, 700 + delay);
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    var viewH = window.innerHeight;
+    document.querySelectorAll("main > section:not(.hero):not(.page-hero)").forEach(function (section) {
+      [].slice.call(section.querySelectorAll(REVEAL)).forEach(function (el) {
+        if (el.parentElement.closest(".reveal")) return; // nicht verschachtelt
+        if (el.getBoundingClientRect().top < viewH) return; // schon sichtbar: stehen lassen
+        el.classList.add("reveal");
+        revealSpy.observe(el);
+      });
+    });
+    document.documentElement.classList.add("reveal-ready");
+  }
+
   /* ---------- 3. Sticky-Leiste (Handy) ----------
      Steht erst, wenn der Hero (bzw. der Seitenkopf) aus dem Bild ist, und
      verschwindet, sobald Formular oder Footer unten ins Bild kommen. */
@@ -199,7 +380,7 @@
     var state = "idle"; // idle | ringing | playing | paused | done | static
     var announce = false;
     var resumeOnShow = false;
-    var labels = { idle: "Gespräch starten", ringing: "Pause", playing: "Pause", paused: "Weiter", done: "Nochmal abspielen", "static": "Gespräch starten" };
+    var labels = { idle: "Gespräch abspielen", ringing: "Pause", playing: "Pause", paused: "Weiter", done: "Nochmal abspielen", "static": "Gespräch abspielen" };
     var RING_MS = 1100;
 
     var talk = document.createElement("span");

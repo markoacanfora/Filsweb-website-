@@ -15,6 +15,15 @@ for (const p of PAGES) {
       await page.setViewportSize({ width: w, height: 900 });
       await page.goto(BASE + p);
       await page.waitForTimeout(1500);
+      // Einmal durchscrollen, damit die Scroll-Reveals (main.js) alles einblenden
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
+          window.scrollTo(0, y);
+          await new Promise(r => setTimeout(r, 60));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForTimeout(1200);
       await page.screenshot({ path: `qa/shots/${name}-${w}.png`, fullPage: true });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       expect(overflow, 'kein horizontales Scrollen').toBe(false);

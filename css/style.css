@@ -322,6 +322,19 @@ q {
  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 3v6a12 12 0 0 0 12 12h3' fill='none' stroke='%237FD3E3' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='21' r='3.2' fill='%2313A3B8'/%3E%3C/svg%3E");
 }
 
+/* Letzter Absatz einer Sektion: führt in die nächste, ohne eigene Zeile mit Doppelpunkt (RUNDE_2 B12) */
+.section-close {
+ margin-top: var(--s-4);
+ font-size: var(--fs-md);
+ line-height: 1.55;
+ color: var(--ink-2);
+ max-width: 52ch;
+}
+
+.section--navy .section-close {
+ color: var(--on-navy-2);
+}
+
 /* ---------- 5. Layout ---------- */
 
 .container {
@@ -880,36 +893,83 @@ a {
  display: none;
 }
 
-/* ---------- 8. Hero & Kette ---------- */
+/* ---------- 8. Hero & Kette ----------
+ Hero-Regeln (SKILL.md): H1, Subline, Koralle-CTA, Mikrozeile UND Visual im ersten Bildschirm,
+ auch bei 390×700. Mobil: H1 → kompakte Karte → Subline/CTA. Desktop: Text links, Kette rechts. */
 
 .hero {
  position: relative;
- padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(1rem, .5rem + 2vw, 2rem);
+ padding-block: clamp(1rem, .25rem + 3vw, 4rem) 0;
 }
 
 .hero-grid {
  display: grid;
- gap: var(--s-5) var(--col-gap);
+ grid-template-areas: "title" "visual" "copy";
+ gap: 1rem var(--col-gap);
  align-items: center;
 }
 
-@media (min-width: 64rem) {
- .hero-grid {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
- }
+.hero-title {
+ grid-area: title;
+ font-size: clamp(2.125rem, 1.3rem + 3.6vw, 4.25rem);
+ max-width: 15ch;
 }
 
-.hero h1 {
- max-width: 17ch;
+.hero .chain {
+ grid-area: visual;
+}
+
+.hero-copy {
+ grid-area: copy;
 }
 
 .hero .lede {
- margin-top: var(--s-3);
+ max-width: 34ch;
+}
+
+.hero .cta-row {
+ margin-top: 1.25rem;
+ gap: .75rem var(--s-4);
+}
+
+.hero .cta-note {
+ margin-top: .625rem;
+}
+
+@media (min-width: 64rem) {
+ .hero {
+  padding-top: clamp(2.5rem, 1rem + 3vw, 4.5rem);
+ }
+
+ .hero-grid {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: auto auto;
+  grid-template-areas: "title visual" "copy visual";
+  row-gap: 1.5rem;
+ }
+
+ .hero-title {
+  align-self: end;
+ }
+
+ .hero-copy {
+  align-self: start;
+ }
+
+ .hero .lede {
+  font-size: 1.375rem;
+ }
+}
+
+/* H1 Wort für Wort: nur transform, die Schrift ist ab dem ersten Bild lesbar (LCP) */
+.hero-title .w {
+ display: inline-block;
 }
 
 /* Die Kette: Suchtreffer → Anruf → Notiz, als gestaffelte Karten */
 .chain {
  position: relative;
+ margin: 0;
 }
 
 .chain-stage {
@@ -927,22 +987,236 @@ a {
  box-shadow: var(--shadow-card);
 }
 
-.chain-arc {
- position: absolute;
- inset: 0;
- z-index: 0;
- width: 100%;
- height: 100%;
- overflow: visible;
+/* Kopfzeile über den Karten: Etikett „Beispiel“, Betrieb, Anhalten/Weiter */
+.chain-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: .5rem;
+ min-height: 2.75rem;
+ margin-bottom: .25rem;
 }
 
-.chain-arc path {
- fill: none;
- stroke: var(--accent);
- stroke-width: 2;
- stroke-dasharray: .012 .014;
- vector-effect: non-scaling-stroke;
- opacity: .7;
+.chain-label {
+ display: flex;
+ align-items: center;
+ gap: .5rem;
+ min-width: 0;
+ font-family: var(--display);
+ font-size: var(--fs-sm);
+ font-weight: 650;
+ letter-spacing: -.01em;
+ color: var(--ink);
+}
+
+.chain-label [data-k="branche"] {
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+
+.tag {
+ flex: none;
+ display: inline-block;
+ padding: .125rem .5rem;
+ border-radius: var(--pill);
+ background: var(--primary-soft);
+ color: var(--primary);
+ font-family: var(--sans);
+ font-size: .8125rem;
+ font-weight: 700;
+ letter-spacing: .01em;
+ line-height: 1.5;
+}
+
+.section--navy .tag {
+ background: rgba(127, 211, 227, .14);
+ color: var(--accent-on-navy);
+}
+
+.chain-controls {
+ display: none;
+ gap: .25rem;
+}
+
+.js .chain-controls {
+ display: flex;
+}
+
+.icon-button {
+ display: inline-grid;
+ place-items: center;
+ width: 2.75rem;
+ height: 2.75rem;
+ border: 1px solid var(--rule-strong);
+ border-radius: 50%;
+ background: rgba(255, 255, 255, .7);
+ color: var(--ink);
+ transition: transform 160ms var(--ease-out), border-color 200ms ease;
+}
+
+.icon-button:active {
+ transform: scale(.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+ .icon-button:hover {
+  border-color: var(--ink);
+ }
+}
+
+.icon-button svg {
+ width: 1rem;
+ height: 1rem;
+ fill: currentColor;
+}
+
+.chain-pause .icon-play,
+.chain-pause[aria-pressed="true"] .icon-pause {
+ display: none;
+}
+
+.chain-pause[aria-pressed="true"] .icon-play {
+ display: block;
+}
+
+/* Wechsel der Branche (main.js): kurz ausblenden, Text tauschen, gestaffelt einblenden */
+.hero .chain-card {
+ transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s;
+}
+
+.hero .chain.is-out .chain-card {
+ opacity: 0;
+ transform: translateY(6px);
+}
+
+.hero .chain:not(.is-out) .chain-call { transition-delay: 70ms; }
+.hero .chain:not(.is-out) .chain-note { transition-delay: 140ms; }
+
+.hero .chain-label [data-k="branche"] {
+ transition: opacity 200ms ease;
+}
+
+.hero .chain.is-out .chain-label [data-k="branche"] {
+ opacity: 0;
+}
+
+/* Angedeutete weitere Treffer (nur Handy, dort ist die Karte so hoch wie die Notiz) */
+.hit-more {
+ display: none;
+ gap: .5rem;
+ margin-top: 1rem;
+ padding-top: .875rem;
+ border-top: 1px solid var(--rule);
+}
+
+.hit-more i {
+ display: block;
+ height: .625rem;
+ border-radius: var(--pill);
+ background: var(--rule);
+}
+
+.hit-more i:nth-child(1) { width: 55%; }
+.hit-more i:nth-child(2) { width: 80%; opacity: .7; }
+
+/* Handy: der Textlink zur Demo weicht, damit die Mikrozeile im ersten Bildschirm steht */
+@media (max-width: 39.99rem) {
+ .hero .cta-link {
+  display: none;
+ }
+}
+
+/* Einzeilige Felder: wechselnde Texte verschieben nichts (CLS 0) */
+.hero .hit-title,
+.hero .hit-meta,
+.hero .note-fields dd,
+.hero .search-field span {
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+
+.hero .call-quote q {
+ display: -webkit-box;
+ min-height: calc(2 * 1.45em);
+ -webkit-line-clamp: 2;
+ -webkit-box-orient: vertical;
+ overflow: hidden;
+}
+
+/* Handy: eine Karte, die Suche → Anruf → Notiz durchläuft (alle drei im selben Feld) */
+@media (max-width: 39.99rem) {
+ .js .hero .chain-stage {
+  grid-template-areas: "card";
+ }
+
+ .js .hero .chain-card {
+  grid-area: card;
+ }
+
+ .js .hero .chain-search,
+ .js .hero .chain-call {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+ }
+
+ .js .hero .chain-card .wave {
+  margin-top: .5rem;
+ }
+
+ /* Weitere Treffer als graue Zeilen: die Suchkarte wirkt wie eine Trefferliste */
+ .js .hero .hit-more {
+  display: grid;
+ }
+
+ .js .hero .chain-card .wave svg {
+  height: 2rem;
+ }
+
+ .js .hero .note-head {
+  padding-bottom: .5rem;
+ }
+
+ .js .hero .note-fields > div {
+  padding-block: .4rem;
+ }
+
+ /* Wechsel per clip-path statt Deckkraft: Text ist nie halbtransparent (Kontrast).
+  Kommende Karten wischen von rechts herein, vergangene nach links hinaus. */
+ .js .hero .chain-stage[data-step] .chain-card {
+  visibility: hidden;
+  clip-path: inset(-24px -24px -24px 100%);
+  transition: clip-path 420ms var(--ease-out), visibility 0s linear 420ms;
+ }
+
+ .js .hero .chain-stage[data-step="1"] .chain-search,
+ .js .hero .chain-stage[data-step="2"] .chain-search,
+ .js .hero .chain-stage[data-step="2"] .chain-call,
+ .js .hero .chain-stage[data-step="-1"] .chain-card {
+  clip-path: inset(-24px 100% -24px -24px);
+ }
+
+ .js .hero .chain-stage[data-step="0"] .chain-search,
+ .js .hero .chain-stage[data-step="1"] .chain-call,
+ .js .hero .chain-stage[data-step="2"] .chain-note {
+  visibility: visible;
+  clip-path: inset(-24px);
+  transition: clip-path 420ms var(--ease-out), visibility 0s;
+ }
+
+ /* Vor main.js (und ohne Bewegung): Endzustand = die Notiz */
+ .js .hero .chain-stage:not([data-step]) .chain-search,
+ .js .hero .chain-stage:not([data-step]) .chain-call {
+  visibility: hidden;
+ }
+
+ /* Handy: das Ausblenden beim Branchenwechsel übernimmt data-step="-1" */
+ .js .hero .chain.is-out .chain-card {
+  opacity: 1;
+  transform: none;
+ }
 }
 
 @media (min-width: 40rem) {
@@ -951,17 +1225,153 @@ a {
   gap: 1rem;
  }
 
- .chain-search {
-  grid-column: 1 / span 8;
+ .hero .chain-search {
+  grid-column: 1 / span 9;
+  grid-row: 1;
  }
 
- .chain-call {
-  grid-column: 3 / span 9;
+ .hero .chain-call {
+  grid-column: 3 / span 10;
+  grid-row: 2;
+  z-index: 2;
+  margin-top: -1.75rem;
  }
 
- .chain-note {
-  grid-column: 5 / -1;
+ .hero .chain-note {
+  grid-column: 4 / -1;
+  grid-row: 3;
+  z-index: 3;
+  margin-top: -1.75rem;
+  margin-left: 0;
  }
+}
+
+@media (min-width: 64rem) {
+ .hero .chain-search {
+  grid-column: 1 / span 10;
+ }
+
+ .hero .chain-call {
+  grid-column: 2 / -1;
+ }
+}
+
+/* Band mit Beispielen: langsame Laufschrift, hält bei Hover und Fokus an, aus bei reduzierter Bewegung */
+.band {
+ margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+ padding-block: 1rem;
+ border-block: 1px solid var(--rule);
+ background: rgba(255, 255, 255, .55);
+}
+
+.band-inner {
+ display: flex;
+ align-items: center;
+ gap: 1.25rem;
+}
+
+.band-label {
+ flex: none;
+ font-family: var(--display);
+ font-size: var(--fs-sm);
+ font-weight: 700;
+ letter-spacing: -.01em;
+ color: var(--primary);
+}
+
+.band-viewport {
+ position: relative;
+ flex: 1;
+ min-width: 0;
+ overflow: hidden;
+ -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+ mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+
+.band-track {
+ display: flex;
+ width: max-content;
+}
+
+.band-list {
+ display: flex;
+ flex: none;
+ gap: 2rem;
+ padding-right: 2rem;
+}
+
+.band-list li {
+ display: flex;
+ align-items: center;
+ gap: .5rem;
+ white-space: nowrap;
+ font-size: var(--fs-sm);
+ color: var(--ink-2);
+}
+
+.band-list b {
+ font-family: var(--display);
+ font-weight: 700;
+ color: var(--ink);
+}
+
+.band-list li::before {
+ content: "";
+ width: .5rem;
+ height: .5rem;
+ border-radius: 50%;
+ background: var(--accent);
+ opacity: .8;
+}
+
+@media (max-width: 47.99rem) {
+ .band-inner {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .5rem;
+ }
+
+ .band-viewport {
+  width: 100%;
+ }
+}
+
+/* Ohne Bewegung: das zweite (doppelte) Band fällt weg, die Liste bricht um */
+.band-list[aria-hidden="true"] {
+ display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .band-viewport {
+  -webkit-mask-image: none;
+  mask-image: none;
+ }
+
+ .band-track,
+ .band-list {
+  flex-wrap: wrap;
+  width: auto;
+ }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+ .band-list[aria-hidden="true"] {
+  display: flex;
+ }
+
+ .band-track {
+  animation: fw-marquee 60s linear infinite;
+ }
+
+ .band:hover .band-track,
+ .band:focus-within .band-track,
+ .hero.is-paused .band-track {
+  animation-play-state: paused;
+ }
+}
+
+@keyframes fw-marquee {
+ to { transform: translateX(-50%); }
 }
 
 .chain figcaption {
@@ -1220,23 +1630,44 @@ a {
  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 16V11A8 8 0 0 1 10 3h1.5' fill='none' stroke='%230B5D73' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='3.5' r='2.4' fill='none' stroke='%2313A3B8' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
-/* ---------- 10. Alltag ---------- */
+/* ---------- 10. Alltag ----------
+ Sechs Szenen aus verschiedenen Betrieben. Handy: Wischstreifen (spart Höhe, die nächste Karte
+ schaut hervor), ab Tablet ein Raster. */
 
 .scenes {
  display: grid;
- gap: 1rem;
- margin-top: var(--s-5);
+ grid-auto-flow: column;
+ grid-auto-columns: minmax(16rem, 80%);
+ gap: .875rem;
+ margin-top: var(--s-4);
+ margin-inline: calc(-1 * var(--gutter));
+ padding: .25rem var(--gutter) 1rem;
+ overflow-x: auto;
+ overscroll-behavior-x: contain;
+ scroll-snap-type: x mandatory;
+ scroll-padding-inline: var(--gutter);
+ scrollbar-width: thin;
+}
+
+.scenes > li {
+ scroll-snap-align: start;
 }
 
 @media (min-width: 40rem) {
  .scenes {
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-inline: 0;
+  padding: 0;
+  overflow: visible;
  }
 }
 
 @media (min-width: 64rem) {
  .scenes {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
  }
 }
 
@@ -1272,14 +1703,6 @@ a {
 
 .scene p:last-child {
  line-height: 1.55;
-}
-
-.scenes-after {
- margin-top: var(--s-4);
- font-size: var(--fs-md);
- line-height: 1.55;
- color: var(--ink-2);
- max-width: 56ch;
 }
 
 /* ---------- 11. Pipeline ---------- */
@@ -1604,6 +2027,10 @@ a {
 }
 
 .demo-label {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: .5rem;
  font-size: var(--fs-sm);
  color: var(--on-navy-2);
 }
@@ -1625,7 +2052,13 @@ a {
  display: flex;
  gap: .25rem;
  max-width: 100%;
+ overflow-x: auto;
+ scrollbar-width: none;
  border-bottom: 1px solid var(--rule-navy);
+}
+
+.demo-tabs::-webkit-scrollbar {
+ display: none;
 }
 
 .demo-tab {
@@ -1919,37 +2352,52 @@ a {
 
 .founder {
  display: grid;
- grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+ grid-template-columns: 5.5rem minmax(0, 1fr);
  gap: var(--s-3);
  align-items: start;
+ padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+ border: 1px solid var(--rule);
+ border-radius: var(--radius-lg);
+ background: var(--paper);
+}
+
+/* Monogramm im Logo-Verlauf mit Bogen-Knoten (keine Fotos, Entscheidung 06.12.2026) */
+.monogram {
+ width: 5.5rem;
+ height: 5.5rem;
+}
+
+.monogram text {
+ font-family: var(--display);
+ font-size: 30px;
+ font-weight: 760;
+ letter-spacing: -.02em;
+ fill: #FFFFFF;
+}
+
+.founder-contact {
+ margin-top: .75rem;
+ font-weight: 650;
+}
+
+.founder-contact a {
+ display: inline-block;
+ padding-block: .25rem;
+ color: var(--ink);
+ text-decoration-color: var(--accent);
+ text-underline-offset: .2em;
 }
 
 @media (max-width: 26rem) {
  .founder {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--s-2);
  }
 
- .founder-photo {
-  max-width: 14rem;
+ .monogram {
+  width: 4rem;
+  height: 4rem;
  }
-}
-
-/* Foto-Platzhalter im Seitenverhältnis des späteren Fotos (4:5), damit nichts springt */
-.founder-photo {
- display: grid;
- place-items: center;
- aspect-ratio: 4 / 5;
- padding: 1rem;
- border: 1.5px dashed var(--todo-border);
- border-radius: var(--radius-lg);
- background: var(--todo-bg);
- text-align: center;
-}
-
-img.founder-photo {
- padding: 0;
- border: 0;
- object-fit: cover;
 }
 
 .founder h3 {
@@ -2570,60 +3018,117 @@ img.founder-photo {
   animation: fw-glow 250ms var(--ease-out) 650ms both;
  }
 
- /* 2 Hero-Kette: einmal beim ersten Sichtkontakt (Inline-Skript nach der Kette).
-  Ohne JavaScript fehlt .is-armed, dann steht der Endzustand da. */
- .chain.is-armed:not(.is-playing) .chain-card,
- .chain.is-armed:not(.is-playing) .chain-arc {
-  opacity: 0;
+ /* 2 Auftritt beim Laden (≤ 1,2 s, nur fill-mode backwards: danach gelten wieder die
+  normalen Regeln, z. B. die Scroll-Verschiebung des Headers). Header → H1 Wort für Wort →
+  Subline → CTA → Karten. Die H1 bewegt sich nur (transform), sie ist nie unsichtbar. */
+ .header-bar {
+  animation: fw-drop 420ms var(--ease-out) backwards;
  }
 
- .chain.is-armed .box path {
+ .hero-title .w {
+  animation: fw-word 620ms var(--ease-out) backwards;
+  animation-delay: 80ms;
+ }
+
+ .hero-title .w:nth-child(2) { animation-delay: 140ms; }
+ .hero-title .w:nth-child(3) { animation-delay: 200ms; }
+ .hero-title .w:nth-child(4) { animation-delay: 260ms; }
+ .hero-title .w:nth-child(5) { animation-delay: 320ms; }
+ .hero-title .w:nth-child(6) { animation-delay: 380ms; }
+ .hero-title .w:nth-child(7) { animation-delay: 440ms; }
+
+ /* Subline nur gleiten lassen, nie ausblenden: sie ist mobil oft das LCP-Element */
+ .hero .lede {
+  animation: fw-slide 520ms var(--ease-out) 200ms backwards;
+ }
+
+ .hero .cta-row {
+  animation: fw-rise 480ms var(--ease-out) 520ms backwards;
+ }
+
+ .hero .cta-note,
+ .hero .chain-top {
+  animation: fw-fade 400ms ease 620ms backwards;
+ }
+
+ .hero .chain-search {
+  animation: fw-rise 460ms var(--ease-out) 380ms backwards;
+ }
+
+ .hero .chain-call {
+  animation: fw-rise 460ms var(--ease-out) 540ms backwards;
+ }
+
+ .hero .chain-note {
+  animation: fw-rise 460ms var(--ease-out) 700ms backwards;
+ }
+
+ .hero .chain-call .ring-icon {
+  animation: fw-wiggle 900ms var(--ease-in-out) 900ms backwards;
+ }
+
+ .hero .chain-call .ring-icon::after {
+  animation: fw-halo 450ms var(--ease-out) 900ms 2 backwards;
+ }
+
+ .hero .wave g {
+  animation: fw-wave 500ms var(--ease-out) 1000ms backwards;
+ }
+
+ .hero .wave .wave-1 { animation-delay: 1080ms; }
+ .hero .wave .wave-2 { animation-delay: 1160ms; }
+
+ .hero .note-checks .box path {
   stroke-dasharray: 1;
+  animation: fw-draw 320ms var(--ease-out) 1050ms backwards;
  }
 
- .chain.is-playing .chain-search {
-  animation: fw-rise 450ms var(--ease-out) both;
+ /* Handy: dieselbe Kette in einer Karte, nacheinander (danach übernimmt main.js) */
+ @media (max-width: 39.99rem) {
+  .js .hero .chain-stage:not([data-step]) .chain-search {
+   animation: fw-step-out 2000ms var(--ease-out) 300ms both;
+  }
+
+  .js .hero .chain-stage:not([data-step]) .chain-call {
+   animation: fw-step-mid 1700ms var(--ease-out) 2300ms both;
+  }
+
+  .js .hero .chain-stage:not([data-step]) .chain-note {
+   animation: fw-step-in 420ms var(--ease-out) 4000ms backwards;
+  }
+
+  .js .hero .chain-stage:not([data-step]) .chain-call .ring-icon {
+   animation-delay: 2500ms;
+  }
+
+  .js .hero .chain-stage:not([data-step]) .chain-call .ring-icon::after {
+   animation-delay: 2500ms;
+  }
+
+  .js .hero .chain-stage:not([data-step]) .wave g { animation-delay: 2600ms; }
+  .js .hero .chain-stage:not([data-step]) .wave .wave-1 { animation-delay: 2680ms; }
+  .js .hero .chain-stage:not([data-step]) .wave .wave-2 { animation-delay: 2760ms; }
+  .js .hero .chain-stage:not([data-step]) .note-checks .box path { animation-delay: 4300ms; }
  }
 
- .chain.is-playing .chain-arc {
-  animation: fw-wipe-down 1500ms var(--ease-in-out) 250ms both;
+ /* Sobald main.js die Branchen wechselt (.is-cycling), ist der Auftritt vorbei. Bei jedem
+  Wechsel setzt main.js .is-new neu: der Anruf klingelt, die Häkchen zeichnen sich. */
+ .hero .chain.is-cycling .chain-card,
+ .hero .chain.is-cycling .ring-icon,
+ .hero .chain.is-cycling .ring-icon::after,
+ .hero .chain.is-cycling .wave g,
+ .hero .chain.is-cycling .box path {
+  animation: none;
  }
 
- .chain.is-playing .chain-call {
-  animation: fw-rise 450ms var(--ease-out) 600ms both;
+ .hero .chain.is-cycling.is-new .chain-call .ring-icon {
+  animation: fw-wiggle-2 900ms var(--ease-in-out) 250ms;
  }
 
- .chain.is-playing .chain-call .ring-icon {
-  animation: fw-wiggle 900ms var(--ease-in-out) 950ms both;
+ .hero .chain.is-cycling.is-new .note-checks .box path {
+  stroke-dasharray: 1;
+  animation: fw-draw-2 320ms var(--ease-out) 350ms backwards;
  }
-
- .chain.is-playing .chain-call .ring-icon::after {
-  animation: fw-halo 450ms var(--ease-out) 950ms 2 both;
- }
-
- .chain.is-playing .wave g {
-  animation: fw-wave 500ms var(--ease-out) 1150ms both;
- }
-
- .chain.is-playing .wave .wave-1 { animation-delay: 1230ms; }
- .chain.is-playing .wave .wave-2 { animation-delay: 1310ms; }
-
- .chain.is-playing .chain-note {
-  animation: fw-rise 450ms var(--ease-out) 1600ms both;
- }
-
- .chain.is-playing .note-fields dd {
-  animation: fw-rise-sm 320ms var(--ease-out) 1900ms both;
- }
-
- .chain.is-playing .note-fields div:nth-child(2) dd { animation-delay: 2050ms; }
- .chain.is-playing .note-fields div:nth-child(3) dd { animation-delay: 2200ms; }
-
- .chain.is-playing .note-checks .box path {
-  animation: fw-draw 300ms var(--ease-out) 2400ms both;
- }
-
- .chain.is-playing .note-checks li:nth-child(2) .box path { animation-delay: 2550ms; }
 
  /* 4 Beispielgespräch: Klingel-Moment vor der ersten Zeile (main.js: .is-ringing) */
  .demo-panel.is-ringing .ring-icon {
@@ -2649,6 +3154,40 @@ img.founder-photo {
 
 @keyframes fw-rise {
  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes fw-word {
+ from { transform: translateY(.32em); }
+}
+
+@keyframes fw-slide {
+ from { transform: translateY(10px); }
+}
+
+@keyframes fw-drop {
+ from { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes fw-fade {
+ from { opacity: 0; }
+}
+
+/* Handy-Kette: Suche wischt herein und hinaus, dann der Anruf, die Notiz bleibt */
+@keyframes fw-step-out {
+ 0% { clip-path: inset(-24px -24px -24px 100%); visibility: visible; }
+ 18%, 85% { clip-path: inset(-24px); visibility: visible; }
+ 100% { clip-path: inset(-24px 100% -24px -24px); visibility: hidden; }
+}
+
+@keyframes fw-step-mid {
+ 0% { clip-path: inset(-24px -24px -24px 100%); visibility: visible; }
+ 20%, 85% { clip-path: inset(-24px); visibility: visible; }
+ 100% { clip-path: inset(-24px 100% -24px -24px); visibility: hidden; }
+}
+
+@keyframes fw-step-in {
+ from { clip-path: inset(-24px -24px -24px 100%); }
+ to { clip-path: inset(-24px); }
 }
 
 @keyframes fw-rise-sm {
@@ -2686,6 +3225,23 @@ img.founder-photo {
  65% { transform: rotate(-12deg); }
  75% { transform: rotate(10deg); }
  85% { transform: rotate(-5deg); }
+}
+
+/* Gleiche Bewegung unter neuem Namen: startet beim Branchenwechsel neu */
+@keyframes fw-wiggle-2 {
+ 0%, 45%, 55%, 100% { transform: rotate(0); }
+ 10% { transform: rotate(-14deg); }
+ 20% { transform: rotate(12deg); }
+ 30% { transform: rotate(-9deg); }
+ 40% { transform: rotate(5deg); }
+ 65% { transform: rotate(-12deg); }
+ 75% { transform: rotate(10deg); }
+ 85% { transform: rotate(-5deg); }
+}
+
+@keyframes fw-draw-2 {
+ from { stroke-dashoffset: 1; }
+ to { stroke-dashoffset: 0; }
 }
 
 @keyframes fw-halo {
