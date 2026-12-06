@@ -2433,7 +2433,7 @@ a {
 
 @media (min-width: 48rem) {
  .principles ul {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
  }
 }
 
@@ -3094,29 +3094,29 @@ a {
  /* Handy: dieselbe Kette in einer Karte, nacheinander (danach übernimmt main.js) */
  @media (max-width: 39.99rem) {
   .js .hero .chain-stage:not([data-step]) .chain-search {
-   animation: fw-step-out 2000ms var(--ease-out) 300ms both;
+   animation: fw-step-out 2600ms var(--ease-out) 300ms both;
   }
 
   .js .hero .chain-stage:not([data-step]) .chain-call {
-   animation: fw-step-mid 1700ms var(--ease-out) 2300ms both;
+   animation: fw-step-mid 2700ms var(--ease-out) 2900ms both;
   }
 
   .js .hero .chain-stage:not([data-step]) .chain-note {
-   animation: fw-step-in 420ms var(--ease-out) 4000ms backwards;
+   animation: fw-step-in 420ms var(--ease-out) 5200ms backwards;
   }
 
   .js .hero .chain-stage:not([data-step]) .chain-call .ring-icon {
-   animation-delay: 2500ms;
+   animation-delay: 3100ms;
   }
 
   .js .hero .chain-stage:not([data-step]) .chain-call .ring-icon::after {
-   animation-delay: 2500ms;
+   animation-delay: 3100ms;
   }
 
-  .js .hero .chain-stage:not([data-step]) .wave g { animation-delay: 2600ms; }
-  .js .hero .chain-stage:not([data-step]) .wave .wave-1 { animation-delay: 2680ms; }
-  .js .hero .chain-stage:not([data-step]) .wave .wave-2 { animation-delay: 2760ms; }
-  .js .hero .chain-stage:not([data-step]) .note-checks .box path { animation-delay: 4300ms; }
+  .js .hero .chain-stage:not([data-step]) .wave g { animation-delay: 3200ms; }
+  .js .hero .chain-stage:not([data-step]) .wave .wave-1 { animation-delay: 3280ms; }
+  .js .hero .chain-stage:not([data-step]) .wave .wave-2 { animation-delay: 3360ms; }
+  .js .hero .chain-stage:not([data-step]) .note-checks .box path { animation-delay: 5500ms; }
  }
 
  /* Sobald main.js die Branchen wechselt (.is-cycling), ist der Auftritt vorbei. Bei jedem
@@ -3433,4 +3433,12 @@ a {
 
 .mail-copy {
  justify-self: start;
+}
+
+/* Critique F1: zwei Zeilen Häkchen reservieren, damit H1 und CTA beim Branchenwechsel stehen bleiben */
+@media (min-width: 64rem) {
+ .hero .note-checks {
+  min-height: 3.9375rem;
+  align-content: flex-start;
+ }
 }

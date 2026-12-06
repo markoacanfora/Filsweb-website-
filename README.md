@@ -89,8 +89,9 @@ Formulardienst einrichten, z. B. Formspree:
    nach `/f/` ist die Formular-ID.
 4. In **beiden** Dateien `index.html` und `check.html` nach
    `DEIN_FORMULAR_ID` suchen und ersetzen (je eine Fundstelle im
-   `<form action>`). Der Hinweis zum E-Mail-Programm unter dem Button
-   verschwindet dann von selbst.
+   `data-endpoint` des `<form>`). Der Hinweis zum E-Mail-Programm unter dem
+   Button verschwindet dann von selbst. Das `action="mailto:…"` bleibt als
+   Rückfall, falls JavaScript nicht lädt.
 5. Eine Testanfrage schicken und die erste Anfrage einmalig bei Formspree
    bestätigen.
 6. In `datenschutz.html` den Platzhalter unter „5. Kontaktformular"

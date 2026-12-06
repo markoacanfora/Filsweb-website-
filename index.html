@@ -52,7 +52,7 @@
      <li><a href="#ueber-uns">Über uns</a></li>
      <li><a href="#faq">Fragen</a></li>
     </ul>
-    <a class="btn btn--small nav-cta" href="#anfrage">Check anfragen</a>
+    <a class="btn btn--small nav-cta" href="#check-anfragen">Check anfragen</a>
     <p class="nav-tel">Lieber anrufen? <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a></p>
    </nav>
   </div>
@@ -109,7 +109,7 @@
     <div class="hero-copy">
      <p class="lede">Sichtbar bei Google und ChatGPT. Erreichbar, auch wenn alle arbeiten.</p>
      <div class="cta-row">
-      <a class="btn" href="#anfrage">Kostenlosen Check anfragen</a>
+      <a class="btn" href="#check-anfragen">Kostenlosen Check anfragen</a>
       <a class="cta-link" href="#demo">Beispielgespräch ansehen</a>
      </div>
      <p class="cta-note">Kostenlos · 15&nbsp;Minuten · unverbindlich</p>
@@ -255,7 +255,7 @@
 
      <div class="demo-bar">
       <div class="demo-tabs" role="tablist" aria-label="Beispielgespräch auswählen">
-       <button class="demo-tab" type="button" role="tab" id="tab-handwerk" aria-selected="true" aria-controls="panel-handwerk" data-branche="handwerk">Handwerk</button>
+       <button class="demo-tab" type="button" role="tab" id="tab-handwerk" aria-selected="true" aria-controls="panel-handwerk" data-branche="handwerk">Sanitärbetrieb</button>
        <button class="demo-tab" type="button" role="tab" id="tab-werkstatt" aria-selected="false" aria-controls="panel-werkstatt" tabindex="-1" data-branche="werkstatt">Kfz-Werkstatt</button>
        <button class="demo-tab" type="button" role="tab" id="tab-salon" aria-selected="false" aria-controls="panel-salon" tabindex="-1" data-branche="salon">Friseursalon</button>
        <button class="demo-tab" type="button" role="tab" id="tab-restaurant" aria-selected="false" aria-controls="panel-restaurant" tabindex="-1" data-branche="restaurant">Restaurant</button>
@@ -274,7 +274,7 @@
 
      <div class="demo-panels">
       <div class="demo-panel" role="tabpanel" id="panel-handwerk" aria-labelledby="tab-handwerk" tabindex="0">
-       <h3 class="demo-panel-title">Handwerk: Heizung ausgefallen</h3>
+       <h3 class="demo-panel-title">Sanitärbetrieb: Heizung ausgefallen</h3>
        <div class="demo-sheet">
         <div class="dialog-wrap">
          <p class="ring" aria-hidden="true"><span class="ring-icon"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>Eingehender Anruf · 7:12&nbsp;Uhr</p>
@@ -427,7 +427,7 @@
     </div>
 
     <div class="demo-after" data-hide-bar>
-     <a class="btn" href="#anfrage">Kostenlosen Check anfragen</a>
+     <a class="btn" href="#check-anfragen">Kostenlosen Check anfragen</a>
      <p class="section-close">Wie das für Ihren Betrieb aussähe, zeigen wir Ihnen im kostenlosen Check.</p>
     </div>
    </div>
@@ -463,7 +463,7 @@
       <li>Lädt Ihre Website auf dem Handy schnell?</li>
       <li>Geht beim Testanruf jemand ran?</li>
      </ul>
-     <a class="btn" href="#anfrage" data-hide-bar>Kostenlosen Check anfragen</a>
+     <a class="btn" href="#check-anfragen" data-hide-bar>Kostenlosen Check anfragen</a>
      <p class="cta-note">Kostenlos · 15&nbsp;Minuten · unverbindlich. <a href="check.html">Ablauf im Detail</a></p>
     </aside>
    </div>
@@ -599,10 +599,10 @@
      </div>
     </div>
 
-    <div class="form-card">
+    <div class="form-card" id="check-anfragen">
      <h3 class="form-title" id="form-title">Check anfragen</h3>
      <noscript><p class="form-noscript">Das Formular braucht JavaScript. Rufen Sie uns gern an: <a href="tel:+4915120467972">+49&nbsp;151&nbsp;20467972</a>, oder schreiben Sie an <a href="mailto:info@markoraffaele.com">info@markoraffaele.com</a>.</p></noscript>
-     <form id="kontakt-form" action="https://formspree.io/f/DEIN_FORMULAR_ID" method="POST" novalidate aria-labelledby="form-title">
+     <form id="kontakt-form" action="mailto:info@markoraffaele.com" method="post" enctype="text/plain" data-endpoint="https://formspree.io/f/DEIN_FORMULAR_ID" novalidate aria-labelledby="form-title">
       <p class="form-required">Felder mit <span aria-hidden="true">*</span><span class="sr-only">Sternchen</span> brauchen wir, um uns zu melden.</p>
 
       <div class="field">
@@ -707,7 +707,7 @@
 
  <div class="action-bar" data-action-bar>
   <a class="btn btn--ghost" href="tel:+4915120467972"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Anrufen</a>
-  <a class="btn" href="#anfrage">Check anfragen</a>
+  <a class="btn" href="#check-anfragen">Check anfragen</a>
  </div>
  <!-- footer:end -->
 </body>

@@ -136,7 +136,7 @@
     { branche: "Sanitärbetrieb", q: "heizung notdienst in der nähe", n: "Sanitär Muster", m: "Sanitär und Heizung · bis 17 Uhr", t: "7:12", g: "Guten Morgen, hier spricht der KI-Assistent von Sanitär Muster.", name: "Jonas Weber", a: "Heizung ausgefallen", r: "bis mittags", c: "dringend" },
     { branche: "Friseursalon", q: "friseur termin samstag", n: "Salon Muster", m: "Friseursalon · bis 19 Uhr", t: "14:31", g: "Hallo, hier spricht der KI-Assistent vom Salon Muster.", name: "Murat Yilmaz", a: "Haarschnitt am Samstag", r: "nach 17 Uhr", c: "Terminwunsch" },
     { branche: "Kfz-Werkstatt", q: "werkstatt inspektion in der nähe", n: "Autowerkstatt Muster", m: "Kfz-Werkstatt · bis 18 Uhr", t: "7:42", g: "Guten Morgen, hier spricht der KI-Assistent der Autowerkstatt Muster.", name: "Lena Brandt", a: "Inspektion und Bremsen", r: "in der Mittagspause", c: "Terminwunsch" },
-    { branche: "Restaurant", q: "restaurant tisch für 6 personen", n: "Restaurant Muster", m: "Restaurant · Küche ab 17 Uhr", t: "11:05", g: "Guten Tag, hier spricht der KI-Assistent vom Restaurant Muster.", name: "Familie Novak", a: "Tisch für 6, Freitag", r: "zur Bestätigung", c: "Reservierungswunsch" },
+    { branche: "Restaurant", q: "restaurant tisch für 6 personen", n: "Restaurant Muster", m: "Restaurant · Küche ab 17 Uhr", t: "11:05", g: "Guten Tag, hier spricht der KI-Assistent vom Restaurant Muster.", name: "Novak", a: "Tisch für 6, Freitag", r: "zur Bestätigung", c: "Reservierungswunsch" },
     { branche: "Hausverwaltung", q: "hausverwaltung wasserschaden", n: "Hausverwaltung Muster", m: "Hausverwaltung · bis 16 Uhr", t: "18:20", g: "Guten Abend, hier spricht der KI-Assistent der Hausverwaltung Muster.", name: "Sabine Roth", a: "Wasserschaden im Bad", r: "heute Abend", c: "dringend" },
     { branche: "Fahrschule", q: "fahrschule anmelden klasse b", n: "Fahrschule Muster", m: "Fahrschule · Büro bis 18 Uhr", t: "16:48", g: "Hallo, hier spricht der KI-Assistent der Fahrschule Muster.", name: "Mia Schuster", a: "Anmeldung Klasse B", r: "nach der Schule", c: "Neuanmeldung" },
     { branche: "Immobilienbüro", q: "makler wohnung besichtigung", n: "Immobilien Muster", m: "Immobilienbüro · bis 18 Uhr", t: "12:20", g: "Guten Tag, hier spricht der KI-Assistent von Immobilien Muster.", name: "Daniel Hofer", a: "Besichtigung 3 Zimmer", r: "ab 17 Uhr", c: "Besichtigungswunsch" },
@@ -200,8 +200,8 @@
           return;
         }
         stage.setAttribute("data-step", "0");
-        later(function () { stage.setAttribute("data-step", "1"); }, 1500);
-        later(function () { stage.setAttribute("data-step", "2"); }, 3100);
+        later(function () { stage.setAttribute("data-step", "1"); }, 2400);
+        later(function () { stage.setAttribute("data-step", "2"); }, 4800);
       };
       var show = function (i) {
         clearTimers();
@@ -223,7 +223,7 @@
         rotation = setTimeout(function () {
           show(index + 1);
           schedule();
-        }, first || SWAP_MS);
+        }, first || (mobile.matches ? 8400 : SWAP_MS));
       };
       var sync = function () {
         if (pauseBtn) {
@@ -260,7 +260,7 @@
       document.addEventListener("visibilitychange", function () { schedule(); });
 
       // Erst übernehmen, wenn der Auftritt beim Laden (Handy: bis zur Notiz) durch ist
-      setTimeout(start, Math.max(0, 4600 - (window.performance ? performance.now() : 0)));
+      setTimeout(start, Math.max(0, 5800 - (window.performance ? performance.now() : 0)));
 
       return {
         // Für die Branchenwahl (D3): bestimmtes Beispiel zeigen und anhalten
@@ -653,7 +653,9 @@
     var status = form.querySelector(".form-status");
     var submitBtn = form.querySelector('button[type="submit"]');
     var sendNote = form.querySelector("[data-send-note]");
-    var formspreeReady = form.action.indexOf(FORMSPREE_PLACEHOLDER) === -1;
+    // Ohne JS sendet das Formular per mailto (action); mit JS geht es an Formspree, sobald die ID eingetragen ist
+    var endpoint = form.getAttribute("data-endpoint") || "";
+    var formspreeReady = endpoint.indexOf("https://formspree.io/f/") === 0 && endpoint.indexOf(FORMSPREE_PLACEHOLDER) === -1;
     var requiredFields = [].slice.call(form.querySelectorAll("[required]"));
 
     if (formspreeReady && sendNote) sendNote.hidden = true;
@@ -745,7 +747,17 @@
       var box = document.createElement("div");
       box.className = "mail-fallback";
       var hint = document.createElement("p");
-      hint.textContent = "Kein E-Mail-Programm aufgegangen? Kopieren Sie den Text und schicken Sie ihn an " + FALLBACK_EMAIL + ", oder rufen Sie an: " + PHONE + ".";
+      var mailLink = document.createElement("a");
+      mailLink.href = "mailto:" + FALLBACK_EMAIL;
+      mailLink.textContent = FALLBACK_EMAIL;
+      var telLink = document.createElement("a");
+      telLink.href = "tel:" + PHONE.replace(/\s/g, "");
+      telLink.textContent = PHONE;
+      hint.appendChild(document.createTextNode("Kein E-Mail-Programm aufgegangen? Kopieren Sie den Text und schicken Sie ihn an "));
+      hint.appendChild(mailLink);
+      hint.appendChild(document.createTextNode(", oder rufen Sie an: "));
+      hint.appendChild(telLink);
+      hint.appendChild(document.createTextNode("."));
       var text = document.createElement("pre");
       text.className = "mail-text";
       text.textContent = mailBody();
@@ -786,13 +798,14 @@
         window.location.href = buildMailto();
         showStatus("Ihr E-Mail-Programm sollte sich jetzt mit der fertigen Nachricht öffnen. Erst wenn Sie sie dort abschicken, ist Ihre Anfrage bei uns.", false);
         showFallback();
+        submitBtn.textContent = "E-Mail nochmal öffnen";
         return;
       }
 
       submitBtn.disabled = true;
       showStatus("Wird gesendet …", false);
 
-      fetch(form.action, {
+      fetch(endpoint, {
         method: "POST",
         body: new FormData(form),
         headers: { Accept: "application/json" }
