@@ -137,7 +137,46 @@
     <p class="platzhalter">[[PLATZHALTER: Über welchen Weg die Notiz ankommt, z.&nbsp;B. E-Mail oder SMS (I4)]]</p>
     </div>
     </div>
-    <p class="section-close">Ein ganzes Gespräch zum Mitlesen finden Sie im <a href="index.html#demo">Beispiel auf der Startseite</a>. Was er dabei übernimmt und was bei Ihnen bleibt, ist klar getrennt.</p>
+    <p class="section-close">Ein ganzes Gespräch zum Mitlesen finden Sie im <a href="index.html#demo">Beispiel auf der Startseite</a>. Was ein Anruf wert ist, bei dem niemand rangeht, rechnen Sie hier selbst aus.</p>
+   </div>
+  </section>
+
+  <section class="section" id="rechner" aria-labelledby="rechner-title">
+   <div class="container">
+    <div class="split">
+    <div class="split-head">
+    <p class="eyebrow">Selbst rechnen</p>
+    <h2 id="rechner-title">Was kostet ein verpasster&nbsp;Anruf?</h2>
+    <p class="section-intro">Stellen Sie Ihre eigenen Zahlen ein. Eine Statistik von uns steckt nicht dahinter, alle Werte kommen von Ihnen.</p>
+    </div>
+    <div class="split-body">
+    <div class="calc" data-calc role="group" aria-labelledby="rechner-title">
+     <div class="calc-field">
+      <label for="calc-calls">Verpasste Anrufe pro Woche</label>
+      <output id="calc-calls-out" for="calc-calls">5</output>
+      <input type="range" id="calc-calls" name="calls" min="1" max="40" step="1" value="5">
+     </div>
+     <div class="calc-field">
+      <label for="calc-value">Durchschnittlicher Auftragswert</label>
+      <output id="calc-value-out" for="calc-value">300&nbsp;€</output>
+      <input type="range" id="calc-value" name="value" min="50" max="5000" step="50" value="300">
+     </div>
+     <div class="calc-field">
+      <label for="calc-rate">Jeder wievielte Anruf wäre ein Auftrag?</label>
+      <output id="calc-rate-out" for="calc-rate">jeder fünfte</output>
+      <input type="range" id="calc-rate" name="rate" min="1" max="10" step="1" value="5">
+     </div>
+     <div class="calc-result">
+      <p class="calc-label">Möglicher Umsatz, der im Monat verloren geht</p>
+      <p class="calc-sum" aria-live="polite"><output data-calc-sum for="calc-calls calc-value calc-rate">1.300&nbsp;€</output></p>
+      <p class="calc-formula" data-calc-formula>5 Anrufe × 52 Wochen ÷ 12 Monate ÷ 5 × 300&nbsp;€ = 1.300&nbsp;€ (rund 4,3 Aufträge im Monat)</p>
+     </div>
+     <p class="calc-note">Gerechnet wird Umsatz, nicht Gewinn. Die Startwerte sind ein Beispiel, kein Durchschnitt.</p>
+    </div>
+    <noscript><p class="calc-note">Der Rechner braucht JavaScript. Die Formel: verpasste Anrufe pro Woche × 52 ÷ 12 ÷ (jeder wievielte Anruf ein Auftrag wäre) × Auftragswert.</p></noscript>
+    </div>
+    </div>
+    <p class="section-close">Damit dieser Betrag kleiner wird, muss jemand rangehen. Was der Assistent dabei übernimmt und was bei Ihnen bleibt, ist klar getrennt.</p>
    </div>
   </section>
 

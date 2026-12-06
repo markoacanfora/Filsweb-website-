@@ -61,6 +61,7 @@ Keine Platzhalter, aber Aussagen, die wir aus Briefing und Textregeln abgeleitet
 | P7 | Hero, Demo, Alltag | Erfundene Beispiele („… Muster“, Jonas Weber, Lena Brandt, Murat Yilmaz, Novak, Sabine Roth), als „Beispiel“ gekennzeichnet; Hero wechselt zwischen 10 Branchen | Regel: keine erfundenen Kunden, Beispiele erkennbar (B11) |
 | P9 | Hero-Band | Situationen aus 12 Branchen („Kfz-Werkstatt unterm Auto“ usw.) als Illustration, keine Zielgruppenliste | Runde 2, B6 |
 | P10 | FAQ | „Wo es passt, kommen wir auch vorbei.“ | bitte bestätigen |
+| P11 | Rechner (`ki-telefonassistent.html`) | Startwerte 5 Anrufe/Woche, 300 € Auftragswert, jeder fünfte Anruf ein Auftrag; als „Beispiel, kein Durchschnitt“ gekennzeichnet | Runde 2, D1 |
 | P8 | Check | Der Check enthält einen Testanruf „zu einer ganz normalen Zeit“ und eine Abfrage in ChatGPT | Briefing (15-Minuten-Check) |
 
 ## Platzhalter auf den Unterseiten (Phase 4)

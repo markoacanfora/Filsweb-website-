@@ -3055,6 +3055,10 @@ a {
   animation: fw-fade 400ms ease 620ms backwards;
  }
 
+ .hero .branch-pick {
+  animation: fw-fade 400ms ease 760ms backwards;
+ }
+
  .hero .chain-search {
   animation: fw-rise 460ms var(--ease-out) 380ms backwards;
  }
@@ -3296,4 +3300,136 @@ a {
   background: none;
   color: var(--ink);
  }
+}
+
+/* ---------- Branchenwahl im Hero (RUNDE_2 D3) ----------
+   Nur mit JS und erst ab Desktop: mobil übernehmen die Demo-Reiter,
+   damit der erste Bildschirm bei 390 × 700 vollständig bleibt. */
+.branch-pick {
+ display: none;
+}
+
+@media (min-width: 64rem) {
+ .js .branch-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .375rem;
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+  max-width: 40rem;
+ }
+}
+
+.branch-pick-label {
+ flex-basis: 100%;
+ max-width: none;
+ margin: 0 0 .25rem;
+ font-size: var(--fs-sm);
+ color: var(--ink-2);
+}
+
+.chip {
+ display: inline-flex;
+ align-items: center;
+ min-height: 2.5rem;
+ padding: .375rem .8125rem;
+ border: 1px solid var(--rule-strong);
+ border-radius: var(--pill);
+ background: var(--paper);
+ color: var(--ink);
+ font: 600 .875rem/1.2 var(--display);
+ cursor: pointer;
+ transition: transform 160ms var(--ease-out);
+}
+
+.chip:hover {
+ border-color: var(--primary);
+}
+
+.chip:active {
+ transform: scale(.97);
+}
+
+.chip[aria-pressed="true"] {
+ border-color: var(--primary);
+ background: var(--primary-soft);
+ color: var(--primary);
+}
+
+/* ---------- Rechner (RUNDE_2 D1) ---------- */
+.calc {
+ display: grid;
+ gap: var(--s-3);
+ padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+ border: 1px solid var(--rule);
+ border-radius: var(--radius-lg);
+ background: var(--paper);
+ box-shadow: var(--shadow-card);
+}
+
+.no-js .calc {
+ display: none;
+}
+
+.calc-field {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) auto;
+ align-items: baseline;
+ gap: .25rem var(--s-2);
+}
+
+.calc-field label {
+ font-weight: 600;
+ color: var(--ink);
+}
+
+.calc-field output {
+ font: 700 1.125rem/1.2 var(--display);
+ color: var(--primary);
+ font-variant-numeric: tabular-nums;
+ text-align: right;
+}
+
+.calc-field input[type="range"] {
+ grid-column: 1 / -1;
+ width: 100%;
+ height: 2.75rem;
+ margin: 0;
+ accent-color: var(--primary);
+ cursor: pointer;
+}
+
+.calc-result {
+ padding: var(--s-3);
+ border-radius: var(--radius);
+ background: var(--navy);
+ color: var(--on-navy);
+}
+
+.calc-label {
+ margin: 0;
+ font-size: var(--fs-sm);
+ color: var(--on-navy-2);
+}
+
+.calc-sum {
+ margin: .25rem 0 .5rem;
+ font: 800 clamp(2rem, 1.5rem + 2vw, 2.75rem)/1.1 var(--display);
+ letter-spacing: -.02em;
+ font-variant-numeric: tabular-nums;
+}
+
+.calc-formula {
+ margin: 0;
+ font-size: var(--fs-sm);
+ line-height: 1.5;
+ color: var(--on-navy-2);
+}
+
+.calc-note {
+ margin: 0;
+ font-size: var(--fs-sm);
+ color: var(--ink-2);
 }

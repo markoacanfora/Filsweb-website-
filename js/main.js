@@ -147,6 +147,16 @@
 
   var chain = document.querySelector("[data-chain]");
   var heroChain = null;
+  var demoApi = null;
+  // Demo-Schlüssel → Branche im Hero-Beispiel
+  var PICK_TO_HERO = { handwerk: "Sanitärbetrieb", werkstatt: "Kfz-Werkstatt", salon: "Friseursalon", restaurant: "Restaurant", hausverwaltung: "Hausverwaltung" };
+  var branchPicked = function (key, from) {
+    [].forEach.call(document.querySelectorAll("[data-pick]"), function (chip) {
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-pick") === key ? "true" : "false");
+    });
+    if (heroChain && PICK_TO_HERO[key]) heroChain.showBranche(PICK_TO_HERO[key]);
+    if (from !== "demo" && demoApi) demoApi.selectKey(key);
+  };
   if (chain) {
     heroChain = (function () {
       var hero = chain.closest(".hero");
@@ -486,7 +496,26 @@
       timer = setTimeout(advance, 700);
     };
 
-    var select = function (index, focusTab) {
+    // Spielt das Gespräch ab, sobald es das untere Drittel des Fensters verlassen hat
+    var armPlay = function () {
+      if (reduceMotion.matches || !hasIO) {
+        showAll(panels[current]);
+        setState("static");
+        return;
+      }
+      setState("idle");
+      var demoObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          if (state === "idle") play(false);
+          demoObserver.disconnect();
+        });
+      }, { rootMargin: "0px 0px -30% 0px" });
+      demoObserver.observe(demo.querySelector(".demo-panels"));
+    };
+
+    // quiet: von der Branchenwahl oben, dann erst abspielen, wenn das Gespräch im Bild ist
+    var select = function (index, focusTab, quiet) {
       clearTimeout(timer);
       reset(panels[current]);
       tabs.forEach(function (tab, i) {
@@ -497,7 +526,9 @@
       });
       current = index;
       if (focusTab) tabs[index].focus();
-      if (reduceMotion.matches) {
+      if (quiet) {
+        armPlay();
+      } else if (reduceMotion.matches) {
         showAll(panels[current]);
         setState("static");
       } else {
@@ -515,21 +546,7 @@
       panel.hidden = i !== 0;
     });
 
-    if (reduceMotion.matches || !hasIO) {
-      showAll(panels[0]);
-      setState("static");
-    } else {
-      setState("idle");
-      // Startet, sobald das Gespräch das untere Drittel des Fensters verlassen hat
-      var demoObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          if (state === "idle") play(false);
-          demoObserver.disconnect();
-        });
-      }, { rootMargin: "0px 0px -30% 0px" });
-      demoObserver.observe(demo.querySelector(".demo-panels"));
-    }
+    armPlay();
 
     playBtn.addEventListener("click", function () {
       if (state === "playing" || state === "ringing") pause();
@@ -548,6 +565,7 @@
     tabs.forEach(function (tab, i) {
       tab.addEventListener("click", function () {
         if (i !== current) select(i, false);
+        branchPicked(tab.getAttribute("data-branche"), "demo");
       });
       tab.addEventListener("keydown", function (e) {
         var to = null;
@@ -558,8 +576,20 @@
         if (to === null) return;
         e.preventDefault();
         select(to, true);
+        branchPicked(tabs[to].getAttribute("data-branche"), "demo");
       });
     });
+
+    demoApi = {
+      selectKey: function (key) {
+        for (var i = 0; i < tabs.length; i++) {
+          if (tabs[i].getAttribute("data-branche") === key) {
+            if (i !== current) select(i, false, true);
+            return;
+          }
+        }
+      }
+    };
 
     // Im Hintergrund-Tab anhalten, beim Zurückkommen weiterlaufen lassen
     document.addEventListener("visibilitychange", function () {
@@ -571,6 +601,49 @@
         resume();
       }
     });
+  }
+
+  /* ---------- 4b. Branchenwahl (RUNDE_2 D3) ----------
+     Chips im Hero (Desktop) und die Demo-Reiter zeigen denselben Fall:
+     Hero-Beispiel und Beispielgespräch wechseln zusammen. Nur im Browser,
+     nichts wird gespeichert oder gesendet. */
+  var pickChips = [].slice.call(document.querySelectorAll("[data-pick]"));
+  pickChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      branchPicked(chip.getAttribute("data-pick"), "chip");
+    });
+  });
+
+  /* ---------- 4c. Rechner „Was kostet ein verpasster Anruf?“ (RUNDE_2 D1) ----------
+     Alle Werte stellt der Besucher ein; die Formel steht offen darunter. */
+  var calc = document.querySelector("[data-calc]");
+  if (calc) {
+    var NTH = ["jeder", "jeder zweite", "jeder dritte", "jeder vierte", "jeder fünfte", "jeder sechste", "jeder siebte", "jeder achte", "jeder neunte", "jeder zehnte"];
+    var euro = function (n) { return Math.round(n).toLocaleString("de-DE") + " €"; };
+    var dec = function (n) { return n.toLocaleString("de-DE", { maximumFractionDigits: 1 }); };
+    var cCalls = calc.querySelector("#calc-calls");
+    var cValue = calc.querySelector("#calc-value");
+    var cRate = calc.querySelector("#calc-rate");
+    var update = function () {
+      var calls = +cCalls.value, value = +cValue.value, rate = +cRate.value;
+      var perMonth = calls * 52 / 12;
+      var orders = perMonth / rate;
+      var nth = NTH[rate - 1];
+      calc.querySelector("#calc-calls-out").textContent = calls;
+      calc.querySelector("#calc-value-out").textContent = euro(value);
+      calc.querySelector("#calc-rate-out").textContent = nth;
+      cCalls.setAttribute("aria-valuetext", calls + " Anrufe pro Woche");
+      cValue.setAttribute("aria-valuetext", euro(value));
+      cRate.setAttribute("aria-valuetext", nth + " Anruf");
+      calc.querySelector("[data-calc-sum]").textContent = euro(orders * value);
+      var sum = orders * value;
+      calc.querySelector("[data-calc-formula]").textContent =
+        calls + (calls === 1 ? " Anruf" : " Anrufe") + " × 52 Wochen ÷ 12 Monate ÷ " + rate + " × " + euro(value) +
+        (Math.abs(sum - Math.round(sum)) < 0.005 ? " = " : " ≈ ") + euro(sum) +
+        " (rund " + dec(orders) + (Math.abs(orders - 1) < 0.05 ? " Auftrag" : " Aufträge") + " im Monat)";
+    };
+    calc.addEventListener("input", update);
+    update();
   }
 
   /* ---------- 5. Kontaktformular ---------- */
