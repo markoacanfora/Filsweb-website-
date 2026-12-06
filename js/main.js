@@ -237,7 +237,7 @@
         chain.classList.add("is-cycling");
         stage.setAttribute("data-step", "2");
         if (reduceMotion.matches && pauseBtn) pauseBtn.hidden = true;
-        schedule(2400); // das erste Beispiel steht schon seit dem Laden
+        schedule(mobile.matches ? 2400 : 400); // das erste Beispiel steht schon seit dem Laden
       };
 
       if (pauseBtn) {
@@ -260,7 +260,7 @@
       document.addEventListener("visibilitychange", function () { schedule(); });
 
       // Erst übernehmen, wenn der Auftritt beim Laden (Handy: bis zur Notiz) durch ist
-      setTimeout(start, Math.max(0, 5800 - (window.performance ? performance.now() : 0)));
+      setTimeout(start, Math.max(0, (mobile.matches ? 5800 : 4600) - (window.performance ? performance.now() : 0)));
 
       return {
         // Für die Branchenwahl (D3): bestimmtes Beispiel zeigen und anhalten
@@ -677,7 +677,7 @@
       var value = field.value.trim();
       if (!value) return field.getAttribute("data-error") || "Bitte füllen Sie dieses Feld aus.";
       if (field.getAttribute("data-check") === "kontakt" && !looksLikeContact(value)) {
-        return "Das sieht weder nach einer Telefonnummer noch nach einer E-Mail-Adresse aus. Bitte prüfen Sie Ihre Angabe.";
+        return "Das sieht weder nach einer Telefonnummer noch nach einer E-Mail-Adresse aus, z.\u00a0B. 07162 123456 oder name@betrieb.de.";
       }
       return "";
     };
@@ -798,7 +798,9 @@
         window.location.href = buildMailto();
         showStatus("Ihr E-Mail-Programm sollte sich jetzt mit der fertigen Nachricht öffnen. Erst wenn Sie sie dort abschicken, ist Ihre Anfrage bei uns.", false);
         showFallback();
-        submitBtn.textContent = "E-Mail nochmal öffnen";
+        var submitLabel = submitBtn.querySelector(".form-submit-label") || submitBtn;
+        submitLabel.textContent = "E-Mail nochmal öffnen";
+        submitBtn.classList.add("btn--navy");
         return;
       }
 
