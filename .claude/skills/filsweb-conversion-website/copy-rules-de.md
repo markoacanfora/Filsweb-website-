@@ -1,10 +1,11 @@
 # Textregeln Deutsch – Filsweb
 
-Ziel: klingt wie zwei Gründer aus dem Filstal, die einem Werkstattinhaber gegenübersitzen. Nicht wie eine Agentur, nicht wie eine KI.
+Ziel: klingt wie zwei Gründer, die einem Betriebsinhaber gegenübersitzen. Nicht wie eine Agentur, nicht wie eine KI. Gilt für Leser in ganz Deutschland, Österreich und der Schweiz.
 
 ## Grundsätze
 
-- Sie-Form, warm, nicht kumpelhaft. Regional, nicht folkloristisch (kein erzwungenes Schwäbisch).
+- Sie-Form, warm, nicht kumpelhaft. Keine Region als Grenze, keine Branchenliste als Zielgruppe (SKILL.md, Positionierung).
+- Weniger ist mehr: Startseite höchstens ~600 Wörter sichtbarer Fließtext ohne FAQ. Absätze höchstens 3 Zeilen. Jede Sektion: Überschrift, ein bis zwei Sätze, dann Visual oder Karten.
 - Szene vor Behauptung: erst der Moment, den der Leser kennt (Hebebühne, Föhn in der Hand, Mittagsservice, auf dem Dach), dann was wir tun.
 - Verben statt Substantive („prüfen“ statt „Durchführung einer Prüfung“). Hauptsatz zuerst. Ein Gedanke pro Satz. Sätze meist unter 15 Wörtern.
 - Einfache Sprache gewinnt: Seiten auf einfachem Leseniveau konvertierten in Unbounces Benchmark 2024 deutlich besser (englische Seiten, Korrelation). Leser überfliegen; nur ein Bruchteil der Wörter wird gelesen (Nielsen Norman Group).
@@ -30,14 +31,24 @@ Ziel: klingt wie zwei Gründer aus dem Filstal, die einem Werkstattinhaber gegen
 | Unsere KI revolutioniert Ihre Erreichbarkeit. | Unser Telefonassistent sagt am Anfang, dass er eine KI ist. Dann fragt er nach Name, Anliegen und Rückrufnummer und schickt Ihnen eine kurze Notiz. |
 | Es geht nicht nur um Sichtbarkeit, sondern um echte Ergebnisse. | Wir zeigen Ihnen in 15 Minuten, wo Kunden Sie heute finden und wo nicht. |
 
-## Headline-Kandidaten (Hero)
+## Hero (überarbeitet 06.12.2026)
 
-1. „Ihre Kunden suchen Sie. Wir sorgen dafür, dass sie Sie finden und jemand rangeht.“
-2. „Gefunden werden. Erreichbar bleiben.“
-3. „Sie sind beim Kunden. Ihr Telefon nicht.“ (gut als Voice-Sektion oder Seite `ki-telefonassistent.html`)
-4. Frage-Form für Branchen-Seiten: „Findet man Sie, wenn jemand ‚Kfz-Gutachter Göppingen‘ fragt?“
+Verworfen: „Ihre Kunden suchen Sie. Wir sorgen dafür, dass sie Sie finden und jemand rangeht.“ (Sie/sie/Sie stolpert, zu lang) und jede Subline der Form „Wir bauen für [Branchen] … Dazu einen …“ (wirkt wie Bauchladen).
 
-Subline-Vorschlag: „Für Werkstätten, Salons, Gastronomie und Handwerk im Kreis Göppingen und rund um Stuttgart: schnelle Websites, die man bei Google und in KI-Suchen findet, und ein Telefonassistent, der keinen Anruf verliert.“
+H1-Kandidaten (höchstens 8 Wörter, eine Idee):
+1. „Gefunden werden. Und keinen Anruf mehr verpassen.“
+2. „Mehr Anfragen. Kein verpasster Anruf.“
+3. „Ihr Betrieb: online gefunden, immer erreichbar.“
+4. „Kunden finden Sie. Und erreichen Sie auch.“
+
+Empfehlung: 1.
+
+Subline (eine Zeile): „Wir machen Ihren Betrieb bei Google und in KI-Suchen sichtbar und richten einen KI-Telefonassistenten ein, der rangeht, wenn Sie nicht können.“
+Kürzere Alternative: „Sichtbar bei Google und ChatGPT. Erreichbar, auch wenn alle arbeiten.“
+
+Mikrozeile unter dem CTA: „Kostenlos · 15 Minuten · unverbindlich“. Verworfen: „Sie bekommen das Ergebnis auch, wenn Sie nichts kaufen.“
+
+Szenen-Headline für die Telefon-Sektion: „Sie sind beim Kunden. Ihr Telefon nicht.“
 
 ## Mikrotexte
 
@@ -46,5 +57,7 @@ Subline-Vorschlag: „Für Werkstätten, Salons, Gastronomie und Handwerk im Kre
 - Formular-Button: „Check anfragen“.
 - Erfolg: „Danke. Wir melden uns werktags innerhalb von 24 Stunden. Sie müssen nichts vorbereiten.“ (24 h nur, wenn Marko und Nick das halten können, sonst „so schnell wie möglich“.)
 - Fehler Kontaktfeld: „Bitte geben Sie eine Telefonnummer oder E-Mail an, damit wir Sie erreichen.“
-- Gründer-Satz (Vorschlag, mit beiden abstimmen): „Wir sind zwei Gründer aus Süßen und Eislingen. Deshalb arbeiten wir mit kleinen Betrieben aus der Region und zeigen Ihnen alles, bevor Sie etwas bezahlen.“
-- FAQ-Einwände, die vorkommen müssen: „Nervt KI am Telefon nicht?“, „Kann ich meine Nummer behalten?“, „Was kostet das?“, „Wie lange bin ich gebunden?“, „Wo landen die Daten?“, „Was ist GEO?“, „Ihr seid ziemlich jung – warum sollte ich euch vertrauen?“
+- Gründer-Einleitung: „Hinter Filsweb stehen zwei Gründer, keine Agentur mit Callcenter. Sie sprechen immer direkt mit einem von uns.“
+- Rollen: **Marko Acanfora** – Ihr Ansprechpartner: Check, Beratung, Angebot, Betreuung nach dem Start. **Nick Ostwald** – baut die Technik: Website, KI-Suche, Telefonassistent, Tests. Ich-Sätze liefern Marko und Nick selbst (`OFFENE_PUNKTE.md`, I2), bis dahin Platzhalter.
+- Sitz: „Filsweb sitzt in Süßen bei Stuttgart. Wir arbeiten per Video und Telefon mit Betrieben in ganz Deutschland, Österreich und der Schweiz.“
+- FAQ-Einwände, die vorkommen müssen: „Nervt KI am Telefon nicht?“, „Kann ich meine Nummer behalten?“, „Was kostet das?“, „Wie lange bin ich gebunden?“, „Wo landen die Daten?“, „Was ist GEO?“, „Arbeitet ihr auch mit Betrieben außerhalb von Baden-Württemberg?“, „Für welche Betriebe lohnt sich das?“

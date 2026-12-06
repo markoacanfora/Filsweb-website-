@@ -11,7 +11,8 @@ Kennzeichnung: **[belegt]** Primärquelle oder mehrere übereinstimmende Quellen
   3. **Komplettsystem:** beides mit einem gemeinsamen Datenstand (Leistungen, Öffnungszeiten, Einzugsgebiet).
 - Haupteinstieg: kostenloser 15-Minuten-Check (Google, Maps, ChatGPT; ein Testanruf; Ergebnis zeigen).
 - Zielgruppen (Beispiele): Kfz-Sachverständige, Prüfstellen, freie Werkstätten · Friseure und Kosmetik · Gastronomie · SHK/Elektro/Dach · Hausverwaltungen. Praxen, Anwälte, Steuerberater vorerst nicht.
-- Region: Landkreis Göppingen, Stuttgart, Esslingen, Ulm, Alb-Donau-Kreis.
+- Sitz Süßen bei Stuttgart. Kunden in ganz Deutschland, Österreich, Schweiz (remote), vor Ort in der Region. Fokus-Branchen und Region gelten nur für die eigene Akquise, nicht als Botschaft der Website (Entscheidung 06.12.2026).
+- Keine Fotos der Gründer auf der Website (Entscheidung 06.12.2026).
 - Preise: im Businessplan Spannen, noch nicht festgelegt → Platzhalter, bis Marko und Nick entscheiden.
 
 ## 2. Benchmarks Voice-Agent-Anbieter [belegt als Seiteninhalt, Dez. 2026]

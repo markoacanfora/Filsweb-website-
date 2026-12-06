@@ -17,13 +17,22 @@ Ziel: Die Seite lebt und erzeugt Neugier („da passiert ja wirklich was“), oh
 - Nichts, was für LCP nötig ist, wird ausgeblendet. Höhen reservieren (CLS 0).
 - Keine Endlosschleifen neben Lesetext; Wellenform „atmet“ nur, solange eine Zeile gesprochen wird.
 
-## Die sechs Animationen
+## Bekannte Fehler aus Runde 1 (beheben)
+
+- Pipeline-Linie erreicht Knoten 4 nicht und sitzt schief: `pathLength="1"` + `stroke-dasharray:1` zusammen mit `vector-effect: non-scaling-stroke` und `preserveAspectRatio="none"` ergibt falsche Strichlängen. Lösung: Linie per `clip-path: inset(0 100% 0 0)` → `inset(0 0 0 0)` aufdecken statt Dasharray; Pfad exakt durch die Mittelpunkte aller vier Knoten (Knoten im selben SVG oder Positionen per JS messen, bei Resize neu). Mobil vertikal.
+- `bewegung.css` und `main.js` laden erst nach dem ersten Bild: Hero-Bewegung darf davon nicht abhängen (sonst Sprung). Hero-Bewegung gehört in `style.css`.
+
+## Die Animationen
 
 1. **Logo im Header (einmal, ≤ 900 ms):** Bogen zeichnet sich (`pathLength="1"`, Strich), Knoten ploppt von 0,6 auf 1 mit kurzem Teal-Schein. Danach statisch.
 2. **Hero-Kette:** Suchtreffer-Karte „filsweb · Süßen“ erscheint → Telefon klingelt (zweistufiges Wackeln, einmal) → Wellenform → Telefonnotiz füllt sich Feld für Feld, Häkchen zeichnen sich. Einmalig beim ersten Sichtkontakt; Endzustand ohne JS.
 3. **Pipeline (scroll-gekoppelt):** langer Bogen durch vier Stationen (Gefunden → Angerufen → Notiert → Zurückgerufen). Der Strich zeichnet sich mit `animation-timeline: view()`, jeder Knoten leuchtet auf, sobald der Strich ihn erreicht. Fallback: IntersectionObserver setzt `.is-visible`.
 4. **Demo (Navy-Sektion):** wie bisher Zeile für Zeile mit Sprech-Anzeige, Notiz füllt sich; neu: Klingel-Moment zu Beginn, Karte mit weichem Schatten, „Nochmal abspielen“. `aria-live="polite"` für die Zeilen.
 5. **Leistungskarten:** Hover hebt 2 px, Bogen-Pfeil läuft zum Knoten (`stroke-dashoffset`), Fokus zeigt dasselbe.
+7. **Hintergrund:** treibende Aqua-Flächen (SKILL.md), scroll- und mausgekoppelt, nur `transform`.
+8. **Scroll-Reveals für jede Sektion:** Überschrift, Text, Karten gestaffelt (60–80 ms Versatz), 16–24 px Hochgleiten + Einblenden, einmalig.
+9. **Branchen-Wechsel im Hero:** alle ~5 s, 300 ms Übergang, pausiert bei Hover/Fokus und unsichtbarem Tab; bei reduced motion statisch mit Auswahl-Buttons.
+10. **Band mit Beispiel-Branchen:** langsame Laufschrift, pausiert bei Hover, aus bei reduced motion.
 6. **Mikro-Interaktionen:** Buttons Druck `scale(.97)`, Fokusring Teal 3 px Abstand, Formular-Erfolg: Button wird zum Häkchen, das sich zeichnet. Sticky-Leiste mobil fährt weich ein.
 
 Optional: Zahlen nur für echte eigene Werte (z. B. Lighthouse 100). Seitenwechsel mit 200-ms-Fade per cross-document View Transition.
